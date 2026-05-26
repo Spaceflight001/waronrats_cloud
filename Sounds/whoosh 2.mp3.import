@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://blv5rp0qs1w7o"
+path="res://.godot/imported/whoosh 2.mp3-f241778bae12591bf38b7744aea0eb7f.mp3str"
+
+[deps]
+
+source_file="res://Sounds/whoosh 2.mp3"
+dest_files=["res://.godot/imported/whoosh 2.mp3-f241778bae12591bf38b7744aea0eb7f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

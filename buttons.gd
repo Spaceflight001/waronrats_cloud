@@ -3,6 +3,10 @@ extends CanvasLayer
 @export var currenttool: Node
 @onready var main = get_tree().root.get_child(0)
 
+@onready var character = main.get_node("Character")
+
+@onready var crosshair = $Crosshair
+
 var scorelife: float = 0.0
 var scoreadd: float = 0.0
 
@@ -16,24 +20,40 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	scorelife += delta
+	
+	#display crosshair or not
+	if Input.is_action_pressed("aim"):
+		$Crosshair.visible = false
+	else:
+		$Crosshair.visible = true
+	
+	$ProgressBar.value = character.progress
+	if character.progress <= 0:
+		$ProgressBar.visible = false
+	else:
+		$ProgressBar.visible = true
+	
+	
 	if $FeedScoreLabel.modulate.a > 0:
 		if scorelife > 5:
 			$FeedScoreLabel.modulate.a = move_toward($FeedScoreLabel.modulate.a, 0, delta*0.2)
 	elif scoreadd > 0:
 		scoreadd = 0
 	
+	#display wave
+	$WaveLabel.text = "WAVE " + str(main.wave) + ": " + str(ceil(main.get_node("WaveTimer").time_left))
+	
 	if $Sideblack.modulate.a > 0:
 		$Sideblack.modulate.a = move_toward($Sideblack.modulate.a, 0, delta*0.2)
 	
 	#display health
-	var character = get_tree().root.get_child(0).find_child("Character")
 	if character:
 		$HealthBar.value = character.health
 		
 		#does player have gun?
 		if currenttool:
 			if currenttool.has_node("GunAnimate"):
-				if currenttool.get_node("AnimationPlayer").current_animation != "Reload":
+				if currenttool.get_node("AnimationPlayer").current_animation != "Reload" and currenttool.get_node("GunAnimate/Gun/GunModel/AnimationPlayer").current_animation != "Reload":
 					$Label.text = str(currenttool.ammo)
 				else:
 					$Label.text = 'RELOADING'
@@ -44,8 +64,8 @@ func _process(delta: float) -> void:
 	$FPSLabel.text = "FPS: " + str(Engine.get_frames_per_second())
 	$FeedScoreLabel.text = "+ " + str(scoreadd)
 
-
 func _on_main_feed(message: String, color: Color = Color(1,1,1), _score: float = 0.0) -> void:
+	
 	for button in get_children():
 		if button.name.begins_with("FeedLabel") and button.name != "FeedLabel":
 			button.position.y += 20
@@ -62,3 +82,9 @@ func _on_main_feed(message: String, color: Color = Color(1,1,1), _score: float =
 	clone.text = message
 	clone.modulate = color
 	clone.label_settings.outline_color = color * Color(1,1,1,0.5)
+	
+	#clear command
+	if message == "CLEAR FEED":
+		for button in get_children():
+			if button.name.begins_with("FeedLabel") and button.name != "FeedLabel":
+				button.queue_free()

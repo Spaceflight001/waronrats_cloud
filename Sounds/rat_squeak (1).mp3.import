@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bs32mgipsn236"
+path="res://.godot/imported/rat_squeak (1).mp3-c3d2544322a8606bad3ce85b8c6f6a90.mp3str"
+
+[deps]
+
+source_file="res://Sounds/rat_squeak (1).mp3"
+dest_files=["res://.godot/imported/rat_squeak (1).mp3-c3d2544322a8606bad3ce85b8c6f6a90.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

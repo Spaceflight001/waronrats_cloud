@@ -7,6 +7,8 @@ extends Node3D
 @export var actualname: String = "Placeholder"
 
 @export var damage: float
+@export var damagemin: float
+
 @export var firerate: float
 @export var fullauto: bool
 @export var accuracy: float
@@ -65,8 +67,9 @@ func _input(event: InputEvent) -> void:
 	
 	#reload logic
 	if event.is_action_pressed("reload"):
-		if $AnimationPlayer.current_animation == "":
+		if $AnimationPlayer.current_animation == "" and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
 			$AnimationPlayer.play("Reload")
+			$GunAnimate/Gun/GunModel/AnimationPlayer.play("Reload")
 			ammo = capacity
 	
 	if event.is_action_pressed("fire"):
@@ -82,33 +85,47 @@ func _input(event: InputEvent) -> void:
 			if lastfire > 0.1 and $AnimationPlayer.current_animation == "":
 				lastfire = 0
 				$AnimationPlayer.play("Melee")
+				$SwingSound.play(0.1)
+				
 				var parts = main.get_children(true)
 				for part in parts:
 					
 					#parry projectiles
 					if part.name.begins_with("projectile"):
 						var dist = part.position.distance_to(global_position)
-						$ParrySound.play(0.1)
-						part.linear_velocity += (-get_parent().get_node("Camera3D").global_basis.z).normalized() * 25
-					
-					#damage rats
-					if part.name.begins_with("Rat"):
-						var dist = part.position.distance_to(global_position)
-						if dist < 15:
-							#knockback
-							var dir = (part.position - get_parent().get_node("Camera3D").global_position).normalized() * 20
-							part.linear_velocity += dir
-							
+						if dist < 20:
 							$ParrySound.play(0.1)
-							part.health -= 40
-							main.feed.emit(str(40), Color(1,0.5,0.5))
+							part.linear_velocity += (-get_parent().get_node("Camera3D").global_basis.z).normalized() * 25
 				
+				#melee rats
+				var dmg = 36
+				if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
+					dmg = 72
+				
+				var ray = get_node("../Camera3D/MeleeRaycast")
+				var collid = ray.get_collider()
+				if collid != null:
+					if collid.name.begins_with("Rat"):
+						collid.health -= dmg
+						get_node("..").camshake += 1
+						main.feed.emit(str(dmg), Color(1,0.5,0.5))
+						var dir = (collid.position - get_node("../Camera3D").global_position).normalized() * (dmg * 0.5)
+						collid.linear_velocity += dir
+						
+						if collid.rattype == "Armored":
+							if collid.armor > 0:
+								collid.get_node("ArmorBreakSound").play()
+							collid.armor = 0
+							collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
+							collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
+							collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
 
 func fire():
 	lastfire = 0.0
 	$ShootSound.pitch_scale = 0.96 + randf()*0.08
 	$ShootSound.play(0.1)
 	ammo -= 1
+	get_node("..").freq = recoil_frequency
 	
 	#pellets
 	for pellets in pellets:
@@ -132,11 +149,13 @@ func fire():
 		var spreaded = $GunAnimate/Gun.global_basis * spread_rot
 		
 		# 4. Assign to bullet
+		bullet.get_node("Raycast").add_exception(get_parent())
 		bullet.global_basis = spreaded
 		bullet.global_position = $GunAnimate/Gun/Origin.global_position
 		bullet.origin = $GunAnimate/Gun/Origin.global_position
 		bullet.velocity = spreaded.y * velocity + get_parent().velocity
 		bullet.damage = damage
+		bullet.damage_end = damagemin
 		bullet.show()
 		bullet.set_process(true)
 		bullet.set_physics_process(true)
@@ -179,6 +198,8 @@ func _process(delta: float) -> void:
 	recoilposh += recoilvelh * delta
 	crecoilpos += crecoilvel * delta
 	sprintoff += sprintvel / 5
+	if main.wave == 0 and ammo < capacity:
+		ammo = capacity
 	
 	if gunoff.y > 0:
 		gunoff.x = (-gunoff.y ** 2) * 2
@@ -201,7 +222,7 @@ func _process(delta: float) -> void:
 	if get_parent().name != "Backpack":
 		
 		#handle shooting
-		if firing == true and lastfire > (60.0 / firerate):
+		if firing == true and lastfire > (60.0 / firerate) and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
 			if ammo > 0 and reset == false and $AnimationPlayer.current_animation == "":
 				fire()
 		
@@ -227,7 +248,7 @@ func _process(delta: float) -> void:
 		if direction:
 			if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
 				sway = move_toward(sway, 1, delta / 2)
-				walksway = move_toward(walksway, 0.6, delta / 2)
+				walksway = move_toward(walksway, 0.4, delta / 2)
 				sprintvel += 0.025
 			else:
 				if get_parent().velocity.length_squared() / 5 < 4:
@@ -246,10 +267,11 @@ func _process(delta: float) -> void:
 		var cam = get_parent().find_child("Camera3D")
 		var diff = aimpos.distance_to(unaimpos)
 		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
+			sprintoff *= 1-delta*3
 			var dist = $GunAnimate/Gun.position.distance_to(aimpos)
 			$GunAnimate/Gun.position = $GunAnimate/Gun.position.move_toward(aimpos, aimspeed * delta * dist)
 		
-		charvely += get_parent().velocity.y * delta * 0.1
+		charvely += clampf(get_parent().velocity.y * delta * 0.1, -30, 20)
 		charvely *= 1-delta*3
 		
 		#make the gun sway
@@ -260,21 +282,21 @@ func _process(delta: float) -> void:
 		pass
 	
 	#recoil springs
-	var recoilinc = -recoilpos * 2
+	var recoilinc = -recoilpos * recoil_frequency
 	recoilvel += recoilinc
 	recoilvel *= 1-delta*5
 	
-	var recoilinch = -recoilposh * 2
+	var recoilinch = -recoilposh * recoil_frequency
 	recoilvelh += recoilinch
 	recoilvelh *= 1-delta*5
 	
-	var crecoilinc = -crecoilpos * 2
+	var crecoilinc = -crecoilpos * recoil_frequency
 	crecoilvel += crecoilinc
 	crecoilvel *= 1-delta*5
 		
 	var sprintinc = -sprintoff * 0.03
 	sprintvel += sprintinc
-	sprintvel *= 1-delta*4
+	sprintvel *= 1-delta*3
 	if sprintvel < 0:
-		sprintvel *= 1-delta*4
+		sprintvel *= 1-delta*3
 		

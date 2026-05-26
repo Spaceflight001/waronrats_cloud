@@ -29,7 +29,16 @@ font_size = 30
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p1pc"]
-bg_color = Color(0, 0.72038615, 0.3263962, 1)
+bg_color = Color(2.4065375e-06, 0.7459434, 0.3374333, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5sm3h"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q21lg"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3p1pc"]
+font_size = 50
 
 [node name="Buttons" type="CanvasLayer" unique_id=1004121363]
 script = ExtResource("1_pg40h")
@@ -102,6 +111,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_l2us2")
 text = "100 / 100"
 label_settings = SubResource("LabelSettings_q21lg")
 
+[node name="WaveLabel" type="Label" parent="." unique_id=1637559068]
+offset_left = 472.0
+offset_right = 689.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_l2us2")
+text = "WAVE 1: 15.0"
+label_settings = SubResource("LabelSettings_q21lg")
+horizontal_alignment = 1
+
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=660882753]
 anchors_preset = 7
 anchor_left = 0.5
@@ -118,3 +137,69 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_3p1pc")
 value = 50.0
 allow_greater = true
 allow_lesser = true
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=160871714]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -258.0
+offset_right = 142.0
+offset_bottom = -244.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/fill = SubResource("StyleBoxFlat_5sm3h")
+value = 50.0
+allow_greater = true
+allow_lesser = true
+show_percentage = false
+
+[node name="Crosshair" type="Panel" parent="." unique_id=1940948086]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+pivot_offset = Vector2(20, 20)
+theme_override_styles/panel = SubResource("StyleBoxFlat_q21lg")
+
+[node name="PausePanel" type="Panel" parent="." unique_id=688667395]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.5
+offset_top = -327.0
+offset_right = 577.5
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PausePanel" unique_id=1491923812]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.25
+offset_top = -44.5
+offset_right = 180.25
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_3p1pc")
+horizontal_alignment = 1
+vertical_alignment = 1

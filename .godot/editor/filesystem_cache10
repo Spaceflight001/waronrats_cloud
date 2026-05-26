@@ -1,60 +1,89 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1777628153
+::res://::1779782626
+bestiary.tscn::PackedScene::8454312188060517527::1778931314::0::1::::<><><>0<>0<><>::
+best_rat.gd::GDScript::7963510334794786285::1777994459::0::1::::<>Node3D<><>0<>0<><>::
 best_rat.tscn::PackedScene::285031955077066159::1777624394::0::1::::<><><>0<>0<><>::uid://b6l4mb1q00t6v::::res://Blends/rat_legged.glb<>uid://c7fvwyw2v30gu::::res://Textures/rat_skin.tres
-bullet.gd::GDScript::6063341574360868282::1777628153::0::1::::<>MeshInstance3D<><>0<>0<><>::
-bullet.tscn::PackedScene::5990094380082231282::1777627471::0::1::::<><><>0<>0<><>::uid://csnel5pco3587::::res://bullet.gd<>uid://c2b2g5mahceth::::res://bullet_hit.tscn
+bullet.gd::GDScript::6063341574360868282::1778385250::0::1::::<>MeshInstance3D<><>0<>0<><>::
+bullet.tscn::PackedScene::5990094380082231282::1778385176::0::1::::<><><>0<>0<><>::uid://csnel5pco3587::::res://bullet.gd<>uid://c2b2g5mahceth::::res://bullet_hit.tscn
 bullet_hit.gd::GDScript::8538671023305952438::1774496748::0::1::::<>Node3D<><>0<>0<><>::
-bullet_hit.tscn::PackedScene::6671656191182855709::1777626653::0::1::::<><><>0<>0<><>::uid://dtwgwt4hxlnp3::::res://bullet_hit.gd
-buttons.gd::GDScript::743109223095531889::1777478293::0::1::::<>CanvasLayer<><>0<>0<><>::
-buttons.tscn::PackedScene::1592059825071301752::1775187299::0::1::::<><><>0<>0<><>::uid://kt75u1005gyj::::res://buttons.gd<>uid://bcy6h43iqc5vq::::res://feed_label.gd
+bullet_hit.tscn::PackedScene::6671656191182855709::1778386526::0::1::::<><><>0<>0<><>::uid://dtwgwt4hxlnp3::::res://bullet_hit.gd
+buttons.gd::GDScript::743109223095531889::1779602964::0::1::::<>CanvasLayer<><>0<>0<><>::
+buttons.tscn::PackedScene::1592059825071301752::1779706066::0::1::::<><><>0<>0<><>::uid://kt75u1005gyj::::res://buttons.gd<>uid://bcy6h43iqc5vq::::res://feed_label.gd
 camera_3d.gd::GDScript::6505417938375671395::1773133868::0::1::::<>Camera3D<><>0<>0<><>::
-character.gd::GDScript::2551253620954006823::1777024682::0::1::::<>CharacterBody3D<><>0<>0<><>::
-character.tscn::PackedScene::4447874563357300227::1777626255::0::1::::<><><>0<>0<><>::uid://bcl31lg18cp5p::::res://character.gd<>uid://cyr31rt5f5c0j::::res://gun_node.tscn<>uid://d3rwnetrqdevd::::res://throw_node.tscn<>uid://bvs7navwhaipf::::res://Sounds/whoosh.mp3
-explosion.gd::GDScript::6951177036532180293::1777024441::0::1::::<>Node3D<><>0<>0<><>::
-explosion.tscn::PackedScene::6916804825812419164::1776952294::0::1::::<><><>0<>0<><>::uid://c6bg4t72vv5dp::::res://explosion.gd
+character.gd::GDScript::2551253620954006823::1779722870::0::1::::<>CharacterBody3D<><>0<>0<><>::
+character.tscn::PackedScene::4447874563357300227::1779698068::0::1::::<><><>0<>0<><>::uid://bcl31lg18cp5p::::res://character.gd<>uid://cyr31rt5f5c0j::::res://gun_node.tscn<>uid://d3rwnetrqdevd::::res://throw_node.tscn<>uid://dljprficynlt5::::res://use_node.tscn<>uid://bvs7navwhaipf::::res://Sounds/whoosh.mp3<>uid://brnqf3fyrg3im::::res://Sounds/footstep concrete.mp3
+default_bus_layout.tres::AudioBusLayout::4197747942626492846::1779589008::0::1::::<><><>0<>0<><>::
+explosion.gd::GDScript::6951177036532180293::1779033389::0::1::::<>Node3D<><>0<>0<><>::
+explosion.tscn::PackedScene::6916804825812419164::1779190618::0::1::::<><><>0<>0<><>::uid://c6bg4t72vv5dp::::res://explosion.gd
+export_presets.cfg::TextFile::-1::1778340798::0::1::::<><><>0<>0<><>::
 feed_label.gd::GDScript::2578239731216351714::1775192430::0::1::::<>Label<><>0<>0<><>::
-gun_node.gd::GDScript::6693234528416841462::1777626255::0::1::::<>Node3D<><>0<>0<><>::
-gun_node.tscn::PackedScene::6494215466576146851::1777627942::0::1::::<><><>0<>0<><>::uid://c2miuhtuirnwo::::res://gun_node.gd<>uid://cvxjvl70it2gu::::res://Sounds/gun_shot_1.mp3<>uid://crlv8kbqb66qo::::res://bullet.tscn<>uid://b45n6ttqnpm65::::res://Sounds/parry_1.mp3
+gun_node.gd::GDScript::6693234528416841462::1779723022::0::1::::<>Node3D<><>0<>0<><>::
+gun_node.tscn::PackedScene::6494215466576146851::1779608140::0::1::::<><><>0<>0<><>::uid://c2miuhtuirnwo::::res://gun_node.gd<>uid://cvxjvl70it2gu::::res://Sounds/gun_shot_1.mp3<>uid://crlv8kbqb66qo::::res://bullet.tscn<>uid://cvylitpkxn4gm::::res://Sounds/weapon_swing.mp3<>uid://b45n6ttqnpm65::::res://Sounds/parry_1.mp3<>uid://4q5pam2jpuu7::::res://Models/tommy.glb
 icon.svg::CompressedTexture2D::2273189165845386962::1773072405::1773072419::1::::<><><>0<>0<>12e6ef2e668b8d6c1d98d266d7898f1d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-main.gd::GDScript::6442784276470684065::1777628153::0::1::::<>Node<><>0<>0<><>::
-main.tscn::PackedScene::7793011516869929393::1777621206::0::1::::<><><>0<>0<><>::uid://b4mt3x6cc3hol::::res://character.tscn<>uid://cx16ylnc8k3vh::::res://main.gd<>uid://wxg80tyhxg8w::::res://buttons.tscn<>uid://crlv8kbqb66qo::::res://bullet.tscn<>uid://c2b2g5mahceth::::res://bullet_hit.tscn<>uid://dpx83l3w3rlf7::::res://Sounds/hitmarker.wav<>uid://cmohlvu0yt5ec::::res://Sounds/killmarker.wav<>uid://d23br861wktdv::::res://Textures/grass.tres<>uid://dkxohl5jmaqob::::res://Textures/metal.tres
-projectile.gd::GDScript::524151215023939391::1777130573::0::1::::<>RigidBody3D<><>0<>0<><>::
-projectile.tscn::PackedScene::9146041109521501572::1777626255::0::1::::<><><>0<>0<><>::uid://hp5xugkkl1ex::::res://projectile.gd<>uid://rkgg1rle0qsf::::res://Sounds/freesound_community-hq-explosion-6288.mp3
-rat.gd::GDScript::8199189396487436891::1777628153::0::1::::<>RigidBody3D<><>0<>0<><>::
-rat.tscn::PackedScene::4363299976201348337::1777625579::0::1::::<><><>0<>0<><>::uid://do20pl4skygoh::::res://rat.gd<>uid://ecco1p0bfxq2::::res://best_rat.tscn<>uid://crd11ah0r4wav::::res://rat_legged.tscn<>uid://b45n6ttqnpm65::::res://Sounds/parry_1.mp3<>uid://dlpt37uolgffp::::res://best_rat.gd
+main menu.wav::AudioStreamWAV::174311672340545477::1777133761::1777890373::1::::<><><>0<>0<>4b00c2151b579cb7a27a81d9e26eca54<>res://.godot/imported/main menu.wav-313e843320920c198e11df511dbd9d40.sample::
+main.gd::GDScript::6442784276470684065::1779719475::0::1::::<>Node<><>0<>0<><>::
+main.tscn::PackedScene::7793011516869929393::1779718188::0::1::::<><><>0<>0<><>::uid://b4mt3x6cc3hol::::res://character.tscn<>uid://cx16ylnc8k3vh::::res://main.gd<>uid://wxg80tyhxg8w::::res://buttons.tscn<>uid://crlv8kbqb66qo::::res://bullet.tscn<>uid://b6kk25cogimom::::res://settings.tscn<>uid://c2b2g5mahceth::::res://bullet_hit.tscn<>uid://dpx83l3w3rlf7::::res://Sounds/hitmarker.wav<>uid://1dq1gykxsse0::::res://Sounds/armor_hit.wav<>uid://cmohlvu0yt5ec::::res://Sounds/killmarker.wav<>uid://d23br861wktdv::::res://Textures/grass.tres<>uid://dkxohl5jmaqob::::res://Textures/metal.tres<>uid://fqabtpvpm8g4::::res://Textures/menu_buttons.tscn<>uid://blvqa1o37r30a::::res://Sounds/cleared rats.wav<>uid://cqo5gjfj3bov::::res://main menu.wav
+projectile.gd::GDScript::524151215023939391::1778386472::0::1::::<>RigidBody3D<><>0<>0<><>::
+projectile.tscn::PackedScene::9146041109521501572::1779532844::0::1::::<><><>0<>0<><>::uid://hp5xugkkl1ex::::res://projectile.gd<>uid://rkgg1rle0qsf::::res://Sounds/freesound_community-hq-explosion-6288.mp3<>uid://dmxyk55athemb::::res://Models/mills bomb.glb
+pursuit_rat.wav::AudioStreamWAV::9034762426361763390::1778848856::1778848857::1::::<><><>0<>0<>e5f23972f127ba2f5cc6470c5325b900<>res://.godot/imported/pursuit_rat.wav-e5c745f7e860738178c75bae631f3705.sample::
+rat.gd::GDScript::8199189396487436891::1779115340::0::1::::<>RigidBody3D<><>0<>0<><>::
+rat.tscn::PackedScene::4363299976201348337::1778946411::0::1::::<><><>0<>0<><>::uid://do20pl4skygoh::::res://rat.gd<>uid://ecco1p0bfxq2::::res://best_rat.tscn<>uid://b45n6ttqnpm65::::res://Sounds/parry_1.mp3<>uid://32k2nnwkik5m::::res://Models/best_rat.tscn<>uid://h0pvcolqeb1m::::res://Sounds/armor_break.wav<>uid://codjp2kmuvqvt::::res://Sounds/rat_bite.mp3<>uid://cjagx7f87hp60::::res://Sounds/pursuit_rat.wav<>uid://clqp2aq6hjlcc::::res://Sounds/rat_squeak (3).mp3
 rat_legged.glb::PackedScene::3848055140747742889::1775316586::1775318172::1::::<><><>0<>0<>39d79592329a7b49c31fdb91127e63da<>res://.godot/imported/rat_legged.glb-0a71a6b14d7d3c658207d660aee87079.scn::uid://b2vy4iurdow1w::::res://rat_legged_Cube.png
 rat_legged.tscn::PackedScene::5973869926921786821::1775651943::0::1::::<><><>0<>0<><>::uid://bu3a52j4i4ten::::res://rat_legged.glb<>uid://c7fvwyw2v30gu::::res://Textures/rat_skin.tres<>uid://b2vy4iurdow1w::::res://rat_legged_Cube.png
 rat_legged_Cube.png::CompressedTexture2D::4326380842464745122::1775316592::1775316596::1::::<><><>0<>0<>fcf2973c76ea1509fcdd9ceb755039c8<>res://.godot/imported/rat_legged_Cube.png-3763e8d55afeaa73bee838213dc9c09a.s3tc.ctex::
 rat_model.tscn::PackedScene::1596644190309202629::1776052089::0::1::::<><><>0<>0<><>::uid://6y16tn8fo402::::res://Models/rat.glb
 rat_skin.tres::StandardMaterial3D::8491501054652829881::1775319185::0::1::::<><><>0<>0<><>::
-best_rat.gd::GDScript::7963510334794786285::1777624446::0::1::::<>Node3D<><>0<>0<><>::
+settings.gd::GDScript::9219735068589814983::1779719763::0::1::::<>CanvasLayer<><>0<>0<><>::
+settings.tscn::PackedScene::4583575579810355448::1779722772::0::1::::<><><>0<>0<><>::uid://d4mdxpephj4q2::::res://settings.gd
 smoke.png::CompressedTexture2D::7470603622463085937::1773470810::1774442466::1::::<><><>0<>0<>b4c485ffe54ab008a5b7d0c95763b11a<>res://.godot/imported/smoke.png-1dd42aa5792ef5e83f35f3747dc7c67d.s3tc.ctex::
-throw_node.gd::GDScript::7615541003699669019::1777628153::0::1::::<>Node3D<><>0<>0<><>::
-throw_node.tscn::PackedScene::9161003324163443285::1775184094::0::1::::<><><>0<>0<><>::uid://dgra326p7dnmx::::res://throw_node.gd
+symbol.webp::CompressedTexture2D::633361474921386232::1778340720::1778340746::1::::<><><>0<>0<>98ed1068b58af4b048fbb7e9406aa088<>res://.godot/imported/symbol.webp-8c74d9ead4d100b10f708bdaade44d8c.ctex::
+throw_node.gd::GDScript::7615541003699669019::1779008373::0::1::::<>Node3D<><>0<>0<><>::
+throw_node.tscn::PackedScene::9161003324163443285::1779007390::0::1::::<><><>0<>0<><>::uid://dgra326p7dnmx::::res://throw_node.gd<>uid://dmxyk55athemb::::res://Models/mills bomb.glb
+use_node.gd::GDScript::3414716326419442922::1778340239::0::1::::<>Node3D<><>0<>0<><>::
+use_node.tscn::PackedScene::7950860119370730872::1778339776::0::1::::<><><>0<>0<><>::uid://bowd45ehd648m::::res://use_node.gd<>uid://cjxhqn0138210::::res://Sounds/heal.wav
+war on rats.webp::CompressedTexture2D::1767546950599117675::1777738001::1777738055::1::::<><><>0<>0<>1983a31c4e538ec5531e7031e5d590e8<>res://.godot/imported/war on rats.webp-ea12bf86654e289a18805b49aa6f0add.ctex::
 ::res://Blends/::1776343861
 rat_legged.blend::PackedScene::6155871856316308853::1776343861::1776257127::0::::<><><>0<>0<>50344879ab3d5f20faa777d32183a601<>::
 rat_legged.glb::PackedScene::4586765307533494487::1776257176::1776340311::1::::<><><>0<>0<>183426a9f5f7e9e90afa497b66c91775<>res://.godot/imported/rat_legged.glb-1bd1d5584a4ad13bf072ef715b6860ec.scn::uid://br10iru38eimw::::res://Blends/rat_legged_Cube.png
 rat_legged_Cube.png::CompressedTexture2D::3634837983425105150::1776257195::1776340310::1::::<><><>0<>0<>1a36bed497d56009c18b3fb8b70035d3<>res://.godot/imported/rat_legged_Cube.png-740444609522f90a96db7a65f70c3525.s3tc.ctex::
 ::res://Blends/textures/::1776257134
 Cube.001 Base Color.png::CompressedTexture2D::5825388204710594866::1776257127::1776257134::1::::<><><>0<>0<>ae238be1e98f9ba7d2535756657ab8a9<>res://.godot/imported/Cube.001 Base Color.png-3d30a1a4a484e9926b67921bac24dce3.ctex::
-::res://Models/::1776354157
-rat_legged.glb::PackedScene::3984685551135609549::1776354156::1776354157::1::::<><><>0<>0<>c93ccddc1e3db87544cbfc7a91dd008c<>res://.godot/imported/rat_legged.glb-50d2c2b609cc566a435f9e32e2214d81.scn::uid://bo1w7dx7d5eth::::res://Models/rat_legged_Cube.png
-rat_legged_Cube.png::CompressedTexture2D::3424131430036606461::1776354157::1776354157::1::::<><><>0<>0<>19d922ad2217b593261e8d53b813158f<>res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.s3tc.ctex::
+::res://Models/::1779600537
+best_rat.tscn::PackedScene::2021681911486896528::1779119125::0::1::::<><><>0<>0<><>::uid://bw1hgok35ftsv::::res://Models/rat_legged.glb<>uid://dlpt37uolgffp::::res://best_rat.gd<>uid://c7fvwyw2v30gu::::res://Textures/rat_skin.tres
+mills bomb.glb::PackedScene::8050485550914818065::1778913307::1778913309::1::::<><><>0<>0<>4995781cf422de1b622e065dffe1cc54<>res://.godot/imported/mills bomb.glb-836ccc50b6466cade398d56cc48754ff.scn::
+rat_legged.glb::PackedScene::3984685551135609549::1777994041::1778066498::1::::<><><>0<>0<>fe6d47f6ac92918bee384a72bc550f15<>res://.godot/imported/rat_legged.glb-50d2c2b609cc566a435f9e32e2214d81.scn::uid://bo1w7dx7d5eth::::res://Models/rat_legged_Cube.png
+rat_legged_Cube.png::CompressedTexture2D::3424131430036606461::1776354157::1778066496::1::::<><><>0<>0<>19d922ad2217b593261e8d53b813158f<>res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.s3tc.ctex::
+tommy.glb::PackedScene::2070354826036512768::1779600535::1779600537::1::::<><><>0<>0<>fae547e89f1f99c14ecc6ffcf4a82b9d<>res://.godot/imported/tommy.glb-a6379533ac004eb5fb232612347741ea.scn::
 ::res://Scripts/::1776956917
 tennis_rat.gd::GDScript::3804883165816677745::1776956917::0::1::::<>Node<><>0<>0<><>::
-::res://Sounds/::1777630140
+::res://Sounds/::1779526803
+armor_break.wav::AudioStreamWAV::543879733076513284::1778152233::1778152260::1::::<><><>0<>0<>1940ee430219d900866a3d675859d51e<>res://.godot/imported/armor_break.wav-03cf856680dc890a7f7176d0b60c5e9e.sample::
 armor_hit.wav::AudioStreamWAV::1832121323078037289::1777630052::1777630145::1::::<><><>0<>0<>26e4a7f163ef088f0075a6042d709e7b<>res://.godot/imported/armor_hit.wav-834084381d9805d3bc0a3a148a6f8863.sample::
+cleared rats.wav::AudioStreamWAV::3202822756980997578::1777801563::1777801603::1::::<><><>0<>0<>e48b0f6ec356c705ba7a0e5167f49c24<>res://.godot/imported/cleared rats.wav-4320998c76b12e66a28c7b086a35b629.sample::
+footstep concrete.mp3::AudioStreamMP3::3607449816687479052::1779523194::1779523316::1::::<><><>0<>0<>a664071ce45c5f35e5e92540fdf3514c<>res://.godot/imported/footstep concrete.mp3-0a86ec1be2a2ca6b8562f7d5bf1d0078.mp3str::
 freesound_community-hq-explosion-6288.mp3::AudioStreamMP3::1214230528482091985::1775559252::1775559383::1::::<><><>0<>0<>49b5511308b4058fac8768489eaa1324<>res://.godot/imported/freesound_community-hq-explosion-6288.mp3-10ec1ff3997304d8c641f530f38d19a3.mp3str::
 gun_shot_1.mp3::AudioStreamMP3::6294872355073105412::1769935697::1773217626::1::::<><><>0<>0<>df7d92f38e06e2698b2cce3f00764d7f<>res://.godot/imported/gun_shot_1.mp3-e0c9929eb7131e3e10d485c2f275f6a0.mp3str::
+heal.wav::AudioStreamWAV::5452475962767441857::1778252338::1778252400::1::::<><><>0<>0<>2da1c213dff2aa06277081aca661cbac<>res://.godot/imported/heal.wav-1b98610058634e40bbc5de69487e3ce1.sample::
 hitmarker.wav::AudioStreamWAV::8261629679032847230::1774660824::1774660899::1::::<><><>0<>0<>35f3119f30bfb3e831394b7c8d2ab879<>res://.godot/imported/hitmarker.wav-b3dc1bf1a845f3db85a3762ba6dcb7b3.sample::
 killmarker.wav::AudioStreamWAV::5644454577336927290::1774661844::1774661893::1::::<><><>0<>0<>98ab6b1d06866e300948f6cbfe1ddf4d<>res://.godot/imported/killmarker.wav-39127afd359e31aac4efc1d206c2ffab.sample::
 magiaz-grenade_explosion-416955.mp3::AudioStreamMP3::4393216797486072181::1775559325::1775559383::1::::<><><>0<>0<>3a3f6f44443de1049c235c361cfd35ad<>res://.godot/imported/magiaz-grenade_explosion-416955.mp3-12535acf4665b6ef52ae9598bf77c34b.mp3str::
 parry_1.mp3::AudioStreamMP3::4484674190374729588::1776437407::1776437544::1::::<><><>0<>0<>2fb482270f4e07159ce324cc34965682<>res://.godot/imported/parry_1.mp3-39c69d5f8514da972daf71f02c826ff9.mp3str::
+pursuit_rat.wav::AudioStreamWAV::5404948025358556939::1778912968::1778913023::1::::<><><>0<>0<>21e01153aeba45062fa5efb318588c66<>res://.godot/imported/pursuit_rat.wav-c15f04e90538114e7547f30e12ef7dad.sample::
+rat_bite.mp3::AudioStreamMP3::5762252985575600901::1778931090::1778943853::1::::<><><>0<>0<>88730437cce0d95fcb318c5723ce46ed<>res://.godot/imported/rat_bite.mp3-4809e73d535355bd6dea5cddffd0e3f1.mp3str::
+rat_squeak (1).mp3::AudioStreamMP3::3709283562827575723::1778945714::1778946304::1::::<><><>0<>0<>67044318a49826f63e35a754843d78f2<>res://.godot/imported/rat_squeak (1).mp3-c3d2544322a8606bad3ce85b8c6f6a90.mp3str::
+rat_squeak (2).mp3::AudioStreamMP3::7002651986881488025::1778945726::1778946304::1::::<><><>0<>0<>e397c97b9fc833809d39d82e580d2c4b<>res://.godot/imported/rat_squeak (2).mp3-9fdd2de25218a02cdc1b3a42bc56a0c0.mp3str::
+rat_squeak (3).mp3::AudioStreamMP3::5578907688931533578::1777629585::1778946304::1::::<><><>0<>0<>6e2c5385925a387cb9ec1bf4a68ee948<>res://.godot/imported/rat_squeak (3).mp3-850353c6c171688d91f3d1a6fefd40d0.mp3str::
+weapon_swing.mp3::AudioStreamMP3::6297035344755340708::1778931154::1778931218::1::::<><><>0<>0<>8aeb61e91418acc95150594d51b61b16<>res://.godot/imported/weapon_swing.mp3-f00c769ee59cd68a5acbc16e9229c84a.mp3str::
+whoosh 2.mp3::AudioStreamMP3::3203702592048521558::1779526699::1779526803::1::::<><><>0<>0<>eb2ea815f690f9da416cf2541580b946<>res://.godot/imported/whoosh 2.mp3-f241778bae12591bf38b7744aea0eb7f.mp3str::
 whoosh.mp3::AudioStreamMP3::3899511392203983763::1777124278::1777129851::1::::<><><>0<>0<>35a5ce9ce1737de18560cb6bbbc95066<>res://.godot/imported/whoosh.mp3-3e12cb6f2992dc86c787b6d6eb99c785.mp3str::
 youssefmizani-distant-fiery-explosion-510624 (1).mp3::AudioStreamMP3::982341620897219577::1775559289::1775559383::1::::<><><>0<>0<>787335e0006dadf68b104dc25ac8ce9e<>res://.godot/imported/youssefmizani-distant-fiery-explosion-510624 (1).mp3-d7fdd89eb938750765f9d1e82a8516c3.mp3str::
 youssefmizani-distant-fiery-explosion-510624.mp3::AudioStreamMP3::1477575803691896974::1775559285::1775559383::1::::<><><>0<>0<>383a0267f4830c5f244f607aa44f5437<>res://.godot/imported/youssefmizani-distant-fiery-explosion-510624.mp3-e7a1ad44e9bdb03da9b0bc9b5160c186.mp3str::
-::res://Textures/::1777623859
-rat_skin.tres::StandardMaterial3D::7030521892689590484::1777621186::0::1::::<><><>0<>0<><>::
+::res://Textures/::1779719497
+blood.tres::StandardMaterial3D::5660612009305522234::1778081149::0::1::::<><><>0<>0<><>::
+damaged.tres::StandardMaterial3D::2838492712215382866::1777994608::0::1::::<><><>0<>0<><>::
+grass.tres::StandardMaterial3D::9112256264279628151::1779698068::0::1::::<><><>0<>0<><>::
+menu_buttons.gd::GDScript::359531497484447486::1779718917::0::1::::<>CanvasLayer<><>0<>0<><>::
+menu_buttons.tscn::PackedScene::383977070139441181::1779719497::0::1::::<><><>0<>0<><>::uid://fefowrjln71s::::res://Textures/menu_buttons.gd<>uid://0ghifqk1p5md::::res://war on rats.webp
 metal.tres::StandardMaterial3D::7909494338785024509::1777618968::0::1::::<><><>0<>0<><>::
-grass.tres::StandardMaterial3D::9112256264279628151::1777619136::0::1::::<><><>0<>0<><>::
-damaged.tres::StandardMaterial3D::2838492712215382866::1777623859::0::1::::<><><>0<>0<><>::
+rat_skin.tres::StandardMaterial3D::7030521892689590484::1779698069::0::1::::<><><>0<>0<><>::
+war on rats.webp::CompressedTexture2D::1893382389719149722::1777738001::1777738055::1::::<><><>0<>0<>428059bbe086371b2ec43473ea619feb<>res://.godot/imported/war on rats.webp-4f343d5c2d02c3fc34f232b2353d8525.ctex::

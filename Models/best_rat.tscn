@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://32k2nnwkik5m"]
+
+[ext_resource type="PackedScene" uid="uid://bw1hgok35ftsv" path="res://Models/rat_legged.glb" id="1_bojo8"]
+[ext_resource type="Script" uid="uid://dlpt37uolgffp" path="res://best_rat.gd" id="2_3cmf6"]
+[ext_resource type="Material" uid="uid://c7fvwyw2v30gu" path="res://Textures/rat_skin.tres" id="3_yf74u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf74u"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(1, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eqlck"]
+albedo_color = Color(0.9298864, 0.56927186, 0.55295825, 1)
+
+[node name="rat_legged" unique_id=1953934802 instance=ExtResource("1_bojo8")]
+script = ExtResource("2_3cmf6")
+
+[node name="Head" parent="Armature" parent_id_path=PackedInt32Array(954235232) index="0" unique_id=1505758630]
+material_overlay = SubResource("StandardMaterial3D_yf74u")
+surface_material_override/0 = ExtResource("3_yf74u")
+
+[node name="HeadArmor" parent="Armature/Head" index="1" unique_id=1571545336]
+visible = false
+
+[node name="Helmet" parent="Armature/Head" index="2" unique_id=1937759056]
+visible = false
+
+[node name="Tail" parent="Armature" parent_id_path=PackedInt32Array(954235232) index="1" unique_id=1110116824]
+material_overlay = SubResource("StandardMaterial3D_yf74u")
+surface_material_override/0 = SubResource("StandardMaterial3D_eqlck")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(954235232) index="2" unique_id=1408014748]
+bones/1/position = Vector3(0.51157486, 3.5275784, 1.0044972)
+bones/1/rotation = Quaternion(0.70458657, 0.021497397, -0.025263386, 0.70884234)
+bones/2/rotation = Quaternion(0.054854497, -0.026358392, -0.022076553, 0.9979022)
+bones/3/position = Vector3(0.5314079, 1.3531889, 1.0613832)
+bones/3/rotation = Quaternion(0.75627404, 0.029331427, -0.025097154, 0.6531152)
+bones/4/rotation = Quaternion(-0.4742189, -0.029362502, 0.014406731, 0.8797993)
+bones/5/position = Vector3(-0.511578, 3.5275784, 1.0044955)
+bones/5/rotation = Quaternion(0.7045865, -0.021498626, 0.025264613, 0.70884234)
+bones/6/rotation = Quaternion(0.054854505, 0.026358388, 0.022076465, 0.9979023)
+bones/7/position = Vector3(-0.5314114, 1.3531889, 1.0613815)
+bones/7/rotation = Quaternion(0.75627404, -0.0293325, 0.02509839, 0.6531151)
+bones/8/rotation = Quaternion(-0.47421893, 0.029362489, -0.014406686, 0.8797992)
+
+[node name="LowerArm_R" parent="Armature/Skeleton3D" index="0" unique_id=1927174340]
+transform = Transform3D(0.99207884, -0.10615955, 0.06715385, -0.103860505, -0.9939186, -0.03687328, 0.070659496, 0.029609196, -0.99706113, -0.5705174, -1.398972, 0.9730031)
+
+[node name="Racket" parent="Armature/Skeleton3D/LowerArm_R" index="0" unique_id=311584238]
+visible = false
+
+[node name="Torso" parent="Armature/Skeleton3D" index="1" unique_id=1170383179]
+visible = false
+
+[node name="Armor" parent="Armature/Skeleton3D/Torso" index="0" unique_id=1412624793]
+visible = false
+
+[node name="Body" parent="Armature/Skeleton3D" index="2" unique_id=61595085]
+material_overlay = SubResource("StandardMaterial3D_yf74u")
+surface_material_override/0 = ExtResource("3_yf74u")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1208580493]
+deterministic = true

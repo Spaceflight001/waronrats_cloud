@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://do20pl4skygoh" path="res://rat.gd" id="1_pmwci"]
 [ext_resource type="PackedScene" uid="uid://ecco1p0bfxq2" path="res://best_rat.tscn" id="3_172ra"]
-[ext_resource type="PackedScene" uid="uid://crd11ah0r4wav" path="res://rat_legged.tscn" id="3_p3nl4"]
 [ext_resource type="AudioStream" uid="uid://b45n6ttqnpm65" path="res://Sounds/parry_1.mp3" id="4_172ra"]
-[ext_resource type="Script" uid="uid://dlpt37uolgffp" path="res://best_rat.gd" id="4_ja7ka"]
+[ext_resource type="PackedScene" uid="uid://32k2nnwkik5m" path="res://Models/best_rat.tscn" id="4_eotln"]
+[ext_resource type="AudioStream" uid="uid://h0pvcolqeb1m" path="res://Sounds/armor_break.wav" id="4_ja7ka"]
+[ext_resource type="AudioStream" uid="uid://codjp2kmuvqvt" path="res://Sounds/rat_bite.mp3" id="4_nqrbo"]
+[ext_resource type="AudioStream" uid="uid://cjagx7f87hp60" path="res://Sounds/pursuit_rat.wav" id="5_eotln"]
+[ext_resource type="AudioStream" uid="uid://clqp2aq6hjlcc" path="res://Sounds/rat_squeak (3).mp3" id="6_wev1m"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pmwci"]
 friction = 0.0
@@ -20,6 +23,7 @@ size = Vector3(1, 1, 1.7)
 size = Vector3(0.6, 0.5, 0.5)
 
 [node name="Rat" type="RigidBody3D" unique_id=2086646947]
+process_mode = 1
 input_ray_pickable = false
 physics_material_override = SubResource("PhysicsMaterial_pmwci")
 gravity_scale = 0.0
@@ -28,6 +32,7 @@ continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 8
 linear_damp = 1.0
+angular_damp = 10.0
 script = ExtResource("1_pmwci")
 
 [node name="CollisionRay" type="RayCast3D" parent="." unique_id=852237630]
@@ -42,19 +47,15 @@ hit_from_inside = true
 [node name="NavigationAgent" type="NavigationAgent3D" parent="." unique_id=1100230062]
 navigation_layers = 3
 
-[node name="rat_legged2" parent="." unique_id=1749274222 instance=ExtResource("3_p3nl4")]
-transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 0, 0.1, 0)
-visible = false
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1055589215]
 transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 0.99999994, 0, 0.050000012, 0.19999997)
 shape = SubResource("BoxShape3D_pmwci")
 
 [node name="Sizer" type="Node3D" parent="." unique_id=1126142684]
 
-[node name="rat_legged" parent="." unique_id=1905162544 instance=ExtResource("3_172ra")]
+[node name="rat_legged3" parent="." unique_id=1905162544 instance=ExtResource("3_172ra")]
 transform = Transform3D(-0.29999998, 0, 4.5298737e-08, 0, 0.29999998, 0, -4.5298737e-08, 0, -0.29999998, -0.21000001, 0.16, 0.3)
-script = ExtResource("4_ja7ka")
+visible = false
 
 [node name="ParryArea" type="Area3D" parent="." unique_id=864704403]
 visible = false
@@ -73,8 +74,37 @@ stream = ExtResource("4_172ra")
 max_distance = 30.0
 max_polyphony = 50
 
+[node name="BiteSound" type="AudioStreamPlayer3D" parent="." unique_id=338070134]
+stream = ExtResource("4_nqrbo")
+volume_db = 2.0
+pitch_scale = 2.0
+max_distance = 200.0
+max_polyphony = 50
+
+[node name="ArmorBreakSound" type="AudioStreamPlayer3D" parent="." unique_id=1269812658]
+stream = ExtResource("4_ja7ka")
+volume_db = 2.0
+max_distance = 30.0
+max_polyphony = 50
+
+[node name="SqueakSound" type="AudioStreamPlayer3D" parent="." unique_id=385665800]
+stream = ExtResource("6_wev1m")
+volume_db = 2.0
+max_distance = 30.0
+max_polyphony = 50
+
+[node name="PursuitSound" type="AudioStreamPlayer3D" parent="." unique_id=2045796670]
+stream = ExtResource("5_eotln")
+volume_db = 2.0
+max_distance = 200.0
+max_polyphony = 50
+bus = &"ReverbBus"
+
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=16501885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35000002, -0.75)
 shape = SubResource("BoxShape3D_ja7ka")
+
+[node name="rat_legged" parent="." unique_id=1953934802 instance=ExtResource("4_eotln")]
+transform = Transform3D(-0.3, 0, 4.5298744e-08, 0, 0.3, 0, -4.5298744e-08, 0, -0.3, 0, 0.2, 0.1)
 
 [connection signal="body_entered" from="ParryArea" to="." method="_on_parry_area_body_entered"]

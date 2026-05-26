@@ -24,7 +24,7 @@ var floornormal: Vector3 = Vector3.ZERO
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	get_node("rat_legged/AnimationPlayer").play("Run")
+	get_node("rat_legged/AnimationPlayer").play("Run2")
 
 #calls when idle
 func _on_idle():
@@ -81,7 +81,10 @@ func _physics_process(delta: float) -> void:
 			linear_velocity.y += 10
 	
 	var look: Vector3
-	get_node("rat_legged/AnimationPlayer").speed_scale = 5 / $Sizer.scale.x
+	var flatspeed = linear_velocity
+	flatspeed.y = 0
+	var speedscale = (flatspeed.length_squared() / 8) / ($Sizer.scale.x * 2)
+	get_node("rat_legged/AnimationPlayer").speed_scale = speedscale
 	
 	#state machine
 	match state:
@@ -89,22 +92,35 @@ func _physics_process(delta: float) -> void:
 			_on_idle()
 	
 	#move the rat forward
-	linear_velocity += -global_basis.z * 10 * delta
+	linear_velocity += -global_basis.z * 12 * delta
+	if rattype == "Pursuit":
+		linear_velocity += -global_basis.z * 36 * delta
+		$PursuitSound.pitch_scale = 1 + linear_velocity.length_squared() * 0.01
 	
-	#kill if fall
+	#delete if fall
 	if global_position.y < -100:
-		health = 0.0
+		main.rats -= 1
+		if main.rats == 0:
+			main.get_node("ClearedRats").play()
+			main.feed.emit("CLEARED RATS", Color(0.5,1,0.5), 500)
+		queue_free()
 	
 	#health logic
 	if health <= 0.0:
 		main.feed.emit("KILLED RAT", killcolor, 100)
 		main.get_node("Killmarker").play()
 		main.rats -= 1
+		if main.rats == 0:
+			main.get_node("ClearedRats").play()
+			main.feed.emit("CLEARED RATS", Color(0.5,1,0.5), 500)
+			main.get_node("Character").health += 10
 		queue_free()
 	
 	#look at player
 	var lookat = global_transform.looking_at(playerpos, Vector3.UP)
 	global_transform = global_transform.interpolate_with(lookat, 6 * delta)
+	if rattype == "Pursuit":
+		global_transform = global_transform.interpolate_with(lookat, 6 * delta)
 	rotation.x = 0
 	rotation.z = 0
 	
@@ -113,11 +129,20 @@ func _physics_process(delta: float) -> void:
 	for collider in colliders:
 		if collider.name == "Character" and lastdamage > 1:
 			lastdamage = 0.0
-			collider.health = move_toward(collider.health, 0, 5)
+			collider.health = move_toward(collider.health, 0, 15)
 			var mult: float = collider.health / 100
 			main.get_node("Buttons/Sideblack").modulate.a = 1
+			$SqueakSound.play()
+			$BiteSound.play(0.35)
+			
+			#knockback abilty
+			if rattype == "Armored":
+				var dir = (collider.position - position).normalized()
+				collider.velocity += dir * 20
+			
 			if collider.health > 0:
 				main.get_node("Character").camvel += Vector3(mult * (randf() - randf()),mult * (randf() - randf()),0)
+				main.get_node("Character").camshake += 3
 			#main.get_node("Character/GunNode").recoilvel += randf() - randf()
 			#main.get_node("Character/GunNode").recoilvelh += randf() - randf()
 	
@@ -137,6 +162,8 @@ func _physics_process(delta: float) -> void:
 				var dist = part.position.distance_to(position)
 				if dist < 8 and lastability > 5:
 					lastability = 0
+					get_node("rat_legged3/AnimationPlayer").stop()
+					get_node("rat_legged3/AnimationPlayer").play("Parry")
 					$ParrySound.play(0.1)
 					part.linear_velocity = (playerpos - position).normalized() * 15
 	

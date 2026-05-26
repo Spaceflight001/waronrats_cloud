@@ -8,7 +8,9 @@ var destroy: bool = false
 var hitcolor:Color = Color(1,0.5,0.5)
 var killcolor:Color = Color(0.8,0,0)
 
+@export var explode_damage: float
 @export var maxdist: float
+@export var fusetime: float
 
 func get_parts_in_radius(position: Vector3, radius: float, collision_mask: int = 0xFFFFFFFF):
 	# 1. Get the direct physics state
@@ -53,9 +55,17 @@ func explode():
 				var dist: float = part["collider"].position.distance_squared_to(position)
 				if dist <= maxdist:
 					var reduc: float = (maxdist - dist) / maxdist
-					var simple: float = float(roundf(200 * reduc * 10)/10)
-					part["collider"].health -= 200 * reduc
+					var simple: float = float(roundf(explode_damage * reduc * 10)/10)
+					part["collider"].health -= explode_damage * reduc
 					main.feed.emit(str(simple), hitcolor)
+					var flingvel = Vector3(randf() - 0.5,randf() - 0.5,randf() - 0.5) * 20 * reduc
+					part["collider"].angular_velocity = flingvel
+			elif part["collider"].is_class("RigidBody2D"):
+				var dist: float = part["collider"].position.distance_squared_to(position)
+				if dist < maxdist:
+					var reduc: float = (maxdist - dist) / maxdist
+					var flingvel = Vector3(randf() - 0.5,randf() - 0.5,randf() - 0.5) * 20 * reduc
+					part["collider"].angular_velocity = flingvel
 		destroy = true
 		
 		var char = main.get_node("Character")
@@ -70,7 +80,7 @@ func explode():
 			char.camshake += 8 * reduc
 			if camdist <= maxdist:
 				var reduc2: float = (maxdist - camdist) / maxdist
-				char.health -= 200 * reduc2
+				char.health -= explode_damage * reduc2
 		
 		set_physics_process(false)
 		$CollisionShape3D.disabled = true
@@ -94,7 +104,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	lifetime += delta
 	
-	if lifetime > 5:
+	if lifetime > fusetime:
 		explode()
 	if destroy == true and lifetime > 5:
 		queue_free()
@@ -106,4 +116,4 @@ func _on_body_entered(body: Node) -> void:
 		if destroy == false:
 			body.health -= 10
 			main.feed.emit(str(10), hitcolor)
-	explode()
+	#explode()

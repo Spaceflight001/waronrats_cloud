@@ -2,14 +2,21 @@ extends CharacterBody3D
 
 var camrot: Vector3 = Vector3(0,0,0)
 
+@onready var main = get_parent()
 @export var health: float = 100.0
+@export var progress: float = 0.0
+var lastequip = 0.0
 
 #camera shake variables
 @export var camshake: float = 0.0
+var sprintbob := FastNoiseLite.new()
+var bobpos := 0.0
 var camshakeoff: Vector3 = Vector3.ZERO
 
-
+var camlookdown = false
+var targcamrotx = 0
 @export var camvel: Vector3 = Vector3(0,0,0)
+@export var freq: float = 1.5
 @export var camoff: Vector3 = Vector3(0,0,0)
 
 var lastpos: Vector3 = Vector3(0,0,0)
@@ -20,7 +27,8 @@ var lastinair: bool = false
 var currtoolname: String = ""
 var currtoolindex: int = 0
 
-var speed: float = 3.0
+@export var speed: float = 3.0
+@export var speedmult: float = 1.0
 const jump_vel: float = 8.5
 var accel: float = 30.0
 var charvely: float = 0.0
@@ -64,108 +72,99 @@ func fire():
 	camoff.y = randf_range(-10,10)/500
 	camrot.x += deg_to_rad(0.2)
 
+func unequip():
+	if has_node("GunNode"):
+		var stool = $GunNode
+		stool.reparent($Backpack, false)
+		$Backpack.move_child(stool, currtoolindex)
+		stool.name = currtoolname
+		$".."/Buttons.currenttool = null
+
+func equip(index):
+	if has_node("GunNode"):
+		if currtoolindex == index:
+			var stool = $GunNode
+			stool.reparent($Backpack, false)
+			$Backpack.move_child(stool, currtoolindex)
+			stool.name = currtoolname
+			$".."/Buttons.currenttool = null
+		else:
+			var stool = $GunNode
+			stool.reparent($Backpack, false)
+			$Backpack.move_child(stool, currtoolindex)
+			stool.name = currtoolname
+			
+			var tool = $Backpack.get_child(index)
+			tool.reparent(self, false)
+			currtoolname = tool.name
+			tool.name = "GunNode"
+			currtoolindex = index
+			$".."/Buttons.currenttool = tool
+			tool.position.y = 0.5
+	else:
+		var tool = $Backpack.get_child(index)
+		tool.reparent(self, false)
+		currtoolname = tool.name
+		tool.name = "GunNode"
+		currtoolindex = index
+		$".."/Buttons.currenttool = tool
+		tool.position.y = 0.5
+
+
 func _input(event: InputEvent) -> void:
 	
 	#move camera logic
 	if event is InputEventMouseMotion:
-		camrot.y -= event.relative.x / 500 * sensitivity
-		camrot.x -= event.relative.y / 500 * sensitivity
-	if event.is_action_pressed("escape"):
-		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if camlookdown == false:
+			if Input.is_action_pressed("aim"):
+				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
+				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
+			else:
+				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"])
+				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"])
+	
 	if event.is_action("aim"):
 		aimtime = 0.0
 		speed = 6
 	
-	#nade logic (will be changed)
-	#if Input.is_action_pressed("melee"):
+	if event.is_action_pressed("inventory"):
+		camlookdown = not camlookdown
 	
-	#equip logic
-	#if Input.is_action_pressed("equip_1"):
-		#if has_node("GunNode"):
-			#$GunNode.reparent($Backpack, false)
-			#$Backpack.move_child($Backpack/GunNode, 0)
-			#$".."/Buttons.currenttool = null
-		#else:
-			#$Backpack.find_child("GunNode").reparent(self, false)
-			#$GunNode.position.y = 0.5
-			#aimpos = -Vector3($GunNode/Gun/AimPositon.position.x,$GunNode/Gun/AimPositon.position.z,$GunNode/Gun/AimPositon.position.y)
-			#$".."/Buttons.currenttool = $GunNode
-	
-	if Input.is_action_pressed("equip_1"):
-		if has_node("GunNode"):
-			if currtoolindex == 0:
-				var stool = $GunNode
-				stool.reparent($Backpack, false)
-				$Backpack.move_child(stool, currtoolindex)
-				stool.name = currtoolname
-				$".."/Buttons.currenttool = null
-			else:
-				var stool = $GunNode
-				stool.reparent($Backpack, false)
-				$Backpack.move_child(stool, currtoolindex)
-				stool.name = currtoolname
-				
-				var tool = $Backpack.get_child(0)
-				tool.reparent(self, false)
-				currtoolname = tool.name
-				tool.name = "GunNode"
-				currtoolindex = 0
-				$".."/Buttons.currenttool = tool
-				tool.position.y = 0.5
-		else:
-			var tool = $Backpack.get_child(0)
-			tool.reparent(self, false)
-			currtoolname = tool.name
-			tool.name = "GunNode"
-			currtoolindex = 0
-			$".."/Buttons.currenttool = tool
-			tool.position.y = 0.5
-	
-	if Input.is_action_pressed("equip_2"):
-		if has_node("GunNode"):
-			if currtoolindex == 1:
-				var stool = $GunNode
-				stool.reparent($Backpack, false)
-				$Backpack.move_child(stool, currtoolindex)
-				stool.name = currtoolname
-				$".."/Buttons.currenttool = null
-			else:
-				var stool = $GunNode
-				stool.reparent($Backpack, false)
-				$Backpack.move_child(stool, currtoolindex)
-				stool.name = currtoolname
-				
-				var tool = $Backpack.get_child(1)
-				tool.reparent(self, false)
-				currtoolname = tool.name
-				tool.name = "GunNode"
-				currtoolindex = 1
-				$".."/Buttons.currenttool = tool
-				tool.position.y = 0.5
-		else:
-			var tool = $Backpack.get_child(1)
-			tool.reparent(self, false)
-			currtoolname = tool.name
-			tool.name = "GunNode"
-			currtoolindex = 1
-			$".."/Buttons.currenttool = tool
-			tool.position.y = 0.5
+	if lastequip > 0.2:
+		if Input.is_action_pressed("equip_1"):
+			lastequip = 0
+			equip(0)
+		
+		if Input.is_action_pressed("equip_2"):
+			lastequip = 0
+			equip(1)
+		
+		if Input.is_action_pressed("equip_3"):
+			lastequip = 0
+			equip(2)
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	sprintbob.noise_type = FastNoiseLite.TYPE_PERLIN
+	sprintbob.frequency = 1
 
 func _physics_process(delta: float) -> void:
+	bobpos += delta
 	aimtime += delta
 	true_velocity = global_position - lastpos
+	lastequip += delta
 
 	#handle camera
 	camoff += camvel * delta
 	camvel.x -= velocity.y / 200
-	$Camera3D.rotation = camrot + camoff + camshakeoff
+	$Camera3D.rotation = camrot + camoff + camshakeoff + Vector3(targcamrotx,0,0)
+	
+	#if camlookdown is true, turn the camera down
+	if camlookdown == true:
+		var t = deg_to_rad(-80) - camrot.x
+		targcamrotx = move_toward(targcamrotx, t, delta * 5 * abs(targcamrotx - t))
+	else:
+		targcamrotx = move_toward(targcamrotx, 0, delta * 5 * abs(targcamrotx))
 	
 	
 	#shake the camera
@@ -184,27 +183,27 @@ func _physics_process(delta: float) -> void:
 	
 	#if player falls, reset
 	if position.y < -100:
-		position = Vector3(0,10,0)
-	
-	#handle camera zoom
-	#if Input.is_action_pressed("aim") and has_node("GunNode"):
-		#$Camera3D.fov = move_toward($Camera3D.fov, 65, delta * 30)
-	#else:
-		#$Camera3D.fov = move_toward($Camera3D.fov, 75, delta * 30)
+		health = 0
 	
 	
 	# Handle jump.
 	if Input.is_action_pressed("jump") and is_on_floor():
-		velocity.y += jump_vel
+		if axis_lock_linear_y == false:
+			velocity.y += jump_vel
+			$JumpSound.play(0.2)
 	
-	# handle sprinting.
+	# handle sprinting
 	if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
-		if speed < 10:
-			speed += accel * delta
-		elif speed != 10:
-			speed = 10
-			accel = 60.0
+		camvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.2
+		$Footsteps.pitch_scale = 1.5
+		if Input.is_action_pressed("fire") == false:
+			if speed < 10:
+				speed += accel * delta
+			elif speed != 10:
+				speed = 10
+				accel = 60.0
 	else:
+		$Footsteps.pitch_scale = 1.2
 		if speed > 3:
 			speed -= accel * delta
 		elif speed != 3:
@@ -220,20 +219,22 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("move_left","move_right", "move_forward", "move_backward").rotated(-$Camera3D.global_rotation.y)
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var maxspeed = direction * speed
+	var maxspeed = direction * speed * speedmult
 	if direction:
+		if $Footsteps.playing == false:
+			$Footsteps.playing = true
 		velocity.x += direction.x * accel * delta
 		velocity.z += direction.z * accel * delta
+		velocity *= speedmult
 		if Vector3(velocity.x,0,velocity.z).length_squared() / 5 > speed:
 			velocity.x -= velocity.x * 10 * delta
 			velocity.z -= velocity.z * 10 * delta
 	else:
-		pass
+		$Footsteps.playing = false
 		velocity.x -= velocity.x * (delta * accel)
 		velocity.z -= velocity.z * (delta * accel)
 	
-	var freq: float = 1.5
-	if has_node("GunNode") and $GunNode.has_node("Gun"):
+	if has_node("GunNode") and $GunNode.has_node("GunAnimate"):
 		freq = $GunNode.recoil_frequency
 	
 	#camera recoil spring logic
@@ -243,6 +244,30 @@ func _physics_process(delta: float) -> void:
 	
 	lastpos = global_position
 	move_and_slide()
+	if is_on_floor() == false:
+		if $Footsteps.playing == true:
+			$Footsteps.playing = false
 	
-	if health < 100:
-		health += 1*delta
+	#death logic
+	if health <= 0:
+		#clear objects
+		for object in get_tree().root.get_node("Main").get_children():
+			if object.name.begins_with("Rat"):
+				object.queue_free()
+		unequip()
+		
+		axis_lock_linear_y = true
+		position = Vector3(0,-200,0)
+		get_tree().root.get_node("Main/Orbit/MenuCamera").current = true
+		get_tree().root.get_node("Main/MenuButtons").visible = true
+		get_tree().root.get_node("Main/Buttons").visible = false
+		get_tree().root.get_node("Main/WaveTimer").stop()
+		get_tree().root.get_node("Main").wave = 0
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		if get_tree().root.get_node("Main/MainMenu").playing == false:
+			get_tree().root.get_node("Main/MainMenu").play()
+		get_tree().root.get_node("Main").feed.emit("CLEAR FEED")
+	
+	#health regen logic
+	#if health < 100:
+		#health += 1*delta

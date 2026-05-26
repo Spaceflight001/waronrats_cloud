@@ -17,11 +17,11 @@ func get_all_descendants(node):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if parent.health < health:
-		get_node("Armature/Body/Head").material_overlay.albedo_color.a = 0.5
-		get_node("Armature/Body/Tail").material_overlay.albedo_color.a = 0.5
+		get_node("Armature/Head").material_overlay.albedo_color.a = 0.5
+		get_node("Armature/Tail").material_overlay.albedo_color.a = 0.5
 		get_node("Armature/Skeleton3D/Body").material_overlay.albedo_color.a = 0.5
 		pass
-	get_node("Armature/Body/Head").material_overlay.albedo_color.a -= delta
-	get_node("Armature/Body/Tail").material_overlay.albedo_color.a -= delta
+	get_node("Armature/Head").material_overlay.albedo_color.a -= delta
+	get_node("Armature/Tail").material_overlay.albedo_color.a -= delta
 	get_node("Armature/Skeleton3D/Body").material_overlay.albedo_color.a -= delta
 	health = parent.health

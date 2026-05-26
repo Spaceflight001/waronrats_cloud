@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dsplj0io6ln4b"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ocmvg"]
+
+[node name="Bestiary" type="CanvasLayer" unique_id=2021707668]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=298556676]
+offset_right = 665.0
+offset_bottom = 366.0
+bbcode_enabled = true
+text = "[b]ARMORED RAT[/b]
+
+Equipped with a thick, heavy metal armor on its body, it can reduce incoming bullet damage by [color=red]90%[/color], which makes firearms less effective. the armor however, does not protect against the [color=green]Boys Rifle, Explosions, and Fire[/color]."
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1624988713]
+texture = SubResource("ViewportTexture_ocmvg")

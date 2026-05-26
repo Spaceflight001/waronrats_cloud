@@ -84,6 +84,12 @@ func _physics_process(delta: float) -> void:
 				var mult = (-collider.armor) + 1
 				if collider.armor == 0.0:
 					main.feed.emit(str(damage), hitcolor)
+					
+					#create a blood effect
+					var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
+					hit.position = $Raycast.get_collision_point()
+					hit.look_at(look)
+					hit.get_node("Bloods").restart()
 				else:
 					#create a spark effect
 					var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
@@ -91,6 +97,7 @@ func _physics_process(delta: float) -> void:
 					hit.look_at(look)
 					hit.get_node("Sparks").restart()
 					main.feed.emit(str(damage * mult), armorhitcolor)
+					destroy = true
 				collider.health -= (damage * mult)
 				
 				#apply impulse
@@ -105,7 +112,7 @@ func _physics_process(delta: float) -> void:
 				hit.position = $Raycast.get_collision_point()
 				hit.look_at(look)
 				hit.material = $Raycast.get_collider().mesh.get_material()
-				hit.get_node("Shards").draw_pass_1.material = $Raycast.get_collider().mesh.get_material()
+				hit.get_node("Shards").material_override = $Raycast.get_collider().mesh.get_material()
 				hit.get_node("Shards").restart()
 				hit.get_node("Smoke").restart()
 	else:
