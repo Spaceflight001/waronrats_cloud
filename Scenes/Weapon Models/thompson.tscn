@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cjddc6sgp6rad"]
+
+[ext_resource type="PackedScene" uid="uid://4q5pam2jpuu7" path="res://Models/tommy.glb" id="1_80ms8"]
+
+[node name="Thompson" unique_id=2089200744 instance=ExtResource("1_80ms8")]
+
+[node name="LeftArm" parent="Receiver" parent_id_path=PackedInt32Array(788605345) index="5" unique_id=873746862]
+transform = Transform3D(-0.07156782, 0.7728354, -0.51259935, -0.99597573, -0.025839783, 0.076170996, 0.053947914, 0.5482018, 0.7262347, 2.7290606, -0.92675436, -0.08757566)
+
+[node name="Magazine" parent="Receiver" parent_id_path=PackedInt32Array(788605345) index="6" unique_id=613588171]
+transform = Transform3D(3.199289e-07, 0.23644519, 0, -1.0191529, 7.422404e-08, 0, 0, 0, 0.84929407, 1.0339231, -0.9908493, -0.0018310213)
+
+[node name="CasingSpawn" type="Marker3D" parent="." index="3" unique_id=760764951]
+transform = Transform3D(1, 0, 0, 0, -0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0.6, 1, 0.15)

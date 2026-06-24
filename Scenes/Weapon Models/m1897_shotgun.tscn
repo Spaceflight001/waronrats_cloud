@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ccvwko4y7wt77"]
+
+[ext_resource type="PackedScene" uid="uid://dfccrvk4owcwt" path="res://Models/m1897_shotgun.glb" id="1_xougg"]
+
+[node name="m1897_shotgun" unique_id=2143024400 instance=ExtResource("1_xougg")]
+
+[node name="CasingSpawn" type="Marker3D" parent="." index="12" unique_id=817365266]
+transform = Transform3D(1, 0, 0, 0, -0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, -0.70000005, 0.8, 0.25)

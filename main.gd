@@ -15,7 +15,7 @@ var timer = 0.0
 
 var RatType: Array[String] = []
 
-@onready var rat = load("res://rat.tscn")
+@onready var rat = preload("res://Scenes/rat.tscn")
 
 func resize(object: Node, size: float):
 	for part in object.get_children():
@@ -31,7 +31,7 @@ func spawn_random():
 	var ratclone = rat.instantiate()
 	add_child(ratclone, true)
 	ratclone.health = 100.0
-	ratclone.position = Vector3(-80 + randf_range(-8,8),5, randf_range(-8,8))
+	ratclone.position = Vector3(-80 + randf_range(-4,4),2, randf_range(-4,4))
 	
 	#decide the rat type
 	if RatType.size() > 0:
@@ -82,6 +82,7 @@ func start_game():
 		$MenuButtons.visible = false
 		$Buttons.visible = true
 		$Character/Camera3D.current = true
+		$Character.velocity = Vector3.ZERO
 		
 		for i in 5 + wave:
 			spawn_random()
@@ -111,9 +112,11 @@ func _on_wave_timer_timeout() -> void:
 		RatType.append("Tennis")
 	if wave == 6:
 		RatType.append("Thrower")
+	if wave == 5:
+		RatType.append("Spring")
 	
 	#spawn random rats
-	for i in 5:
+	for i in 5 + floor(wave / 5):
 		spawn_random()
 
 
@@ -121,3 +124,15 @@ func _on_wave_timer_timeout() -> void:
 func _on_menu_buttons_start(msg) -> void:
 	if msg == "StartGame":
 		start_game()
+
+
+func _on_buttons_start_2(msg) -> void:
+	if msg == "Resume":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_node("Buttons/PausePanel").visible = false
+		get_tree().paused = false
+	if msg == "MainMenu":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_node("Buttons/PausePanel").visible = false
+		get_tree().paused = false
+		$Character.health = 0

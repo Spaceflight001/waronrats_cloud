@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8c1e5dejkpb7"]
+
+[ext_resource type="Script" uid="uid://dgra326p7dnmx" path="res://throw_node.gd" id="1_yjf1v"]
+[ext_resource type="PackedScene" uid="uid://dmxyk55athemb" path="res://Models/mills bomb.glb" id="2_luwgx"]
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_luwgx"]
+
+[node name="ThrowNode" type="Node3D" unique_id=1301492122]
+script = ExtResource("1_yjf1v")
+
+[node name="AimArc" type="MeshInstance3D" parent="." unique_id=1041789275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.1, -0.4)
+visible = false
+mesh = SubResource("ImmediateMesh_luwgx")
+
+[node name="mills bomb" parent="." unique_id=1238588457 instance=ExtResource("2_luwgx")]
+transform = Transform3D(-3.496911e-09, 0, 0.08, 0, 0.08, 0, -0.08, 0, -3.496911e-09, 0.3, -0.1, -0.4)

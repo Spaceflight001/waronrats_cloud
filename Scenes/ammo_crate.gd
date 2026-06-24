@@ -1,0 +1,32 @@
+extends RigidBody3D
+@onready var main = get_tree().root.get_child(0)
+@onready var char = main.get_node("Character")
+
+var ammo = 0
+var index = 0
+var keyname = ""
+
+var colors: Dictionary = {
+	".45 ACP" = Color(0.496, 0.419, 0.294, 1.0),
+	".303 Brit" = Color(0.168, 0.248, 0.0, 1.0),
+	"12 Gauge" = Color(0.193, 0.034, 0.0, 1.0),
+}
+
+func _ready() -> void:
+	index = randi_range(0, char.ammo_counts.size() - 1)
+	keyname = char.ammo_counts.keys()[index]
+	
+	print(colors.has(keyname))
+	if colors.has(keyname):
+		$Cube.material_override.albedo_color = colors[keyname]
+	ammo = ceil(randf() * 30)
+
+func _on_body_entered(body: Node) -> void:
+	if body.name == "Character":
+		var ammotype = char.ammo_counts[keyname]
+
+		body.ammo_counts[keyname] = int(ammotype + ammo)
+		
+		main.feed.emit("(+" + str(int(ammo)) + ") " + str(keyname), Color(0.5,1,0.5))
+		main.get_node("CrateBreak").play()
+		queue_free()

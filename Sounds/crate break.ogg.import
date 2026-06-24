@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cxgxqjjw8mqi2"
+path="res://.godot/imported/crate break.ogg-102a9919404defaf6b33c47a47d9658b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/crate break.ogg"
+dest_files=["res://.godot/imported/crate break.ogg-102a9919404defaf6b33c47a47d9658b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

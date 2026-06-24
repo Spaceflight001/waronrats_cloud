@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cho3xj85wd4hx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0rdb"]
+bg_color = Color(0.22, 0.22, 0.22, 0.7607843)
+
+[node name="Inventory" type="CanvasLayer" unique_id=1446429354]
+
+[node name="Background" type="Panel" parent="." unique_id=239515665]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c0rdb")
+
+[node name="Panel" type="Panel" parent="." unique_id=1743025337]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2

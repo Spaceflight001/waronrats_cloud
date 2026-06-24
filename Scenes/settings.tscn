@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://d1sdjlsnp802y"]
+
+[ext_resource type="Script" uid="uid://d4mdxpephj4q2" path="res://settings.gd" id="1_x2hje"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2hje"]
+bg_color = Color(0.22, 0.22, 0.22, 0.41568628)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ykye"]
+bg_color = Color(0.22, 0.22, 0.22, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_x2hje"]
+font_size = 22
+outline_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_nkug2"]
+font_size = 15
+
+[sub_resource type="Theme" id="Theme_x2hje"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkug2"]
+bg_color = Color(0.75, 0, 0, 1)
+
+[node name="Settings" type="CanvasLayer" unique_id=1120110435]
+script = ExtResource("1_x2hje")
+
+[node name="ScrollContainer" type="Panel" parent="." unique_id=84684539]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -706.0
+offset_top = -409.0
+offset_right = 1294.0
+offset_bottom = 1591.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2hje")
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="." unique_id=303091700]
+offset_left = 213.0
+offset_top = 187.0
+offset_right = 939.0
+offset_bottom = 510.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3ykye")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+scroll_hint_mode = 1
+
+[node name="VSplitContainer" type="VSplitContainer" parent="ScrollContainer2" unique_id=781176329]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+split_offsets = PackedInt32Array(23, 58, 93, 128)
+split_offset = 23
+
+[node name="BigLabel" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=759158034]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/BigLabel" unique_id=1511594452]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 11.0
+offset_right = 246.0
+offset_bottom = 23.0
+text = "CONTROLS"
+label_settings = SubResource("LabelSettings_x2hje")
+
+[node name="Sensitivity" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1345188505]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Slider" type="HSlider" parent="ScrollContainer2/VSplitContainer/Sensitivity" unique_id=1089539948]
+layout_mode = 0
+offset_left = 252.0
+offset_right = 642.0
+offset_bottom = 25.0
+tooltip_text = "How fast the camera moves when moving your mouse.
+
+Higher values means faster camera rotation"
+min_value = 1.0
+value = 15.0
+
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/Sensitivity" unique_id=680965748]
+layout_mode = 0
+offset_left = 11.0
+offset_right = 246.0
+offset_bottom = 23.0
+text = "SENSITIVITY"
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer2/VSplitContainer/Sensitivity" unique_id=1684911672]
+layout_mode = 0
+offset_left = 654.0
+offset_right = 889.0
+offset_bottom = 23.0
+text = "15.0"
+
+[node name="AimSensitivity" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=304481736]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Slider" type="HSlider" parent="ScrollContainer2/VSplitContainer/AimSensitivity" unique_id=489912245]
+layout_mode = 0
+offset_left = 252.0
+offset_right = 642.0
+offset_bottom = 25.0
+tooltip_text = "Multiplies your sensitivity when aiming. 
+
+A value of 1 means your sensitivity is unaffected by aiming"
+min_value = 0.02
+max_value = 1.0
+step = 0.02
+value = 0.5
+
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/AimSensitivity" unique_id=615774546]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 247.0
+offset_bottom = 23.0
+text = "AIM MULT"
+label_settings = SubResource("LabelSettings_nkug2")
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer2/VSplitContainer/AimSensitivity" unique_id=834568151]
+layout_mode = 0
+offset_left = 654.0
+offset_right = 889.0
+offset_bottom = 23.0
+text = "0.5"
+
+[node name="BigLabel2" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1317774664]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/BigLabel2" unique_id=1175854940]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 0
+offset_left = 11.0
+offset_right = 246.0
+offset_bottom = 23.0
+text = "GRAPHICS"
+label_settings = SubResource("LabelSettings_x2hje")
+
+[node name="MuzzleSmoke" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1456582980]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/MuzzleSmoke" unique_id=8358581]
+layout_mode = 0
+offset_left = 11.0
+offset_right = 246.0
+offset_bottom = 23.0
+text = "MUZZLE SMOKE"
+
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/MuzzleSmoke" unique_id=624095236]
+layout_mode = 0
+offset_left = 619.0
+offset_right = 643.0
+offset_bottom = 24.0
+disabled = true
+button_pressed = true
+
+[node name="Panel" type="Panel" parent="." unique_id=274536324]
+offset_left = 213.0
+offset_top = 147.0
+offset_right = 939.0
+offset_bottom = 187.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3ykye")
+
+[node name="Button" type="Button" parent="Panel" unique_id=114006830]
+layout_mode = 1
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 46.0
+offset_bottom = 35.0
+size_flags_horizontal = 8
+size_flags_stretch_ratio = 0.0
+theme = SubResource("Theme_x2hje")
+theme_override_styles/normal = SubResource("StyleBoxFlat_nkug2")
+text = "<"
+
+[connection signal="value_changed" from="ScrollContainer2/VSplitContainer/Sensitivity/Slider" to="." method="_on_sensitivity_changed"]
+[connection signal="value_changed" from="ScrollContainer2/VSplitContainer/AimSensitivity/Slider" to="." method="_on_aim_sens_mult_changed"]
+[connection signal="button_down" from="Panel/Button" to="." method="_on_button_button_down"]

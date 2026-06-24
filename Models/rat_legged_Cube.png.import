@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo1w7dx7d5eth"
 path.s3tc="res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.s3tc.ctex"
+path.etc2="res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Models/rat_legged_Cube.png"
-dest_files=["res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.s3tc.ctex"]
+dest_files=["res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.s3tc.ctex", "res://.godot/imported/rat_legged_Cube.png-138116b8da955a59da0ae497b9c4eeb4.etc2.ctex"]
 
 [params]
 

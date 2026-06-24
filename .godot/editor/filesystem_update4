@@ -1,7 +1,15 @@
 res://default_bus_layout.tres
-res://settings.tscn
-res://Textures/grass.tres
-res://Textures/rat_skin.tres
-res://settings.gd
+res://Scenes/ammo_crate.tscn
+res://Textures/wooden_plank.tres
+res://Scenes/ammo_crate.gd
+res://Scenes/main.tscn
+res://gun_node.gd
+res://Scenes/character.tscn
 res://character.gd
-res://main.gd
+res://Models/best_rat.tscn
+res://Scenes/explosion.tscn
+res://Scenes/projectile.tscn
+res://projectile.gd
+res://rat.gd
+res://Scenes/gun_node.tscn
+res://Scenes/Weapon Models/m1897_shotgun.tscn

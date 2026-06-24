@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://iqk2r665l7n4"]
+
+[ext_resource type="Script" uid="uid://cy3gvch16jfm5" path="res://Scenes/ammo_crate.gd" id="1_rvn11"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvn11"]
+size = Vector3(2, 1.2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nh6qf"]
+resource_local_to_scene = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.2076984, 0.19828755, 7.219613e-08, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkhrv"]
+resource_name = "Material"
+cull_mode = 2
+albedo_color = Color(0.18392219, 0.27029583, 0.06351428, 1)
+roughness = 0.4
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_h86g4"]
+_surfaces = [{
+"aabb": AABB(-1.1394768, -0.60745716, -1.5007917, 2.2789536, 1.3304608, 3.0015833),
+"format": 34896613377,
+"index_count": 228,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEABQADAAEABQABAAQABgADAAUAAwAGAAIABwAFAAQABwAEAAAABgAFAAcAAgAIAAAABgAJAAIAAgAJAAgAAAAIAAoAAAAKAAcACwAKAAgABwAKAAsADAAIAAkACwAIAAwABwALAA0ADQALAAwADgAGAAcADgAHAA0ABgAPAAkADgAPAAYADAAJABAADwAQAAkADwARABAADgARAA8AEgAMABAADQAMABIAEwAQABEAEwARAA4AEgAQABMAFAAOAA0AFQANABIAFAANABUAFgASABMAFQASABYADgAXABMAFgATABcADgAUABcAFgAYABUAFgAZABgAFwAZABYAFQAYABoAGgAYABkAFwAbABkAFAAbABcAGgAZABwAHAAZABsAFQAaAB0AHQAaABwAHgAUABUAHgAVAB0AFAAfABsAHgAfABQAHAAbACAAHwAgABsAHwAhACAAHgAhAB8AIgAcACAAHQAcACIAIwAgACEAIwAhAB4AIgAgACMAHgAkACMAJQAdACIAJgAeAB0AJgAdACUAHgAmACQAJQAiACcAJwAiACMAJgAlACcAJwAjACQAJgAnACQA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("VPDD6QHeAACqD8Pp//8AAKoPw+kB3gAAqg8AAP//AABU8MPp//8AAFTwAAD//wAAqg8AAAHeAABU8AAAAd4AAP////8B3gAAAAD//wHeAAD//wAAAd4AAP//AAADzQAA/////wPNAABU8AAAA80AAKoPAAADzQAAAAAAAAHeAAAAAP//A80AAAAAAAADzQAAVPDD6QPNAACqD8PpA80AAKoPAAD7MgAAVPAAAPsyAABU8MPp+zIAAKoPw+n7MgAA//8AAPsyAAD/////+zIAAP//AAD9IQAAAAD///syAAD//////SEAAFTwAAD9IQAAqg8AAP0hAAAAAAAA+zIAAAAA///9IQAAAAAAAP0hAABU8MPp/SEAAKoPw+n9IQAAqg/D6QAAAABU8AAAAAAAAKoPAAAAAAAAVPDD6QAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rvn11"]
+resource_name = "ammo crate_Cube"
+_surfaces = [{
+"aabb": AABB(-1.1394768, -0.60745716, -1.5007917, 2.2789536, 1.3304608, 3.0015833),
+"attribute_data": PackedByteArray("/5/MTP/f/z//38xM/5//P/9f/z//nwAA/5//P/9fAAD/X8vM/5//v/+fy8z/X/+//x/MTP9f/z//X8xM/x//P/9fzEz/X5lZ/1+ZWf8fmVn/H8xM/x+ZWf9fzEz/n/8//5/MTP9f/z//X/+//5//f/+f/7//X/9//1//f/+fMnP/n/9//18yc/8fMnP/H2Vm/x9lZv8fMnP/X2Vm/5+ZWf+fZWb/X5lZ/5+ZWf/fmVn/35lZ/5+ZWf8f/3//XzJz/1//f/8fMnP/HzJz/19lZv9fMnP/H2Vm/x9lZv9fmVn/X2Vm/x+ZWf8fmVn/X8xM/1+ZWf8fzEz/X////58y8/+f////XzLz/19lZv9fMnP/XzJz/19lZv9fZeb/n5jZ/59l5v9fmNn/32Vm/59lZv+fZWb/32Vm/5//f//fMnP/3/9//58yc/+fMnP/3zJz/98yc/+fMnP/n2Vm/9+ZWf/fZWb/n5lZ/18yc/+fZWb/nzJz/19lZv9fmVn/n8xM/5+ZWf9fzEz/XzLz/59l5v+fMvP/X2Xm/1+Y2f+fy8z/n5jZ/1/LzP+fMnP/32Vm/98yc/+fZWb/n5lZ/9/MTP/fmVn/n8xM/18yc/+fMnP/nzJz/18yc//fzEz/n8xM/5/MTP/fzEz/XzLz/58y8/+fMvP/XzLz/59lZv9fZWb/X2Vm/59lZv+fZeb/X2Xm/19l5v+fZeb/X5lZ/5+ZWf+fmVn/X5lZ/1+Y2f+fmNn/n5jZ/1+Y2f+fzEz/X8xM/1/MTP+fzEz/n8vM/1/LzP9fy8z/n8vM"),
+"format": 34896613399,
+"index_count": 228,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0ADgAQABEADgARABIAEwAUAAwAEwAVABQAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMAJgAnACgAJgApACcAKgArACwAKgAtACsALgAvADAALgAxAC8AMgAzADQAMgA1ADMANgA3ADgANgA5ADcAOgA7ADwAOgA9ADsAPgA/AEAAPgBBAD8AQgBDAEQAQgBFAEMARgBHAEgARgBJAEcASgBLAEwASgBNAEsATgBPAFAATgBRAE8AUgBTAFQAUgBVAFMAVgBXAFgAVgBZAFcAWgBbAFwAWgBdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBlAGMAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8AcgBzAHQAcgB1AHMAdgB3AHgAdgB5AHcAegB7AHwAegB9AHsAfgB/AIAAfgCBAH8AggCDAIQAggCFAIMAhgCHAIgAhgCJAIcAigCLAIwAigCNAIsAjgCPAJAAjgCRAI8AkgCTAJQAkgCVAJMA"),
+"material": SubResource("StandardMaterial3D_rkhrv"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 150,
+"vertex_data": PackedByteArray("VPDD6QHe//+qD8Pp/////6oPw+kB3v//VPDD6f////9U8AAA////v6oPw+n///+/VPDD6f///7+qDwAA////v6oPAAD9IVTVqg/D6QAAVNWqD8Pp/SFU1aoPAAAAAFTVqg8AAAHe/79U8AAA////v1TwAAAB3v+/qg8AAP///7///wAAAd7/v///AAADzf+/VPAAAAPN/7+qDwAAA83/vwAAAAAB3v+/AAAAAAPN/79U8AAAAd5U1VTww+n//1TVVPDD6QHeVNVU8AAA//9U1aoPAAAAAP//VPDD6QAA//+qD8PpAAD//1TwAAAAAP//VPAAAAAAVNVU8MPp/SFU1VTww+kAAFTVVPAAAP0hVNWqDwAA/SH/vwAAAAD7Mv+/qg8AAPsy/78AAAAA/SH/v1TwAAD7MlTVVPDD6QPNVNVU8MPp+zJU1VTwAAADzVTVVPDD6QPN//8AAP//A83//6oPw+kDzf///////wPN//+qDwAAAAD/v1TwAAD9If+/VPAAAAAA/7+qDwAA/SH/v6oPAAD9If+/VPAAAPsy/79U8AAA/SH/v6oPAAD7Mv+/qg8AAPsy/79U8AAAA83/v1TwAAD7Mv+/qg8AAAPN/7+qDwAAA83/v1TwAAAB3v+/VPAAAAPN/7+qDwAAAd7/v6oPAAD//1TVqg/D6QHeVNWqD8Pp//9U1aoPAAAB3lTVVPAAAPsy/7///wAA/SH/v1TwAAD9If+///8AAPsy/7+qDwAAA81U1aoPw+n7MlTVqg/D6QPNVNWqDwAA+zJU1aoPw+n7Mv5///////sy/n9U8MPp+zL+fwAA///7Mv5/VPDD6QAA//+qD8Pp/SH//6oPw+kAAP//VPDD6f0h//9U8MPp/SH//wAA///9If//qg/D6f0h/////////SH//1Tww+n7Mv//qg/D6QPN//+qD8Pp+zL//1Tww+kDzf////8AAP0hVNX/////+zJU1f/////9IVTV//8AAPsyVNX//wAAA81U1f////8B3lTV/////wPNVNX//wAAAd5U1QAAAAAB3lTVAAD//wPNVNUAAP//Ad5U1QAAAAADzVTVAAAAAPsyVNUAAP///SFU1QAA///7MlTVAAAAAP0hVNX//////SH//wAA///7Mv//AAD///0h////////+zL///////8Dzf//AAD//wHe//8AAP//A83///////8B3v//VPAAAP0h/////////SH//1Tww+n9If////8AAP0h//+qD8PpAd7+f/////8B3v5/VPDD6QHe/n8AAP//Ad7+f6oPAAAB3v5/AAD//wHe/n+qD8PpAd7+fwAAAAAB3v5/VPDD6fsy/n///wAA+zL+f1TwAAD7Mv5///////sy/n+qD8PpA83//wAAAAADzf//qg8AAAPN//8AAP//A83//1TwAAADzf///////wPN//9U8MPpA83/////AAADzf//qg8AAPsy/n8AAP//+zL+f6oPw+n7Mv5/AAAAAPsy/n9U8MPpAd7+f///AAAB3v5/VPAAAAHe/n//////Ad7+f6oPw+n9If//AAAAAP0h//+qDwAA/SH//wAA///9If///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/qiqqKqoqqiqqKqoqqiqqKgAA/38AAP9/AAD/fwAA/3+qKqoqqiqqKqoqqiqqKqoq////f////3////9/////fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/39U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNX/f////3////9/////f////3//v/9//7//f/+//3//v////3////9/////f////3//f/+//3//v/9//7//f/+/qiqqKqoqqiqqKqoqqiqqKqoqqiqqKqoqqiqqKqoqqipU1VTVVNVU1VTVVNVU1VTVVNVU1VTVVNVU1VTVVNVU1f9//7//f/+//3//v/9//7//f/+//3//v/9//7//f/+/////f////3////9/////f/9/////f////3////9/////f////3////9/////f////3////9/////f////3///////3////9/////f////3////9/////f////3////9//3////9/////f////3////9/////f////3////9///////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_h86g4")
+
+[node name="AmmoCrate" type="RigidBody3D" unique_id=783977564]
+collision_layer = 0
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_rvn11")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2129407663]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+visible = false
+shape = SubResource("BoxShape3D_rvn11")
+
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=772437245]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_nh6qf")
+mesh = SubResource("ArrayMesh_rvn11")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

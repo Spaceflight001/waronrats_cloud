@@ -18,10 +18,12 @@ var trueacc: float = 45.0
 @export var aimspeed: float
 @export var zoom: float
 
+@export var ammo_type: String
 @export var ammo: int
 @export var capacity: int
 
-@export var recoil_power: float
+@export var cam_recoil_power: float
+@export var gun_recoil_power: float
 @export var aim_recoil: float
 @export var recoil_frequency: float
 
@@ -45,6 +47,8 @@ var lastfire:float = 0.0
 var firing:bool = false
 var reset:bool = false
 
+var casingscene = preload("res://Scenes/casing.tscn")
+
 #vertical gun recoil spring
 var recoilpos:float = 0.0
 @export var recoilvel:float  = 0.0
@@ -54,8 +58,8 @@ var recoilposh:float = 0.0
 @export var recoilvelh:float = 0.0
 
 #camera recoil spring
-var crecoilpos:float = 0.0
-var crecoilvel:float = 0.0
+var crecoilpos:Vector3 = Vector3()
+var crecoilvel:Vector3 = Vector3()
 
 var noise:FastNoiseLite = FastNoiseLite.new()
 
@@ -67,10 +71,21 @@ func _input(event: InputEvent) -> void:
 	
 	#reload logic
 	if event.is_action_pressed("reload"):
-		if $AnimationPlayer.current_animation == "" and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
-			$AnimationPlayer.play("Reload")
-			$GunAnimate/Gun/GunModel/AnimationPlayer.play("Reload")
-			ammo = capacity
+		if get_parent().name != "Backpack":
+			var ammotype = get_parent().ammo_counts[ammo_type]
+			var fillamount = capacity - ammo
+			if ammo < capacity and ammotype > 0:
+				
+				if ammotype >= fillamount:
+					get_parent().ammo_counts[ammo_type] = ammotype - fillamount
+					ammo += fillamount
+				else:
+					get_parent().ammo_counts[ammo_type] = 0
+					ammo += ammotype
+				
+				if $AnimationPlayer.current_animation == "" and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
+					$GunAnimate/Gun/GunModel/AnimationPlayer.play("Reload")
+					$GunAnimate/Gun/GunModel/AnimationPlayer.speed_scale = 1
 	
 	if event.is_action_pressed("fire"):
 		firing = true
@@ -82,10 +97,13 @@ func _input(event: InputEvent) -> void:
 	#melee logic
 	if event.is_action_pressed("melee"):
 		if get_parent().name != "Backpack":
-			if lastfire > 0.1 and $AnimationPlayer.current_animation == "":
+			
+			if lastfire > 0.4 and  $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
 				lastfire = 0
+				$AnimationPlayer.stop()
 				$AnimationPlayer.play("Melee")
 				$SwingSound.play(0.1)
+				get_parent().camvel += Vector3(0.2,0.3,0)
 				
 				var parts = main.get_children(true)
 				for part in parts:
@@ -100,17 +118,19 @@ func _input(event: InputEvent) -> void:
 				#melee rats
 				var dmg = 36
 				if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
-					dmg = 72
+					dmg = 54
 				
 				var ray = get_node("../Camera3D/MeleeRaycast")
 				var collid = ray.get_collider()
 				if collid != null:
+					#if melee rat
 					if collid.name.begins_with("Rat"):
 						collid.health -= dmg
 						get_node("..").camshake += 1
 						main.feed.emit(str(dmg), Color(1,0.5,0.5))
-						var dir = (collid.position - get_node("../Camera3D").global_position).normalized() * (dmg * 0.5)
+						var dir = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
 						collid.linear_velocity += dir
+						collid.lastability = 0.0
 						
 						if collid.rattype == "Armored":
 							if collid.armor > 0:
@@ -119,11 +139,29 @@ func _input(event: InputEvent) -> void:
 							collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
 							collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
 							collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+					
+					#if melee plank barricade
+					if collid.name.begins_with("Plank"):
+						if collid.has_node("../Plank1") and collid.has_node("../Plank2"):
+							var plank1 = collid.get_node("../Plank1")
+							var plank2 = collid.get_node("../Plank2")
+							plank1.freeze = false
+							plank2.freeze = false
+							collid.get_node("../Plank1/BreakSound").play()
+							collid.get_node("../Plank2/BreakSound").play()
+							plank1.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
+							plank2.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
+							plank1.set_collision_mask_value(1, false)
+							plank2.set_collision_mask_value(1, false)
+							plank1.reparent(main)
+							plank2.reparent(main)
+						#else:
+							#collid.freeze = false
+							#collid.angular_velocity = Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)
+							#collid.play()
 
 func fire():
 	lastfire = 0.0
-	$ShootSound.pitch_scale = 0.96 + randf()*0.08
-	$ShootSound.play(0.1)
 	ammo -= 1
 	get_node("..").freq = recoil_frequency
 	
@@ -161,23 +199,37 @@ func fire():
 		bullet.set_physics_process(true)
 	fired += 1
 	
+	#create spent bullet casings
+	var casing = casingscene.instantiate()
+	main.add_child(casing)
+	casing.scale *= 0.5
+	casing.get_node("Node3D").angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+	casing.get_node("Node3D").linear_velocity = get_parent().velocity - $GunAnimate/Gun/GunModel/CasingSpawn.global_basis.z * 15
+	casing.get_node("Node3D").rotation = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+	casing.position = $GunAnimate/Gun/GunModel/CasingSpawn.global_position
+	
 	if fullauto == false:
 		reset = true
 	
-	var recoilinc = -recoilpos * 0.4
+	$GunAnimate/Gun/GunModel/AnimationPlayer.play("Fire")
 	$GunAnimate/Gun/FlashLight.light_energy = 2
+	
+	#apply recoil to gunmodel and camera
+	var recoilinc = -recoilpos
 	if Input.is_action_pressed("aim"):
-		recoilvel += 0.4 + recoilinc
+		recoilvel += (gun_recoil_power + recoilinc) * aim_recoil
 		recoilvelh += randf_range(-400,400)/4000 + recoilinc
 		$GunAnimate/Gun.position.z += 0.02
-		get_parent().camvel += Vector3(deg_to_rad(recoil_power),0,deg_to_rad(recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
+		get_parent().freq = recoil_frequency
+		get_parent().camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
 	else:
-		recoilvel += 0.8 + recoilinc
+		recoilvel += gun_recoil_power + recoilinc
 		recoilvelh += randf_range(-400,400)/2000 + recoilinc
 		$GunAnimate/Gun.position.z += 0.04
-		get_parent().camvel += Vector3(deg_to_rad(recoil_power),0,deg_to_rad(recoil_power) * noise.get_noise_1d(fired))
+		get_parent().freq = recoil_frequency
+		get_parent().camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
 	$GunAnimate/Gun/Smoke.emitting = true
-	if $GunAnimate/Gun/Smoke.color.a < 0.6:
+	if $GunAnimate/Gun/Smoke.color.a < 0.4:
 		$GunAnimate/Gun/Smoke.color.a += 0.05
 
 # Called when the node enters the scene tree for the first time.
@@ -207,11 +259,12 @@ func _process(delta: float) -> void:
 		gunoff.x = (-gunoff.y ** 2) * 2
 		
 	#smoke logic
-	if $GunAnimate/Gun/Smoke.color.a > 0:
-		$GunAnimate/Gun/Smoke.color.a -= 0.5*delta*$GunAnimate/Gun/Smoke.color.a
-	if $GunAnimate/Gun/Smoke.color.a <= 0:
-		$GunAnimate/Gun/Smoke.emitting = false
-	$GunAnimate/Gun/Smoke.color.a = clampf($GunAnimate/Gun/Smoke.color.a,0,1)
+	var smoke: CPUParticles3D = $GunAnimate/Gun/Smoke
+	if smoke.color.a > 0:
+		smoke.color.a -= 0.5*delta*smoke.color.a
+	if smoke.color.a <= 0:
+		smoke.emitting = false
+	smoke.color.a = clampf(smoke.color.a,0,1)
 	
 	#release aim logic
 	if Input.is_action_pressed("aim") == false or get_parent().name == "Backpack" or $AnimationPlayer.current_animation != "":
@@ -221,10 +274,15 @@ func _process(delta: float) -> void:
 	main.get_node("Character/Camera3D").fov = 75 - unaimpos.distance_to($GunAnimate/Gun.position) * zoom
 	if get_parent().name != "Backpack":
 		
+		
 		#handle shooting
-		if firing == true and lastfire > (60.0 / firerate) and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
+		if firing == true and lastfire > (60.0 / firerate):
 			if ammo > 0 and reset == false and $AnimationPlayer.current_animation == "":
-				fire()
+				if $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "" or $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "Fire":
+					fire()
+					$ShootSound.pitch_scale = 0.96 + randf()*0.08
+					$ShootSound.play(0.1)
+		
 		
 		$GunAnimate/Gun/SubViewport/Camera3D.global_position = $GunAnimate/Gun/AimPositon.global_position
 		$GunAnimate/Gun/SubViewport/Camera3D.global_rotation = $GunAnimate/Gun/Sprite3D.global_rotation
@@ -236,8 +294,11 @@ func _process(delta: float) -> void:
 		if camrotation != Vector3.ZERO:
 			camdiff = (get_parent().get_node("Camera3D").rotation - camrotation)
 		camrotation = get_parent().get_node("Camera3D").rotation
-		recoilvel -= camdiff.x * 1.5
-		recoilvelh -= camdiff.y * 1.5
+		
+		#make gun move when camera move
+		recoilvel -= camdiff.x * 0.5
+		recoilvelh -= camdiff.y * 0.5
+		
 		rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
 		#get_parent().camoff.y += deg_to_rad(randf_range(-crecoilpos * 100, crecoilpos * 100) / 100) * 10
 		
@@ -247,27 +308,27 @@ func _process(delta: float) -> void:
 		
 		if direction:
 			if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
-				sway = move_toward(sway, 1, delta / 2)
-				walksway = move_toward(walksway, 0.4, delta / 2)
+				sway = move_toward(sway, 1, delta)
+				walksway = move_toward(walksway, 0.4, delta)
 				sprintvel += 0.025
 			else:
 				if get_parent().velocity.length_squared() / 5 < 4:
-					sway = move_toward(sway, 0.1, delta / 2)
-					walksway = move_toward(walksway, 0.2, delta)
+					sway = move_toward(sway, 0.1, delta)
+					walksway = move_toward(walksway, 0.2, delta * 2)
 				else:
-					sway = move_toward(sway, 0.1, delta / 4)
-					walksway = move_toward(walksway, 0.2, delta / 2)
+					sway = move_toward(sway, 0.1, delta * 0.5)
+					walksway = move_toward(walksway, 0.2, delta * 0.5)
 		else:
 			walksway = move_toward(walksway, 0, delta / 4)
 			if Input.is_action_pressed("aim"):
-				sway = move_toward(sway, 0.0, delta / 1.25)
+				sway = move_toward(sway, 0.0, delta)
 			else:
-				sway = move_toward(sway, 0.0, delta / 1.5)
+				sway = move_toward(sway, 0.0, delta / 1.25)
 		
 		var cam = get_parent().find_child("Camera3D")
 		var diff = aimpos.distance_to(unaimpos)
 		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
-			sprintoff *= 1-delta*3
+			sprintoff *= 1-delta*6
 			var dist = $GunAnimate/Gun.position.distance_to(aimpos)
 			$GunAnimate/Gun.position = $GunAnimate/Gun.position.move_toward(aimpos, aimspeed * delta * dist)
 		

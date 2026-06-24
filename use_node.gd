@@ -39,3 +39,11 @@ func _process(delta: float) -> void:
 			lastuse = 0
 		
 		get_parent().progress = process * 100
+	elif using == true:
+		process = 0
+		using = false
+		if get_node("../.."):
+			get_node("../..").speedmult *= 10
+		if lastuse > 0.3:
+			$HealSound.stop()
+		get_node("../..").progress = process * 100

@@ -52,7 +52,7 @@ func _input(event: InputEvent) -> void:
 			
 			#throw
 			var cam = get_parent().get_node("Camera3D")
-			var projectile = load("res://projectile.tscn").instantiate()
+			var projectile = load("res://Scenes/projectile.tscn").instantiate()
 			main.add_child(projectile, true)
 			projectile.position = cam.global_position + -cam.global_basis.z
 			projectile.linear_velocity = -cam.global_basis.z * 20

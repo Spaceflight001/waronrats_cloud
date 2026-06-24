@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	rotation += Vector3(deg_to_rad(90),0,0)
 	scale.y = dist
 	$Raycast.force_raycast_update()
-	$Raycast.target_position.y = -dist * 1.1
+	$Raycast.target_position.y = -dist * 1.05
 	$Raycast.force_raycast_update()
 	
 	if $Raycast.is_colliding():
@@ -74,11 +74,6 @@ func _physics_process(delta: float) -> void:
 			#if it hit a rat
 			if collider.name.begins_with("Rat"):
 				
-				#if the bullet havent hit the rat
-				#if hits.has(collider) != true:
-					#
-				#else:
-					#position = nextpos
 				
 				$Raycast.add_exception(collider)
 				var mult = (-collider.armor) + 1
@@ -105,16 +100,38 @@ func _physics_process(delta: float) -> void:
 				#collider.apply_impulse(-(nextpos - position) * 3, impoff)
 			else:
 				destroy = true 
-			if collider.is_class("MeshInstance3D") or collider.is_class("CSGMesh3D"):
+			
+			#if it hit a meshinstance or smth
+			if collider.is_class("MeshInstance3D") or collider.is_class("CSGShape3D"):
 				
 				#create a hit effect
 				var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
 				hit.position = $Raycast.get_collision_point()
 				hit.look_at(look)
-				hit.material = $Raycast.get_collider().mesh.get_material()
-				hit.get_node("Shards").material_override = $Raycast.get_collider().mesh.get_material()
+				if collider.is_class("CSGShape3D"):
+					hit.material = $Raycast.get_collider().get_material()
+					hit.get_node("Shards").material_override = $Raycast.get_collider().get_material()
+				else:
+					hit.material = $Raycast.get_collider().mesh.get_material()
+					hit.get_node("Shards").material_override = $Raycast.get_collider().mesh.get_material()
 				hit.get_node("Shards").restart()
 				hit.get_node("Smoke").restart()
+			
+			#if it hit a destructible plank
+			if collider.name.begins_with("Plank"):
+				if collider.has_node("../Plank1") and collider.has_node("../Plank2"):
+					var plank1 = collider.get_node("../Plank1")
+					var plank2 = collider.get_node("../Plank2")
+					plank1.freeze = false
+					plank2.freeze = false
+					collider.get_node("../Plank1/BreakSound").play()
+					collider.get_node("../Plank2/BreakSound").play()
+					plank1.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
+					plank2.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
+					plank1.set_collision_mask_value(1, false)
+					plank2.set_collision_mask_value(1, false)
+					plank1.reparent(main)
+					plank2.reparent(main)
 	else:
 		position = nextpos
 	

@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal start2
+
 @export var currenttool: Node
 @onready var main = get_tree().root.get_child(0)
 
@@ -54,7 +56,9 @@ func _process(delta: float) -> void:
 		if currenttool:
 			if currenttool.has_node("GunAnimate"):
 				if currenttool.get_node("AnimationPlayer").current_animation != "Reload" and currenttool.get_node("GunAnimate/Gun/GunModel/AnimationPlayer").current_animation != "Reload":
-					$Label.text = str(currenttool.ammo)
+					#update reserve ammo count
+					$Label.text = str(currenttool.ammo) + "/" + str(character.ammo_counts[currenttool.ammo_type])
+					
 				else:
 					$Label.text = 'RELOADING'
 			else:
@@ -88,3 +92,15 @@ func _on_main_feed(message: String, color: Color = Color(1,1,1), _score: float =
 		for button in get_children():
 			if button.name.begins_with("FeedLabel") and button.name != "FeedLabel":
 				button.queue_free()
+
+
+func _on_resume_button_down() -> void:
+	start2.emit("Resume")
+
+
+func _on_main_menu_button_down() -> void:
+	start2.emit("MainMenu")
+
+
+func _on_settings_button_down() -> void:
+	main.get_node("Settings").visible = true
