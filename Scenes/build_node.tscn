@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d4hi55tiwou8u"]
+
+[ext_resource type="Script" uid="uid://qvhnnyjp5uw" path="res://Scenes/build_node.gd" id="1_fuigw"]
+[ext_resource type="AudioStream" uid="uid://dieeo3woh8h1p" path="res://Sounds/hammer build.ogg" id="2_dph7p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dph7p"]
+transparency = 1
+disable_fog = true
+albedo_color = Color(0, 0.65457314, 0, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d6ars"]
+material = SubResource("StandardMaterial3D_dph7p")
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="BuildNode" type="Node3D" unique_id=938130812]
+script = ExtResource("1_fuigw")
+actual_name = "Build Hammer"
+
+[node name="Preview" type="MeshInstance3D" parent="." unique_id=474115340]
+mesh = SubResource("BoxMesh_d6ars")
+
+[node name="HammerSound" type="AudioStreamPlayer3D" parent="." unique_id=631539959]
+stream = ExtResource("2_dph7p")

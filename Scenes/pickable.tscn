@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://6indo8ab54d"]
+
+[ext_resource type="Script" uid="uid://w1le65biq31g" path="res://Scripts/pickable.gd" id="1_uphi6"]
+[ext_resource type="PackedScene" uid="uid://uwj76hutrdn1" path="res://Scenes/gun_node.tscn" id="2_yxnuo"]
+[ext_resource type="PackedScene" uid="uid://dboo18dshvaj5" path="res://Scenes/Weapon Models/flamethrower.tscn" id="3_rmsd5"]
+[ext_resource type="PackedScene" uid="uid://cq7ao52bqyox2" path="res://fire.tscn" id="4_kskir"]
+
+[sub_resource type="PackedScene" id="PackedScene_3t0wh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uphi6"]
+size = Vector3(0.5, 1, 1)
+
+[node name="Pickable" type="RigidBody3D" unique_id=667642205]
+collision_layer = 3
+collision_mask = 15
+contact_monitor = true
+max_contacts_reported = 2
+script = ExtResource("1_uphi6")
+tool = SubResource("PackedScene_3t0wh")
+
+[node name="GunNode" parent="." unique_id=1868586264 instance=ExtResource("2_yxnuo")]
+actual_name = "Flamethrower"
+gunscene = ExtResource("3_rmsd5")
+damage = 40.0
+damagemin = 20.0
+firerate = 900.0
+accuracy = 30.0
+velocity = 30.0
+aimspeed = 2.0
+ammo_type = "Fuel"
+capacity = 60
+cam_recoil_power = 6.0
+gun_recoil_power = 0.1
+aim_recoil = 0.7
+recoil_frequency = 0.25
+bullet_mesh = ExtResource("4_kskir")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1048026216]
+shape = SubResource("BoxShape3D_uphi6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,477 @@
+extends Node3D
+
+@warning_ignore("unused_signal")
+signal stat_change
+
+#key nodes
+@onready var main: Node = get_tree().root.get_child(0)
+var character: CharacterBody3D
+@onready var gunanimate2: Node = $GunAnimate/Gun
+@onready var gunmodel:Node3D = $GunAnimate/Gun/GunModel
+@onready var aimposnode:Marker3D = $GunAnimate/Gun/AimPosition
+@onready var animplayer:AnimationPlayer = $AnimationPlayer
+
+
+@onready var objpool:Array = main.objpool
+
+@export var actual_name: String
+@export var gunscene: PackedScene
+
+@export var damage: float
+@export var damagemin: float
+
+@export var firerate: float
+@export var fullauto: bool
+@export var accuracy: float
+var trueacc: float = 45.0
+@export var pellets: int
+@export var velocity: float
+@export var aimspeed: float
+@export var zoom: float
+
+@export var ammo_type: String
+@export var ammo: int
+@export var capacity: int
+
+@export var cam_recoil_power: float
+@export var gun_recoil_power: float
+@export var aim_recoil: float
+@export var recoil_frequency: float
+
+@export var bullet_mesh: PackedScene
+
+@export var melee_damage: float = 30.0
+@export var melee_cooldown: float = 0.35
+
+var camrotation: = Vector3.ZERO
+var camdiff: = Vector3.ZERO
+
+var swayosc: Vector2 = Vector2(0,1)
+
+var gunoff:Vector3 = Vector3(0,0,0)
+var sway:float = 0.0
+var walksway:float = 0.0
+
+@export var sprintoff:float = 0.0
+@export var sprintvel:float = 0.0
+var charvely:float = 0.0
+
+var fired: int = 0
+var lastfire:float = 0.0
+var lastmelee:float = 0.0
+var firing:bool = false
+var reset:bool = false
+
+var casingscene:PackedScene = preload("res://Scenes/casing.tscn")
+
+#node references
+
+#vertical gun recoil spring
+var recoilpos:float = 0.0
+@export var recoilvel:float  = 0.0
+
+#horizontal gun recoil spring
+var recoilposh:float = 0.0
+@export var recoilvelh:float = 0.0
+
+#camera recoil spring
+var crecoilpos:Vector3 = Vector3()
+var crecoilvel:Vector3 = Vector3()
+
+var noise:FastNoiseLite = FastNoiseLite.new()
+
+@onready var unaimpos = gunanimate2.position
+@onready var aimpos = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
+@onready var aimdist = unaimpos.distance_to(aimpos)
+
+func _input(event: InputEvent) -> void:
+	
+	var parent:Node = get_parent()
+	
+	#reload logic
+	if event.is_action_pressed("reload"):
+		if $GunAnimate/Gun/GunModel/AnimationPlayer.is_connected("animation_finished", anim_finished) == false:
+			$GunAnimate/Gun/GunModel/AnimationPlayer.animation_finished.connect(anim_finished)
+		if parent.name == "Character":
+			var ammotype = parent.ammo_counts[ammo_type]
+			var fillamount = capacity - ammo
+			if ammo < capacity and ammotype > 0:
+				
+				if $AnimationPlayer.current_animation == "" and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
+					if $GunAnimate/Gun/GunModel/AnimationPlayer.has_animation("Reload"):
+						$GunAnimate/Gun/GunModel/AnimationPlayer.play("Reload")
+					else:
+						$GunAnimate/Gun/GunModel/AnimationPlayer.play("StartReload")
+	
+	if event.is_action_pressed("fire"):
+		firing = true
+		if gunmodel.has_node("StartSound") and parent.name == "Character":
+			$GunAnimate/Gun/GunModel/StartSound.play()
+	
+	if event.is_action_released("fire"):
+		firing = false
+		reset = false
+		if gunmodel.has_node("StopSound") and parent.name == "Character":
+			if ammo > 0:
+				$GunAnimate/Gun/GunModel/StopSound.play()
+				$GunAnimate/Gun/GunModel/StreamSound.stop()
+	
+	#melee logic
+	if event.is_action_pressed("melee"):
+		if parent.name == "Character":
+			
+			if lastmelee > melee_cooldown and  $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
+				lastmelee = 0
+				animplayer.stop()
+				animplayer.play("Melee")
+				$SwingSound.play(0.1)
+				parent.camvel += Vector3(0.2,0.3,0)
+				
+				var parts = main.get_children(true)
+				for part in parts:
+					
+					#parry projectiles
+					if part.name.begins_with("projectile"):
+						var dist = part.position.distance_to(global_position)
+						if dist < 20:
+							$ParrySound.play(0.1)
+							part.linear_velocity += (-parent.get_node("Camera3D").global_basis.z).normalized() * 25
+				
+				#melee rats
+				
+				
+				var dmg = melee_damage
+				
+				var ray = get_node("../Camera3D/MeleeRaycast")
+				var collid = ray.get_collider()
+				if collid != null:
+					#if melee rat
+					if collid.name.begins_with("Rat"):
+						collid.health -= dmg
+						get_node("..").camshake += 1
+						main.feed.emit(str(dmg), Color(1,0.5,0.5))
+						var dir = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
+						collid.linear_velocity += dir
+						collid.lastability = 0.0
+						
+						if collid.rattype == "Armored":
+							if collid.armor > 0:
+								collid.get_node("ArmorBreakSound").play()
+							collid.armor = 0
+							collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
+							collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
+							collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+					
+					#if melee plank barricade
+					if collid.name.begins_with("Plank"):
+						if collid.has_node("../Plank1") and collid.has_node("../Plank2"):
+							var plank1 = collid.get_node("../Plank1")
+							var plank2 = collid.get_node("../Plank2")
+							plank1.freeze = false
+							plank2.freeze = false
+							collid.get_node("../Plank1/BreakSound").play()
+							collid.get_node("../Plank2/BreakSound").play()
+							plank1.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
+							plank2.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
+							plank1.set_collision_mask_value(1, false)
+							plank2.set_collision_mask_value(1, false)
+							plank1.reparent(main)
+							plank2.reparent(main)
+					
+					#if melee buildable
+					if collid.has_node("Buildable"):
+						collid.health -= melee_damage
+
+func anim_finished(animname):
+	if character != null:
+		if animname == "Reload":
+			var ammotype = character.ammo_counts[ammo_type]
+			var fillamount = capacity - ammo
+			if ammotype >= fillamount:
+				character.ammo_counts[ammo_type] = ammotype - fillamount
+				ammo += fillamount
+			else:
+				character.ammo_counts[ammo_type] = 0
+				ammo += ammotype
+		
+		if animname == "StartReload":
+			$GunAnimate/Gun/GunModel/AnimationPlayer.play("MidReload")
+		
+		elif animname == "MidReload":
+			var ammotype = character.ammo_counts[ammo_type]
+			if ammo < capacity and ammotype > 0:
+				ammo += 1
+				character.ammo_counts[ammo_type] = ammotype - 1
+				if ammo < capacity:
+					$GunAnimate/Gun/GunModel/AnimationPlayer.play("MidReload")
+				else:
+					$GunAnimate/Gun/GunModel/AnimationPlayer.play("FinishReload")
+			else:
+				$GunAnimate/Gun/GunModel/AnimationPlayer.play("FinishReload")
+
+func fire():
+	lastfire = 0.0
+	ammo -= 1
+	get_node("..").freq = recoil_frequency
+	print(aimspeed)
+	
+	var parent:Node = get_parent()
+	
+	#pellets
+	for pellet in pellets:
+		var bullet
+		var findbullet = objpool.find(bullet_mesh.instantiate())
+		
+		if findbullet == -1:
+			bullet = bullet_mesh.instantiate()
+			main.add_child(bullet)
+		else:
+			bullet = objpool[findbullet]
+			objpool.remove_at(findbullet)
+			bullet = objpool
+		
+		# 1. Calculate the spread (adjust 5.0 to change max spread angle)
+		var spread_amount = deg_to_rad(trueacc)
+		var random_roll = randf() * TAU
+		var random_pitch = randf() * spread_amount
+		
+		# 2. Create the spread rotation
+		var spread_rot = Basis().rotated(Vector3.UP, random_roll) * Basis().rotated(Vector3.RIGHT, random_pitch)
+		
+		# 3. Apply it to the gun's current global_basis
+		var spreaded = gunanimate2.global_basis * spread_rot
+		
+		# 4. Assign to bullet
+		bullet.get_node("Raycast").add_exception(parent)
+		bullet.global_basis = spreaded
+		bullet.global_position = $GunAnimate/Gun/Origin.global_position
+		bullet.origin = $GunAnimate/Gun/Origin.global_position
+		bullet.velocity = spreaded.y * velocity + parent.velocity
+		bullet.damage = damage / pellets
+		bullet.damage_end = damagemin / pellets
+		bullet.show()
+		bullet.set_process(true)
+		bullet.set_physics_process(true)
+	fired += 1
+	
+	#if gunmodel.has_node("CasingSpawn"):
+		##create spent bullet casings
+		#var casing = casingscene.instantiate()
+		#main.add_child(casing)
+		#casing.scale *= 0.5
+		#casing.get_node("Node3D").angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+		#casing.get_node("Node3D").linear_velocity = parent.velocity - $GunAnimate/Gun/GunModel/CasingSpawn.global_basis.z * 15
+		#casing.get_node("Node3D").rotation = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+		#casing.position = $GunAnimate/Gun/GunModel/CasingSpawn.global_position
+	
+	if fullauto == false:
+		reset = true
+	
+	$GunAnimate/Gun/GunModel/AnimationPlayer.play("Fire")
+	$GunAnimate/Gun/FlashLight.light_energy = 2
+	
+	#apply recoil to gunmodel and camera
+	var recoilinc = -recoilpos
+	if Input.is_action_pressed("aim"):
+		recoilvel += (gun_recoil_power + recoilinc) * aim_recoil
+		recoilvelh += randf_range(-400,400)/4000 + recoilinc
+		gunanimate2.position.z += 0.02
+		parent.freq = recoil_frequency
+		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
+	else:
+		recoilvel += gun_recoil_power + recoilinc
+		recoilvelh += randf_range(-400,400)/2000 + recoilinc
+		gunanimate2.position.z += 0.04
+		parent.freq = recoil_frequency
+		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
+	$GunAnimate/Gun/Smoke.emitting = true
+	if $GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a < 0.6:
+		$GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a += 0.08 * pellets
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	lastfire = 0.0
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.9
+	
+	if has_node("GunAnimate/Gun/GunModel") == false:
+		var gscene = gunscene.instantiate()
+		get_node("GunAnimate/Gun").add_child(gscene, true)
+		gscene.name = "GunModel"
+		gscene.position = Vector3(0,-0.4,-0.2)
+		gscene.rotation = Vector3(0,deg_to_rad(90),deg_to_rad(90))
+		gscene.scale = Vector3.ONE * 0.19
+		gunmodel = gscene
+		
+		$GunAnimate/Gun/Origin.position = gscene.get_node("Origin").position
+		$GunAnimate/Gun/FlashLight.position = gscene.get_node("Origin").position
+		$GunAnimate/Gun/Smoke.position = gscene.get_node("Origin").position
+		aimposnode.position = gscene.get_node("AimPosition").position
+		aimpos = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
+	
+	var ledge = pow((pow(accuracy, 2.0) + 1),0.5)
+	var cosangle = accuracy/ledge
+	trueacc = rad_to_deg(acos(cosangle))
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	#if find_child("GunAnimate/Gun/GunModel"):
+	var parent:Node = get_parent()
+
+	lastfire += delta
+	lastmelee += delta
+	recoilpos += recoilvel * delta
+	recoilposh += recoilvelh * delta
+	crecoilpos += crecoilvel * delta
+	sprintoff += sprintvel / 5
+	if main.wave == 0 and ammo < capacity:
+		ammo = capacity
+	
+	if gunoff.y > 0:
+		gunoff.x = (-gunoff.y ** 2) * 2
+	else:
+		gunoff.x = (-gunoff.y ** 2) * 2
+	
+	#gun collision
+		
+	#smoke logic
+	var smoke: GPUParticles3D = $GunAnimate/Gun/Smoke
+	if smoke.draw_pass_1.material.albedo_color.a > 0:
+		smoke.draw_pass_1.material.albedo_color.a -= 0.5*delta*smoke.draw_pass_1.material.albedo_color.a
+	if smoke.draw_pass_1.material.albedo_color.a <= 0:
+		smoke.emitting = false
+		#smoke.draw_pass_1.material.color.a = clampf(smoke.color.a,0,1)
+	
+	#release aim logic
+	if Input.is_action_pressed("aim") == false or parent.name != "Character" or $AnimationPlayer.current_animation != "":
+		var dist = gunanimate2.position.distance_to(unaimpos)
+		gunanimate2.position = gunanimate2.position.move_toward(unaimpos, aimspeed * delta * dist)
+	
+	if parent.name == "Character":
+		character = parent
+		main.get_node("Character/Camera3D").fov = 75 - unaimpos.distance_to(gunanimate2.position) * zoom
+		
+		#handle shooting
+		if firing == true and lastfire > (60.0 / firerate):
+			if ammo > 0 and reset == false and $AnimationPlayer.current_animation == "":
+				if gunmodel.get_node("AnimationPlayer").current_animation == "" or $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "Fire":
+					fire()
+					if gunmodel.has_node("ShootSound"):
+						gunmodel.get_node("ShootSound").pitch_scale = 0.96 + randf()*0.08
+						gunmodel.get_node("ShootSound").play(0.1)
+					if gunmodel.has_node("CycleSound"):
+						$GunAnimate/Gun/GunModel/CycleSound.play()
+					if gunmodel.has_node("StreamSound"):
+						if $GunAnimate/Gun/GunModel/StreamSound.playing == false:
+							$GunAnimate/Gun/GunModel/StreamSound.playing = true
+					
+					#if it runs out of ammo
+					if ammo == 0:
+						if gunmodel.has_node("StopSound") and parent.name == "Character":
+							$GunAnimate/Gun/GunModel/StopSound.play()
+			else:
+				if gunmodel.has_node("StreamSound"):
+					$GunAnimate/Gun/GunModel/StreamSound.playing = false
+		
+		
+				
+		#handle muzzle flash
+		$GunAnimate/Gun/FlashLight.light_energy = move_toward($GunAnimate/Gun/FlashLight.light_energy, 0, delta * 16)
+		
+		gunanimate2.rotation.y = 0.3 * sprintoff
+		gunanimate2.rotation.x = -PI/2 + 0.2 * sprintoff
+		if camrotation != Vector3.ZERO:
+			camdiff = (parent.get_node("Camera3D").rotation - camrotation)
+		camrotation = parent.get_node("Camera3D").rotation
+		
+		#make gun move when camera move
+		recoilvel -= camdiff.x * 0.5
+		recoilvelh -= camdiff.y * 0.5
+		
+		rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
+		#parent.camoff.y += deg_to_rad(randf_range(-crecoilpos * 100, crecoilpos * 100) / 100) * 10
+		
+		#handle sway
+		var input_dir := Input.get_vector("move_left","move_right", "move_forward", "move_backward")
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		
+		if direction:
+			if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
+				sway = move_toward(sway, 1, delta)
+				walksway = move_toward(walksway, 0.4, delta)
+				sprintvel += 0.025
+			else:
+				if parent.velocity.length_squared() / 5 < 4:
+					sway = move_toward(sway, 0.1, delta)
+					walksway = move_toward(walksway, 0.2, delta * 2)
+				else:
+					sway = move_toward(sway, 0.1, delta * 0.5)
+					walksway = move_toward(walksway, 0.2, delta * 0.5)
+		else:
+			walksway = move_toward(walksway, 0, delta / 4)
+			if Input.is_action_pressed("aim"):
+				sway = move_toward(sway, 0.0, delta)
+			else:
+				sway = move_toward(sway, 0.0, delta / 1.25)
+		
+		#var cam = parent.find_child("Camera3D")
+		#var diff = aimpos.distance_to(unaimpos)
+		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
+			sprintoff *= 1-delta*6
+			var dist = gunanimate2.position.distance_to(aimpos)
+			gunanimate2.position = gunanimate2.position.move_toward(aimpos, aimspeed * delta * dist)
+		
+		charvely += clampf(parent.velocity.y * delta * 0.1, -30, 20)
+		charvely *= 1-delta*3
+		
+		#make the gun sway
+		var horvel = Vector3(parent.velocity.x,0,parent.velocity.z) / 4
+		swayosc = swayosc.rotated(deg_to_rad(delta* 2 + 360.0 * delta * horvel.length()))
+		gunoff.y = swayosc.x * walksway
+	else:
+		pass
+	
+	#recoil springs
+	var recoilinc = -recoilpos * recoil_frequency
+	recoilvel += recoilinc
+	recoilvel *= 1-delta*5
+	
+	var recoilinch = -recoilposh * recoil_frequency
+	recoilvelh += recoilinch
+	recoilvelh *= 1-delta*5
+	
+	var crecoilinc = -crecoilpos * recoil_frequency
+	crecoilvel += crecoilinc
+	crecoilvel *= 1-delta*5
+		
+	var sprintinc = -sprintoff * 0.03
+	sprintvel += sprintinc
+	sprintvel *= 1-delta*3
+	sprintoff *= 1-delta*2
+	if sprintvel < 0:
+		sprintvel *= 1-delta*3
+		
+
+
+func _on_stat_change(stat: String, value, operation: String) -> void:
+	if stat == "Origin":
+		position = value
+	else:
+		if value is float:
+			var stat_value = get(stat)
+			if operation == "+":
+				set(stat, stat_value + value)
+			elif operation == "*":
+				set(stat, stat_value * value)
+			elif operation == "=":
+				set(stat, value)
+		else:
+			set(stat, value)
+		
+		#change stat in inventory
+		var scontainer = main.get_node("Inventory/Panel/StatList/VSplitContainer")
+		print(stat.capitalize())
+		print(scontainer.get_children())
+		if scontainer.has_node(stat.capitalize()):
+			scontainer.get_node(stat.capitalize()).get_node("Text2").text = str(get(stat))

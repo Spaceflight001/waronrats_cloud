@@ -1,17 +1,41 @@
 [gd_scene format=3 uid="uid://uwj76hutrdn1"]
 
-[ext_resource type="Script" uid="uid://c2miuhtuirnwo" path="res://gun_node.gd" id="1_ax8wj"]
+[ext_resource type="Script" uid="uid://c2miuhtuirnwo" path="res://Scripts/gun_node.gd" id="1_ax8wj"]
 [ext_resource type="AudioStream" uid="uid://cvxjvl70it2gu" path="res://Sounds/gun_shot_1.mp3" id="1_nfwbb"]
 [ext_resource type="PackedScene" uid="uid://bfld3bxx0xrcb" path="res://Scenes/bullet.tscn" id="2_127jl"]
 [ext_resource type="AudioStream" uid="uid://cvylitpkxn4gm" path="res://Sounds/weapon_swing.mp3" id="4_jen24"]
 [ext_resource type="AudioStream" uid="uid://b45n6ttqnpm65" path="res://Sounds/parry_1.mp3" id="4_l8111"]
 [ext_resource type="PackedScene" uid="uid://ccvwko4y7wt77" path="res://Scenes/Weapon Models/m1897_shotgun.tscn" id="7_pdtgn"]
-[ext_resource type="PackedScene" uid="uid://cjddc6sgp6rad" path="res://Scenes/Weapon Models/thompson.tscn" id="7_vgt3j"]
+[ext_resource type="PackedScene" uid="uid://dboo18dshvaj5" path="res://Scenes/Weapon Models/flamethrower.tscn" id="7_vgt3j"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_pjt0s"]
+[sub_resource type="Gradient" id="Gradient_jen24"]
+offsets = PackedFloat32Array(0, 0.3482143, 1)
+colors = PackedColorArray(0.6872149, 0.68721503, 0.6872149, 0.54901963, 0.3647059, 0.3647059, 0.3647059, 0.5019608, 0.41981313, 0.41981313, 0.4198131, 0)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_127jl"]
-viewport_path = NodePath("GunAnimate/Gun/SubViewport")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wp5la"]
+gradient = SubResource("Gradient_jen24")
+
+[sub_resource type="Curve" id="Curve_ytnxk"]
+_data = [Vector2(0, 0.1460675), 0.0, 2.0422473, 0, 0, Vector2(0.96875, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vgt3j"]
+curve = SubResource("Curve_ytnxk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pdtgn"]
+direction = Vector3(0, 1, 0)
+spread = 7.0
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+angular_velocity_max = 10.0
+gravity = Vector3(0, 0.2, 0)
+damping_min = 2.0
+damping_max = 3.0000002
+scale_min = 0.6
+scale_max = 0.6
+scale_curve = SubResource("CurveTexture_vgt3j")
+color = Color(0.8117647, 0.8117647, 0.8117647, 0.30588236)
+color_ramp = SubResource("GradientTexture1D_wp5la")
 
 [sub_resource type="Gradient" id="Gradient_ux62q"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -36,28 +60,6 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_827i6")
 size = Vector2(1, 1)
 orientation = 2
-
-[sub_resource type="Curve" id="Curve_ytnxk"]
-_data = [Vector2(0, 0.1460675), 0.0, 2.0422473, 0, 0, Vector2(0.96875, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_jen24"]
-offsets = PackedFloat32Array(0, 0.3482143, 1)
-colors = PackedColorArray(0.6872149, 0.68721503, 0.6872149, 0.54901963, 0.3647059, 0.3647059, 0.3647059, 0.5019608, 0.41981313, 0.41981313, 0.4198131, 0)
-
-[sub_resource type="BoxMesh" id="BoxMesh_l8111"]
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ytnxk"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jen24"]
-emission_enabled = true
-emission = Color(0.99999994, 0.78735316, 0.025977515, 1)
-emission_energy_multiplier = 100.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_0vq0q"]
-material = SubResource("StandardMaterial3D_jen24")
-radius = 0.1
-height = 0.2
 
 [sub_resource type="Animation" id="Animation_l8111"]
 resource_name = "Melee"
@@ -113,35 +115,11 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("GunAnimate/Gun/Magazine:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.17799994, 0, -0.08)]
-}
 
 [sub_resource type="Animation" id="Animation_jen24"]
 resource_name = "Reload"
 length = 3.0
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GunAnimate/Gun/Magazine:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 1.5, 2.7, 3),
-"transitions": PackedFloat32Array(0.5, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.17799994, 0, -0.08), Vector3(-0.5, 0, -0.08), Vector3(-0.6, 0, -2), Vector3(-0.5, 0, -0.08), Vector3(-0.17799994, 0, -0.08)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jen24"]
 _data = {
@@ -151,6 +129,7 @@ _data = {
 }
 
 [node name="GunNode" type="Node3D" unique_id=1868586264]
+editor_description = "Nodes for guns and other launchers"
 script = ExtResource("1_ax8wj")
 damage = 36.0
 damagemin = 24.0
@@ -188,106 +167,50 @@ max_polyphony = 100
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Gun" type="Node3D" parent="GunAnimate" unique_id=795990506]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.3, -0.30000004, -0.9)
-
-[node name="AimPositon" type="Marker3D" parent="GunAnimate/Gun" unique_id=901207378]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999997, -7.1054274e-15, 0, 1.4210855e-14, 1, 0, 1.2000002, 0.035000026)
-
-[node name="Origin" type="Marker3D" parent="GunAnimate/Gun" unique_id=1137061932]
-transform = Transform3D(1, 0, 0, 0, 1, -7.1054274e-15, 0, 0, 1, 0, 0.5, -0.030000031)
+transform = Transform3D(1, 0, 0, 0, -4.3711402e-08, 1, 0, -1, -4.371139e-08, 0.4, -0.20000006, -0.8)
 
 [node name="CasingSpawn" type="Marker3D" parent="GunAnimate/Gun" unique_id=1130602736]
-transform = Transform3D(1, 0, 0, 0, 1, -3.5527137e-15, 0, 0, 1, 0.03, -0.25, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, -2.4868996e-14, 0, 0, 1, 0.03999999, -0.51, -0.049999893)
 
 [node name="Origin2" type="RayCast3D" parent="GunAnimate/Gun" unique_id=482137910]
 transform = Transform3D(1, 0, 0, 0, 1, -7.1054274e-15, 0, 0, 1, 0, 0.5, 2.9802322e-08)
 target_position = Vector3(0, 0.1, 0)
 hit_from_inside = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="GunAnimate/Gun" unique_id=804137371]
-transform = Transform3D(0.009999997, 0, 0, 0, 0.02399999, -2.220446e-16, 0, 0, 0.05999999, 0, 0.39999998, 0.10000011)
+[node name="Smoke" type="GPUParticles3D" parent="GunAnimate/Gun" unique_id=385621037]
+transform = Transform3D(1, 0, 0, 0, 1, -1.4210855e-14, 0, 0, 1, 0, 0.73, -0.060000032)
 visible = false
-mesh = SubResource("BoxMesh_pjt0s")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="GunAnimate/Gun" unique_id=1874132901]
-transform = Transform3D(0.08657997, 0, 0, 0, 0.075694054, -1.110223e-16, 0, -2.220446e-16, 0.023999998, 0, -0.23000008, 0.10000011)
-visible = false
-mesh = SubResource("BoxMesh_pjt0s")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="GunAnimate/Gun" unique_id=1134795126]
-transform = Transform3D(0.02999999, 0, 0, 0, 0.011999995, -2.220446e-16, 0, 0, 0.05999999, 0.030000001, -0.19999999, 0.099999994)
-visible = false
-mesh = SubResource("BoxMesh_pjt0s")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="GunAnimate/Gun" unique_id=70791936]
-transform = Transform3D(0.02999999, 0, 0, 0, 0.011999995, -2.220446e-16, 0, 0, 0.05999999, -0.030000001, -0.19999999, 0.099999994)
-visible = false
-mesh = SubResource("BoxMesh_pjt0s")
-
-[node name="FlashLight" type="OmniLight3D" parent="GunAnimate/Gun" unique_id=1447431420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 2.9802322e-08)
-light_color = Color(0.9455041, 0.9234665, 0.6446268, 1)
-light_energy = 0.0
-shadow_enabled = true
-shadow_bias = 0.5
-omni_range = 10.0
-
-[node name="Sprite3D" type="Sprite3D" parent="GunAnimate/Gun" unique_id=631474742]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, -0.05, 0, 0.05, -2.1855695e-09, 0, -0.3, 0.20000009)
-visible = false
-billboard = 1
-texture = SubResource("ViewportTexture_127jl")
-
-[node name="SubViewport" type="SubViewport" parent="GunAnimate/Gun" unique_id=285510003]
-auto_translate_mode = 1
-
-[node name="Camera3D" type="Camera3D" parent="GunAnimate/Gun/SubViewport" unique_id=116026851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.19999999, -1)
-visible = false
-fov = 10.0
-
-[node name="Smoke" type="CPUParticles3D" parent="GunAnimate/Gun" unique_id=1740961749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2.9802322e-08)
 emitting = false
 amount = 6
+speed_scale = 1.2
 fixed_fps = 60
-visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
-mesh = SubResource("PlaneMesh_l8111")
-direction = Vector3(0, 1, 0)
-spread = 7.0
-gravity = Vector3(0, 0.2, 0)
-initial_velocity_min = 3.0
-initial_velocity_max = 3.0
-angular_velocity_max = 10.0
-damping_min = 1.5
-damping_max = 2.0
-scale_amount_min = 0.6
-scale_amount_max = 0.6
-scale_amount_curve = SubResource("Curve_ytnxk")
-color = Color(0.8117647, 0.8117647, 0.8117647, 0.30588236)
-color_ramp = SubResource("Gradient_jen24")
+process_material = SubResource("ParticleProcessMaterial_pdtgn")
+draw_pass_1 = SubResource("PlaneMesh_l8111")
 
-[node name="Magazine" type="MeshInstance3D" parent="GunAnimate/Gun" unique_id=828675727]
-transform = Transform3D(0.2599999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, -0.17799994, 0, -0.08)
-visible = false
-mesh = SubResource("BoxMesh_l8111")
-
-[node name="Flash" type="GPUParticles3D" parent="GunAnimate/Gun" unique_id=1643472120]
-transform = Transform3D(1, 0, 0, 0, 1, -7.1054274e-15, 0, 0, 1, 0, 0.5, -0.030000001)
-emitting = false
-amount = 1
-lifetime = 0.01
-one_shot = true
-process_material = SubResource("ParticleProcessMaterial_ytnxk")
-draw_pass_1 = SubResource("SphereMesh_0vq0q")
-
-[node name="thompson" parent="GunAnimate/Gun" unique_id=494886068 instance=ExtResource("7_vgt3j")]
-transform = Transform3D(-8.305163e-09, 8.305166e-09, 0.19, 0.19, -8.3051654e-09, 8.305164e-09, 8.305165e-09, 0.19000004, -8.305164e-09, 0, -0.39999998, -0.2000001)
+[node name="AimPosition" type="Marker3D" parent="GunAnimate/Gun" unique_id=2043579540]
+transform = Transform3D(-4.3711378e-08, -0.99999964, -4.371136e-08, 0.99999976, -4.3711367e-08, -4.371149e-08, 4.3711488e-08, -4.3711466e-08, 1, 2.9802322e-08, -1.13, -0.024000198)
 visible = false
 
-[node name="GunModel" parent="GunAnimate/Gun" unique_id=2143024400 instance=ExtResource("7_pdtgn")]
+[node name="Origin" type="Marker3D" parent="GunAnimate/Gun" unique_id=1877810124]
+transform = Transform3D(-4.371139e-08, -1, -4.3711367e-08, 1, -4.3711385e-08, -4.371149e-08, 4.371149e-08, -4.371149e-08, 1, 0, 1.48, -0.055)
+
+[node name="FlashLight" type="OmniLight3D" parent="GunAnimate/Gun" unique_id=163806940]
+transform = Transform3D(-4.371139e-08, -1, -4.371142e-08, 1, -4.3711385e-08, -4.3711445e-08, 4.3711434e-08, -4.3711434e-08, 1.0000002, 0.0025001764, 0.73249996, -0.05000007)
+light_color = Color(0.9455041, 0.9234665, 0.6446268, 1)
+light_energy = 0.0
+shadow_bias = 0.5
+omni_range = 12.0
+
+[node name="flamethrower" parent="GunAnimate/Gun" unique_id=376870570 instance=ExtResource("7_vgt3j")]
 transform = Transform3D(3.6303022e-16, 8.305164e-09, 0.19, 0.19, -8.305164e-09, 0, 8.305164e-09, 0.19, -8.305164e-09, 0, -0.39999998, -0.2000001)
+visible = false
+
+[node name="m1897_shotgun" parent="GunAnimate/Gun" unique_id=394567207 instance=ExtResource("7_pdtgn")]
+transform = Transform3D(3.6303022e-16, 8.305164e-09, 0.19, 0.19, -8.305164e-09, 0, 8.305164e-09, 0.19, -8.305164e-09, 0, -0.4, -0.2)
+visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1477568653]
 libraries/ = SubResource("AnimationLibrary_jen24")
 speed_scale = 2.0
+
+[connection signal="stat_change" from="." to="." method="_on_stat_change"]

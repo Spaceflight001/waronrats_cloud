@@ -1,80 +1,136 @@
 [gd_scene format=3 uid="uid://bwsdqutcfvdut"]
 
-[ext_resource type="Script" uid="uid://bcl31lg18cp5p" path="res://character.gd" id="1_glpr6"]
+[ext_resource type="Script" uid="uid://bcl31lg18cp5p" path="res://Scripts/character.gd" id="1_glpr6"]
 [ext_resource type="PackedScene" uid="uid://uwj76hutrdn1" path="res://Scenes/gun_node.tscn" id="2_pjt0s"]
 [ext_resource type="PackedScene" uid="uid://cq7ao52bqyox2" path="res://fire.tscn" id="2_reotu"]
 [ext_resource type="PackedScene" uid="uid://c8c1e5dejkpb7" path="res://Scenes/throw_node.tscn" id="3_wa5vi"]
 [ext_resource type="PackedScene" uid="uid://bhv2spbju6tmq" path="res://Scenes/use_node.tscn" id="4_px5sl"]
+[ext_resource type="PackedScene" uid="uid://cjddc6sgp6rad" path="res://Scenes/Weapon Models/thompson.tscn" id="4_wbia7"]
 [ext_resource type="AudioStream" uid="uid://bvs7navwhaipf" path="res://Sounds/whoosh.mp3" id="4_wfnr8"]
+[ext_resource type="PackedScene" uid="uid://ccvwko4y7wt77" path="res://Scenes/Weapon Models/m1897_shotgun.tscn" id="5_kq7hj"]
 [ext_resource type="AudioStream" uid="uid://brnqf3fyrg3im" path="res://Sounds/footstep concrete.mp3" id="6_0qfo5"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu45j"]
+[ext_resource type="PackedScene" uid="uid://d4hi55tiwou8u" path="res://Scenes/build_node.tscn" id="9_7iw6i"]
+[ext_resource type="AudioStream" uid="uid://bdpnyiqimq56d" path="res://Sounds/fist hit.ogg" id="11_l1rcp"]
+[ext_resource type="AudioStream" uid="uid://c110q0m35bhwv" path="res://Sounds/fist swing.ogg" id="12_le1tg"]
+[ext_resource type="AudioStream" uid="uid://2ilelijirniy" path="res://Sounds/Voicelines/smithwack foundtool 1.mp3" id="14_2daya"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vu45j"]
+radius = 0.4
 
-[node name="Character" type="CharacterBody3D" unique_id=1273595487 node_paths=PackedStringArray("gun")]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu45j"]
+radius = 0.4
+
+[node name="Character" type="CharacterBody3D" unique_id=1273595487]
 process_mode = 1
-collision_mask = 3
+collision_mask = 2
 input_ray_pickable = false
 script = ExtResource("1_glpr6")
-gun = NodePath("Backpack/GunNode")
+health = 10000.0
 speed = 50.0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1087644899]
-shape = SubResource("CapsuleShape3D_vu45j")
-debug_color = Color(0, 0.6, 0.69803923, 0)
-debug_fill = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1361801231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="MeleeRaycast" type="RayCast3D" parent="Camera3D" unique_id=1411867498]
-target_position = Vector3(0, 0, -8)
+target_position = Vector3(0, 0, -4)
+collision_mask = 15
+debug_shape_custom_color = Color(0, 0, 0, 0)
+
+[node name="CenterRaycast" type="RayCast3D" parent="Camera3D" unique_id=1375730767]
+target_position = Vector3(0, 0, -5)
+collision_mask = 3
+debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Camera3D" unique_id=141478766]
-light_energy = 0.0
-shadow_enabled = true
-spot_range = 150.0
-spot_angle = 30.0
+light_energy = 6.0
+light_indirect_energy = 0.0
+light_specular = 1.0
+spot_range = 80.0
+spot_attenuation = 1.25
+spot_angle = 40.0
+spot_angle_attenuation = 3.0
 
 [node name="Fire" parent="Camera3D" unique_id=1008430725 instance=ExtResource("2_reotu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.407553, -0.5)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1143795358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35000002, 0)
+visible = false
+layers = 0
 mesh = SubResource("CapsuleMesh_vu45j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1087644899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35000002, 0)
+shape = SubResource("CapsuleShape3D_vu45j")
+debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Backpack" type="Node3D" parent="." unique_id=921638713]
 visible = false
 
-[node name="GunNode" parent="Backpack" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
+[node name="GunNode2" parent="Backpack" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
+actual_name = "M1897"
+gunscene = ExtResource("5_kq7hj")
+damage = 140.0
+damagemin = 105.0
+firerate = 165.0
+accuracy = 25.0
+pellets = 8
+velocity = 120.0
+ammo_type = "12 Gauge"
+ammo = 6
+capacity = 6
+cam_recoil_power = 40.0
+gun_recoil_power = 3.0
+recoil_frequency = 2.0
+
+[node name="ThrowNode" parent="Backpack" unique_id=1301492122 instance=ExtResource("3_wa5vi")]
+actual_name = "Mills Bomb"
+
+[node name="UseNode" parent="Backpack" unique_id=784520067 instance=ExtResource("4_px5sl")]
+actual_name = "Medical Kit"
+
+[node name="BuildNode" parent="Backpack" unique_id=938130812 instance=ExtResource("9_7iw6i")]
+
+[node name="Storage" type="Node3D" parent="." unique_id=1303772169]
+visible = false
+
+[node name="GunNode3" parent="Storage" unique_id=1998043706 instance=ExtResource("2_pjt0s")]
+actual_name = "M1928 Thompson"
+gunscene = ExtResource("4_wbia7")
 damage = 40.0
 damagemin = 20.0
-cam_recoil_power = 100.0
-gun_recoil_power = 0.3
-aim_recoil = 0.4
+cam_recoil_power = 30.0
+gun_recoil_power = 0.5
+recoil_frequency = 1.5
 
-[node name="GunNode2" parent="Backpack" unique_id=102665501 instance=ExtResource("2_pjt0s")]
-damage = 28.0
-damagemin = 20.0
-firerate = 100.0
-fullauto = false
+[node name="GunNode2" parent="Storage" unique_id=1408962625 instance=ExtResource("2_pjt0s")]
+actual_name = "M1897"
+gunscene = ExtResource("5_kq7hj")
+damage = 180.0
+damagemin = 120.0
+firerate = 165.0
 accuracy = 15.0
 pellets = 8
 velocity = 120.0
 ammo_type = "12 Gauge"
 ammo = 6
 capacity = 6
-cam_recoil_power = 400.0
-gun_recoil_power = 1.0
-recoil_frequency = 0.5
-
-[node name="ThrowNode" parent="Backpack" unique_id=1301492122 instance=ExtResource("3_wa5vi")]
-
-[node name="UseNode" parent="Backpack" unique_id=784520067 instance=ExtResource("4_px5sl")]
+cam_recoil_power = 30.0
+gun_recoil_power = 3.0
+aim_recoil = 0.4
+recoil_frequency = 1.4
 
 [node name="ThrowSound" type="AudioStreamPlayer3D" parent="." unique_id=1918567076]
 stream = ExtResource("4_wfnr8")
+
+[node name="FistSound" type="AudioStreamPlayer3D" parent="." unique_id=1711979287]
+stream = ExtResource("11_l1rcp")
+max_polyphony = 2
+
+[node name="FistSwingSound" type="AudioStreamPlayer3D" parent="." unique_id=195019441]
+stream = ExtResource("12_le1tg")
+max_polyphony = 2
 
 [node name="UseNode" type="Node3D" parent="." unique_id=1285123673]
 
@@ -87,3 +143,9 @@ pitch_scale = 1.5
 [node name="JumpSound" type="AudioStreamPlayer3D" parent="." unique_id=1854903284]
 stream = ExtResource("4_wfnr8")
 max_polyphony = 5
+
+[node name="Voiceline" type="AudioStreamPlayer3D" parent="." unique_id=225986921]
+stream = ExtResource("14_2daya")
+
+[connection signal="say" from="." to="." method="_on_voiceline_trigger"]
+[connection signal="child_entered_tree" from="Storage" to="." method="_on_storage_child_entered"]

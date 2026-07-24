@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhv2spbju6tmq"]
 
-[ext_resource type="Script" uid="uid://bowd45ehd648m" path="res://use_node.gd" id="1_srgk5"]
+[ext_resource type="Script" uid="uid://bowd45ehd648m" path="res://Scripts/use_node.gd" id="1_srgk5"]
 [ext_resource type="AudioStream" uid="uid://cjxhqn0138210" path="res://Sounds/heal.wav" id="2_id5jk"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_rpp4r"]

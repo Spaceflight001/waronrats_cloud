@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bm5iqloj0eikf"]
 
 [ext_resource type="PackedScene" uid="uid://bwsdqutcfvdut" path="res://Scenes/character.tscn" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://cx16ylnc8k3vh" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://cx16ylnc8k3vh" path="res://Scripts/main.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dmbfk76v0f0qj" path="res://Scenes/buttons.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cq7ao52bqyox2" path="res://fire.tscn" id="2_wsu2k"]
 [ext_resource type="PackedScene" uid="uid://bfld3bxx0xrcb" path="res://Scenes/bullet.tscn" id="4_1bvp3"]
@@ -13,27 +13,26 @@
 [ext_resource type="AudioStream" uid="uid://cmohlvu0yt5ec" path="res://Sounds/killmarker.wav" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://fqabtpvpm8g4" path="res://Textures/menu_buttons.tscn" id="11_efxa6"]
 [ext_resource type="AudioStream" uid="uid://blvqa1o37r30a" path="res://Sounds/cleared rats.wav" id="12_dg77c"]
-[ext_resource type="AudioStream" uid="uid://cqo5gjfj3bov" path="res://main menu.wav" id="13_ycdy4"]
-[ext_resource type="AudioStream" uid="uid://cxgxqjjw8mqi2" path="res://Sounds/crate break.ogg" id="14_h1bgf"]
+[ext_resource type="AudioStream" uid="uid://bqpvudi5v7qig" path="res://Sounds/ammo crate open.ogg" id="14_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://cjfubcspsbmg1" path="res://Scenes/barricade.tscn" id="14_jkdf5"]
+[ext_resource type="AudioStream" uid="uid://dv1ofkwh3ejep" path="res://Sounds/click.ogg" id="15_b3802"]
+[ext_resource type="AudioStream" uid="uid://cn3yep0m56x35" path="res://war on rats new theme 2.mp3" id="16_fevyy"]
 [ext_resource type="PackedScene" uid="uid://iqk2r665l7n4" path="res://Scenes/ammo_crate.tscn" id="16_k12tt"]
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_wsu2k"]
-vertices = PackedVector3Array(-103, 8.5, -17.5, -103, 8.5, 21.5, -20.25, 8.5, 21.5, -20.25, 8.5, -17.5, -10, 1, -10.75, -5.75, 1, -11, -5.75, 1, -11.75, -10, 1, -12, -19.25, 1, -16.25, -19.25, 1, -2.75, -10, 1, -2.25, -19.75, 1, -2.25, -10, 1, -16.25, -9, 5, -16.25, -9, 5, 20.5, -5, 5, 20.5, -5, 5, -16.25, -8.75, 1, -16.25, -8.75, 1, -13, -5, 1, -13, -5, 1, -16.25, -4.25, 1, -11.75, -3.75, 1, -10.75, -3.75, 1, 20.5, 19.5, 1, 20.5, 19.5, 1, -16.25, -3.75, 1, -12.25, -3.75, 1, -16.25, -8.75, 1, -9.75, -8.75, 1, 20.5, -5, 1, 20.5, -5, 1, -9.75, -21.5, 1, -2.25, -103, 1, -2.25, -103, 1, 11, -21.25, 1, 11, -19.5, 1, 11, -19.25, 1, 12.75, -10, 1, 12.5, -19.25, 1, 20.5, -10, 1, 20.5)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(10, 9, 4), PackedInt32Array(4, 9, 8), PackedInt32Array(10, 11, 9), PackedInt32Array(8, 12, 7), PackedInt32Array(8, 7, 4), PackedInt32Array(16, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(20, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(6, 21, 5), PackedInt32Array(5, 21, 22), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 25), PackedInt32Array(21, 26, 22), PackedInt32Array(22, 26, 25), PackedInt32Array(26, 27, 25), PackedInt32Array(31, 30, 28), PackedInt32Array(28, 30, 29), PackedInt32Array(33, 32, 34), PackedInt32Array(34, 32, 35), PackedInt32Array(37, 36, 38), PackedInt32Array(38, 36, 11), PackedInt32Array(38, 11, 10), PackedInt32Array(36, 35, 11), PackedInt32Array(11, 35, 32), PackedInt32Array(39, 37, 40), PackedInt32Array(40, 37, 38)]
+[ext_resource type="PackedScene" uid="uid://6indo8ab54d" path="res://Scenes/pickable.tscn" id="19_fevyy"]
 
 [sub_resource type="Gradient" id="Gradient_gv5m4"]
-offsets = PackedFloat32Array(0.28301886, 1)
+interpolation_color_space = 1
 colors = PackedColorArray(1, 1, 1, 1, 0.5609549, 0.5609549, 0.5609549, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ycdy4"]
 noise_type = 0
-frequency = 0.0496
+frequency = 0.1136
 domain_warp_enabled = true
 domain_warp_amplitude = 18.165
 domain_warp_frequency = -0.015
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fj7yv"]
+generate_mipmaps = false
 noise = SubResource("FastNoiseLite_ycdy4")
 color_ramp = SubResource("Gradient_gv5m4")
 seamless = true
@@ -41,15 +40,15 @@ seamless = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
 albedo_color = Color(0.38170326, 0.38170323, 0.38170323, 1)
 albedo_texture = SubResource("NoiseTexture2D_fj7yv")
+normal_scale = -1.0
 normal_texture = SubResource("NoiseTexture2D_fj7yv")
 uv1_scale = Vector3(0.01, 0.01, 0.01)
 uv1_offset = Vector3(0.1, 0, 0)
 uv1_triplanar = true
-uv1_triplanar_sharpness = 0.99999994
 uv1_world_triplanar = true
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h2yge"]
-sky_top_color = Color(0.31198454, 0.45367932, 0.56070274, 1)
+sky_top_color = Color(0.25138038, 0.45340794, 0.63708, 1)
 sky_horizon_color = Color(0.7374641, 0.7598789, 0.77680445, 1)
 ground_bottom_color = Color(0.31073946, 0.25870365, 0.21938267, 1)
 ground_horizon_color = Color(0.7374641, 0.7598789, 0.77680445, 1)
@@ -60,11 +59,15 @@ sky_material = SubResource("ProceduralSkyMaterial_h2yge")
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 2
 sky = SubResource("Sky_1bvp3")
-ambient_light_source = 3
-ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.24115619, 0.24115601, 0.24115604, 1)
+ambient_light_energy = 0.0
 glow_enabled = true
+glow_intensity = 0.6
+glow_strength = 1.5
 fog_light_energy = 1.75
 fog_density = 0.0245
+adjustment_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_272bh"]
 vertices = PackedVector3Array(-6.6500015, -2.5484748, -20.060081, -4.9000015, -2.7984748, -20.560081, -7.6500015, -1.2984748, -25.310081, -14.900002, -1.2984748, -21.060081, -14.150002, -1.5484748, -20.310081, -14.150002, -1.0484748, -19.810081, -16.400002, -1.2984748, -20.560081, -19.900002, -1.0484748, -18.060081, -11.150002, -1.0484748, -3.0600815, -9.900002, -1.0484748, -3.3100815, 1.3499985, -1.0484748, -9.8100815, -4.4000015, -1.0484748, -19.810081, -17.150002, -2.7984748, -13.8100815, -10.150002, -6.048475, -1.3100815, 2.0999985, -6.298475, -8.3100815, 1.4000015, -6.298475, -9.535082, -10.849998, -6.298475, -2.5600815, -8.925003, -6.548475, -2.0100822, -19.900002, -1.0484748, -19.810081, -19.900002, -1.0484748, -19.310081, -18.900002, -0.04847479, -19.560081, 2.0999985, -1.0484748, -10.3100815, 2.0999985, -0.5484748, -9.5600815, 15.599998, -1.0484748, -9.5600815, 15.599998, -1.0484748, -19.810081, -3.4000015, -1.0484748, -19.810081, 16.099998, -0.04847479, -19.810081, 16.099998, -0.04847479, 19.939919, 19.849998, -0.04847479, 19.939919, 19.849998, -0.04847479, -19.810081, -19.150002, -1.7984748, -17.060081, -18.150002, -2.0484748, -15.0600815, -17.650002, -2.0484748, -15.0600815, -10.150002, -2.0484748, -19.310081, -14.900002, -1.7984748, -19.560081, 16.349998, -1.0484748, -19.560081, 16.349998, -1.0484748, 19.689919, 19.599998, -1.0484748, 19.689919, 19.599998, -1.0484748, -19.560081, -9.650002, -1.0484748, 1.1899185, -9.900002, -0.5484748, -1.8100815, -10.650002, -0.5484748, -1.5600815, -10.150002, -1.0484748, 1.4399185, -10.483337, -1.0484748, -0.5600815, -12.150002, -1.0484748, -3.0600815, -19.650002, -1.0484748, -16.560081, -19.900002, -1.0484748, -6.0600815, -10.150002, -1.0484748, 4.6899185, -21.900002, -1.0484748, -5.8100815, -21.900002, -1.0484748, 5.9399185, -20.400002, -1.0484748, 5.9399185, 6.8499985, -1.0484748, 1.1899185, 7.0999985, -1.0484748, 3.4399185, 15.599998, -1.0484748, 3.4399185, 2.0999985, -0.5484748, -8.8100815, 3.574997, -1.0484748, -8.085081, 1.0999985, -0.5484748, -8.0600815, 0.57499695, -1.0484748, -6.585081, -123.65, -1.0484748, -5.8100815, -123.65, -1.0484748, 5.9399185, -9.650002, 2.2015252, 1.6899185, -9.650002, 2.2015252, 5.4399185, 6.5999985, 2.2015252, 5.4399185, 6.5999985, 2.2015252, 1.6899185, -9.400002, -1.0484748, 1.9399185, -9.400002, -1.0484748, 5.1899185, 6.3499985, -1.0484748, 5.1899185, 6.3499985, -1.0484748, 1.9399185, -1.9000015, -1.0484748, 5.9399185, -2.1500015, -1.0484748, 12.6899185, 0.34999847, -0.5484748, 13.1899185, 6.8499985, -1.0484748, 5.9399185, -0.9000015, -0.5484748, 12.9399185, -0.924881, -1.0484748, 11.424789, 0.34999847, -0.5484748, 19.939919, 15.599998, -1.0484748, 19.939919, 2.1157684, -1.0484748, 18.91809, 2.105339, -1.0484748, 12.922558, -19.900002, -1.0484748, 6.1899185, -19.900002, -1.0484748, 19.939919, -19.400002, -1.0484748, 12.6899185, -8.650002, -1.0484748, 12.6899185, -8.400002, -1.0484748, 5.9399185, -9.900002, -1.0484748, 5.9399185, -18.900002, -1.0484748, 13.4399185, -18.900002, -1.0484748, 20.189919, -17.650002, -1.0484748, 20.189919, -1.1500015, -1.0484748, 19.939919, -1.1500015, -1.0484748, 13.4399185, -16.275002, -1.0484748, 20.169086, -17.400002, -1.7984748, 13.4399185, -17.400002, -1.7984748, 19.689919, -15.150002, -2.0484748, 19.689919, -15.150002, -2.0484748, 13.4399185, -18.900002, -1.2984748, 27.439919, -13.650002, -2.7984748, 20.189919, 0.5999985, -6.548475, 13.4399185, -13.650002, -2.7984748, 13.4399185, 0.5999985, -6.548475, 27.439919)
@@ -84,6 +87,9 @@ roughness = 0.31
 refraction_scale = 0.47
 refraction_texture_channel = 3
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_fevyy"]
+size = Vector3(123, 8.5, 40)
+
 [node name="Main" type="Node" unique_id=1858492943]
 process_mode = 3
 script = ExtResource("1_lquwl")
@@ -95,76 +101,115 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5.5)
 visible = false
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Environment" unique_id=380857934]
-navigation_mesh = SubResource("NavigationMesh_wsu2k")
-
-[node name="CSGMesh3D" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=1336372877]
+[node name="CSGMesh3D" type="CSGBox3D" parent="Environment" unique_id=1336372877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 use_collision = true
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 size = Vector3(40, 1, 40)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D7" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=1075806640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 0, 4.25)
+[node name="CSGMesh3D7" type="CSGBox3D" parent="Environment" unique_id=1075806640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 0, 3.25)
 use_collision = true
-collision_layer = 3
-size = Vector3(83.5, 1, 14.5)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(83.5, 1, 16.5)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D8" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=467563929]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 7.5, 4.25)
+[node name="CSGMesh3D8" type="CSGBox3D" parent="Environment" unique_id=467563929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 7.5, 3.25)
 use_collision = true
-collision_layer = 3
-size = Vector3(83.5, 1, 14.5)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(83.5, 1, 16.5)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D9" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=2040960688]
+[node name="CSGMesh3D11" type="CSGBox3D" parent="Environment" unique_id=1087375182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 7.5, 2)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(23, 1, 40)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="CSGMesh3D12" type="CSGBox3D" parent="Environment" unique_id=1153347503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 7.5, 2)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(17, 1, 40)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="CSGMesh3D9" type="CSGBox3D" parent="Environment" unique_id=2040960688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 3.75, 16.75)
 use_collision = true
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 size = Vector3(83.5, 8.5, 10.5)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D10" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=1977073238]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 3.75, -10.5)
+[node name="CSGMesh3D14" type="CSGBox3D" parent="Environment" unique_id=1093926264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.75, 3.75, 3.25)
 use_collision = true
-collision_layer = 3
-size = Vector3(83.5, 8.5, 15)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(3.5, 8.5, 16.5)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D2" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=1803037035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -17.5)
+[node name="CSGMesh3D10" type="CSGBox3D" parent="Environment" unique_id=1977073238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.75, 3.75, -11.5)
 use_collision = true
-collision_layer = 3
-size = Vector3(40, 5.5, 1)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(83.5, 8.5, 13)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D6" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=989169204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 21.5)
+[node name="CSGMesh3D2" type="CSGBox3D" parent="Environment" unique_id=1803037035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -17.5)
 use_collision = true
-collision_layer = 3
-size = Vector3(40, 5.5, 1)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(40, 6.5, 1)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D3" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=660049416]
+[node name="CSGMesh3D13" type="CSGBox3D" parent="Environment" unique_id=934831158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 3.75, 2)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(1, 6.5, 38)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="CSGMesh3D6" type="CSGBox3D" parent="Environment" unique_id=989169204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 21.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(40, 6.5, 1)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="CSGMesh3D3" type="CSGBox3D" parent="Environment" unique_id=660049416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.5, -14.75)
 use_collision = true
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 size = Vector3(5, 4, 4.5)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D5" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=1477107187]
+[node name="CSGMesh3D5" type="CSGBox3D" parent="Environment" unique_id=1477107187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.75, -11.5)
 use_collision = true
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 size = Vector3(5, 1.5, 2)
 material = SubResource("StandardMaterial3D_tlwt5")
 
-[node name="CSGMesh3D4" type="CSGBox3D" parent="Environment/NavigationRegion3D" unique_id=1829307438]
+[node name="CSGMesh3D4" type="CSGBox3D" parent="Environment" unique_id=1829307438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.5, 5.25)
 use_collision = true
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 size = Vector3(5, 4, 31.5)
 material = SubResource("StandardMaterial3D_tlwt5")
 
@@ -174,10 +219,12 @@ environment = SubResource("Environment_lquwl")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=189987949]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
 shadow_enabled = true
+shadow_bias = 0.01
 
 [node name="Character" parent="." unique_id=1273595487 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -200, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.5)
 
 [node name="Buttons" parent="." unique_id=1004121363 instance=ExtResource("2_0xm2m")]
 visible = false
@@ -205,9 +252,7 @@ max_polyphony = 100
 
 [node name="Armormarker" type="AudioStreamPlayer" parent="." unique_id=1303072530]
 stream = ExtResource("7_4c57u")
-volume_db = 1.0
-pitch_scale = 1.2
-max_polyphony = 100
+pitch_scale = 1.4
 
 [node name="Killmarker" type="AudioStreamPlayer" parent="." unique_id=1158195254]
 stream = ExtResource("7_272bh")
@@ -223,17 +268,18 @@ volume_db = 2.0
 stream = ExtResource("14_h1bgf")
 max_polyphony = 20
 
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=588438362]
+stream = ExtResource("15_b3802")
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1231607126]
 visible = false
 navigation_mesh = SubResource("NavigationMesh_272bh")
 
 [node name="WaveTimer" type="Timer" parent="." unique_id=872993643]
 process_mode = 1
-wait_time = 15.0
 
 [node name="MainMenu" type="AudioStreamPlayer" parent="." unique_id=1207394029]
-stream = ExtResource("13_ycdy4")
-pitch_scale = 0.85
+stream = ExtResource("16_fevyy")
 autoplay = true
 
 [node name="Orbit" type="Node3D" parent="." unique_id=1993125875]
@@ -249,6 +295,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 0)
 
 [node name="Glass" type="CSGBox3D" parent="BreakableWall" unique_id=1506007811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.25, -4.25)
+use_collision = true
 size = Vector3(5, 3.5, 4.5)
 material = SubResource("StandardMaterial3D_ycdy4")
 
@@ -282,6 +329,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 6)
 
 [node name="AmmoCrate4" parent="." unique_id=439380197 instance=ExtResource("16_k12tt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 9)
+
+[node name="Pickable" parent="." unique_id=667642205 instance=ExtResource("19_fevyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.25, 4)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=976820675]
+visible = false
+audio_bus_override = true
+audio_bus_name = &"Cave"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=558780731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 1.75, 2)
+shape = SubResource("BoxShape3D_fevyy")
 
 [connection signal="feed" from="." to="Buttons" method="_on_main_feed"]
 [connection signal="start2" from="Buttons" to="." method="_on_buttons_start_2"]

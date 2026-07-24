@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bqpvudi5v7qig"
+path="res://.godot/imported/ammo crate open.ogg-bf151d924386db31f37ca3e900234c69.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/ammo crate open.ogg"
+dest_files=["res://.godot/imported/ammo crate open.ogg-bf151d924386db31f37ca3e900234c69.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

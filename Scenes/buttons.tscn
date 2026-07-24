@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dmbfk76v0f0qj"]
 
-[ext_resource type="Script" uid="uid://kt75u1005gyj" path="res://buttons.gd" id="1_pg40h"]
-[ext_resource type="Script" uid="uid://bcy6h43iqc5vq" path="res://feed_label.gd" id="2_5sm3h"]
+[ext_resource type="Script" uid="uid://kt75u1005gyj" path="res://Scripts/buttons.gd" id="1_pg40h"]
+[ext_resource type="Script" uid="uid://bcy6h43iqc5vq" path="res://Scripts/feed_label.gd" id="2_5sm3h"]
 
 [sub_resource type="Gradient" id="Gradient_5sm3h"]
 offsets = PackedFloat32Array(0.5862069, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.51584375, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_q21lg"]
 gradient = SubResource("Gradient_5sm3h")
@@ -16,7 +16,13 @@ fill_from = Vector2(0.5277778, 0.5)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_pg40h"]
+resource_local_to_scene = true
 font_size = 49
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dc2ao"]
+resource_local_to_scene = true
+font_size = 30
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5sm3h"]
@@ -29,7 +35,7 @@ font_size = 30
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p1pc"]
-bg_color = Color(2.4065375e-06, 0.7459434, 0.3374333, 1)
+bg_color = Color(0, 0.7313913, 0.20906562, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5sm3h"]
 bg_color = Color(1, 1, 1, 1)
@@ -37,7 +43,7 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q21lg"]
 bg_color = Color(1, 1, 1, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_3p1pc"]
+[sub_resource type="LabelSettings" id="LabelSettings_g606t"]
 font_size = 50
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixhct"]
@@ -48,10 +54,27 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 content_margin_left = 10.0
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc2ao"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3p1pc"]
+font_size = 50
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_m6m5g"]
+font_size = 20
+
 [node name="Buttons" type="CanvasLayer" unique_id=1004121363]
 script = ExtResource("1_pg40h")
 
 [node name="Sideblack" type="Sprite2D" parent="." unique_id=1464411145]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(574, 324)
+scale = Vector2(18.125, 10.15625)
+texture = SubResource("GradientTexture2D_q21lg")
+
+[node name="Sidered" type="Sprite2D" parent="." unique_id=463432982]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(574, 324)
 scale = Vector2(18.125, 10.15625)
@@ -73,6 +96,25 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_l2us2")
 text = "100 / 100"
 label_settings = SubResource("LabelSettings_pg40h")
+horizontal_alignment = 2
+
+[node name="ToolLabel" type="Label" parent="." unique_id=1268146433]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -269.0
+offset_top = -181.0
+offset_right = -52.0
+offset_bottom = -112.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_l2us2")
+label_settings = SubResource("LabelSettings_dc2ao")
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="FeedLabel" type="Label" parent="." unique_id=720652292]
 anchors_preset = 7
@@ -93,7 +135,25 @@ horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("2_5sm3h")
 
+[node name="SubtitleLabel" type="Label" parent="." unique_id=1600390221]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -209.0
+offset_right = 314.0
+offset_bottom = -167.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_5sm3h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="FeedScoreLabel" type="Label" parent="." unique_id=1679261466]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -136,11 +196,12 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -142.0
-offset_top = -45.0
+offset_top = -29.0
 offset_right = 142.0
 offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_font_sizes/font_size = 12
 theme_override_styles/fill = SubResource("StyleBoxFlat_3p1pc")
 value = 50.0
 allow_greater = true
@@ -208,7 +269,7 @@ offset_bottom = -91.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "PAUSED"
-label_settings = SubResource("LabelSettings_3p1pc")
+label_settings = SubResource("LabelSettings_g606t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -275,6 +336,82 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
 text = "MAIN MENU"
 
+[node name="DeathPanel" type="Panel" parent="." unique_id=125501306]
+visible = false
+self_modulate = Color(2, 2, 2, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.5
+offset_top = -327.0
+offset_right = 577.5
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dc2ao")
+
+[node name="Label" type="Label" parent="DeathPanel" unique_id=1520608808]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -77.0
+offset_right = 180.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ARE DEAD"
+label_settings = SubResource("LabelSettings_3p1pc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathMessage" type="Label" parent="DeathPanel" unique_id=2124047406]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -36.0
+offset_right = 180.5
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ARE DEAD"
+label_settings = SubResource("LabelSettings_m6m5g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu2" type="Button" parent="DeathPanel" unique_id=1744910281]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 154.0
+offset_right = 125.0
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Return back to the main menu"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ixhct")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
+text = "MAIN MENU"
+
 [connection signal="button_down" from="PausePanel/Resume" to="." method="_on_resume_button_down"]
 [connection signal="button_down" from="PausePanel/Settings" to="." method="_on_settings_button_down"]
 [connection signal="button_down" from="PausePanel/MainMenu2" to="." method="_on_main_menu_button_down"]
+[connection signal="button_down" from="DeathPanel/MainMenu2" to="." method="_on_main_menu_button_down"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://clqrh7ayq5neo"
+path="res://.godot/imported/flamethrower stop.ogg-0cd0fad649f8e1d8a534c58fcb5f197c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/flamethrower stop.ogg"
+dest_files=["res://.godot/imported/flamethrower stop.ogg-0cd0fad649f8e1d8a534c58fcb5f197c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

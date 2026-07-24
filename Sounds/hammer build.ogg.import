@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dieeo3woh8h1p"
+path="res://.godot/imported/hammer build.ogg-f3bff878259db18476899a17c26ab62a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/hammer build.ogg"
+dest_files=["res://.godot/imported/hammer build.ogg-f3bff878259db18476899a17c26ab62a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

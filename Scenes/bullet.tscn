@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfld3bxx0xrcb"]
 
-[ext_resource type="Script" uid="uid://csnel5pco3587" path="res://bullet.gd" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://csnel5pco3587" path="res://Scripts/bullet.gd" id="1_v7oki"]
 [ext_resource type="PackedScene" uid="uid://c1krpgt1ucnkn" path="res://Scenes/bullet_hit.tscn" id="2_v8qja"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rtl8c"]
@@ -10,10 +10,11 @@ emission_energy_multiplier = 50.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_v7oki"]
 material = SubResource("StandardMaterial3D_rtl8c")
-radius = 0.02
-height = 0.4
+radius = 0.015
+height = 0.2
 
 [node name="Bullet" type="MeshInstance3D" unique_id=1503130507]
+process_mode = 1
 mesh = SubResource("SphereMesh_v7oki")
 script = ExtResource("1_v7oki")
 damage_end = 26.0
@@ -22,8 +23,10 @@ hiteffect = ExtResource("2_v8qja")
 
 [node name="Raycast" type="RayCast3D" parent="." unique_id=1537079004]
 process_physics_priority = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+visible = false
 target_position = Vector3(0, -0.4, 0)
-collision_mask = 3
+collision_mask = 6
 hit_from_inside = true
 collide_with_areas = true
 debug_shape_custom_color = Color(0.9518648, 0, 0.12814167, 1)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1krpgt1ucnkn"]
 
-[ext_resource type="Script" uid="uid://dtwgwt4hxlnp3" path="res://bullet_hit.gd" id="1_cl8gq"]
+[ext_resource type="Script" uid="uid://dtwgwt4hxlnp3" path="res://Scripts/bullet_hit.gd" id="1_cl8gq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cl8gq"]
 

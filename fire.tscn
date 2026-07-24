@@ -1,65 +1,54 @@
 [gd_scene format=3 uid="uid://cq7ao52bqyox2"]
 
-[sub_resource type="Gradient" id="Gradient_ufe0f"]
-offsets = PackedFloat32Array(0, 0.32954547, 0.54545456, 1)
-colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+[ext_resource type="Script" uid="uid://dt0ctx0bmiwwp" path="res://Scripts/fire.gd" id="1_2pqqt"]
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_2pqqt"]
-gradient = SubResource("Gradient_ufe0f")
+[sub_resource type="Gradient" id="Gradient_2pqqt"]
+offsets = PackedFloat32Array(0, 0.53846157, 0.61538464, 0.65384614, 0.7019231, 0.8076923)
+colors = PackedColorArray(1, 1, 1, 1, 0.68865365, 0.68865365, 0.68865365, 0.22900002, 0.59736395, 0.59736395, 0.5973639, 0.14116439, 0.5068893, 0.5068893, 0.5068892, 0.054113016, 0.46277872, 0.46277872, 0.46277866, 0.011671435, 0.4506483, 0.4506483, 0.45064825, 0)
 
-[sub_resource type="Curve" id="Curve_5ltu8"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), -9.515258, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_x6ecg"]
-curve = SubResource("Curve_5ltu8")
-
-[sub_resource type="Curve" id="Curve_icfi2"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -0.056179762), -3.1645749, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_eo6dx"]
-curve = SubResource("Curve_icfi2")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r2yji"]
-emission_shape = 1
-emission_sphere_radius = 0.5
-angle_min = -641.2
-angle_max = 599.80005
-direction = Vector3(0, 1, 0)
-spread = 55.588
-initial_velocity_max = 1.0
-gravity = Vector3(0, 2, 0)
-scale_curve = SubResource("CurveTexture_eo6dx")
-color_ramp = SubResource("GradientTexture1D_2pqqt")
-emission_curve = SubResource("CurveTexture_x6ecg")
-
-[sub_resource type="Gradient" id="Gradient_qjybw"]
-offsets = PackedFloat32Array(0, 0.27173913, 0.75)
-colors = PackedColorArray(1, 1, 1, 1, 0.88, 0.88, 0.88, 0.47058824, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_f37y5"]
-gradient = SubResource("Gradient_qjybw")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5ltu8"]
+gradient = SubResource("Gradient_2pqqt")
 fill = 1
-fill_from = Vector2(0.5192308, 0.50641024)
+fill_from = Vector2(0.5119048, 0.5119048)
+fill_to = Vector2(0.85119045, 0.20833333)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgnow"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pqqt"]
+resource_local_to_scene = true
 transparency = 1
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-albedo_texture = SubResource("GradientTexture2D_f37y5")
+albedo_color = Color(1, 0.71703446, 0.5193246, 1)
+albedo_texture = SubResource("GradientTexture2D_5ltu8")
 emission_enabled = true
-emission = Color(0.8242486, 0.5978116, 0, 1)
-emission_energy_multiplier = 2.78
+emission = Color(0.58541703, 0.29768032, 2.8878452e-07, 1)
+emission_energy_multiplier = 10.0
+disable_receive_shadows = true
 billboard_mode = 1
 
-[sub_resource type="QuadMesh" id="QuadMesh_bwgbv"]
-material = SubResource("StandardMaterial3D_tgnow")
+[sub_resource type="PlaneMesh" id="PlaneMesh_5ltu8"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_2pqqt")
+size = Vector2(0.3, 0.3)
+orientation = 2
 
 [node name="Fire" type="Node3D" unique_id=1008430725]
+process_mode = 1
+script = ExtResource("1_2pqqt")
+damage_end = 15.0
+damage_dist = 50.0
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=3552435]
-process_material = SubResource("ParticleProcessMaterial_r2yji")
-draw_pass_1 = SubResource("QuadMesh_bwgbv")
+[node name="Raycast" type="RayCast3D" parent="." unique_id=76568219]
+process_physics_priority = 2
+target_position = Vector3(0, -0.4, 0)
+collision_mask = 6
+debug_shape_custom_color = Color(0.9518648, 0, 0.12814167, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=33370823]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5ltu8")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=662585550]
+light_color = Color(1, 0.6232085, 0.26973495, 1)
+light_energy = 3.0
+light_specular = 16.0
+omni_range = 10.0
+omni_attenuation = 1.5
+omni_shadow_mode = 0

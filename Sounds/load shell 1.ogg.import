@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cnbl2s52jjxm0"
+path="res://.godot/imported/load shell 1.ogg-fcb435c8c94b1925fad9ffeecfc8eb31.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/load shell 1.ogg"
+dest_files=["res://.godot/imported/load shell 1.ogg-fcb435c8c94b1925fad9ffeecfc8eb31.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -83,6 +83,7 @@ shadow_mesh = SubResource("ArrayMesh_jrtgp")
 [node name="Barricade" type="Node3D" unique_id=1444198596]
 
 [node name="Plank1" type="RigidBody3D" parent="." unique_id=2065964063]
+collision_layer = 3
 freeze = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Plank1" unique_id=908701738]
@@ -101,6 +102,7 @@ stream = ExtResource("1_1qjqc")
 max_polyphony = 5
 
 [node name="Plank2" type="RigidBody3D" parent="." unique_id=1860016859]
+collision_layer = 3
 freeze = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Plank2" unique_id=237997365]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3fu6btlyegtt"]
 
-[ext_resource type="Script" uid="uid://do20pl4skygoh" path="res://rat.gd" id="1_qb8n1"]
+[ext_resource type="Script" uid="uid://do20pl4skygoh" path="res://Scripts/rat.gd" id="1_qb8n1"]
 [ext_resource type="AudioStream" uid="uid://b45n6ttqnpm65" path="res://Sounds/parry_1.mp3" id="2_bvcoi"]
 [ext_resource type="AudioStream" uid="uid://codjp2kmuvqvt" path="res://Sounds/rat_bite.mp3" id="3_7i10j"]
 [ext_resource type="AudioStream" uid="uid://h0pvcolqeb1m" path="res://Sounds/armor_break.wav" id="4_ju4po"]
@@ -8,22 +8,79 @@
 [ext_resource type="AudioStream" uid="uid://btcs8m3tgph87" path="res://Sounds/spring_launch.mp3" id="6_bpg02"]
 [ext_resource type="AudioStream" uid="uid://cjagx7f87hp60" path="res://Sounds/pursuit_rat.wav" id="7_8jfyp"]
 [ext_resource type="PackedScene" uid="uid://32k2nnwkik5m" path="res://Models/best_rat.tscn" id="8_7rj3b"]
+[ext_resource type="Script" uid="uid://e2m8c7mafkdm" path="res://Scenes/fire_effect.gd" id="9_bvcoi"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pmwci"]
+resource_local_to_scene = true
 friction = 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pmwci"]
 resource_local_to_scene = true
-size = Vector3(1, 1.1, 1.4)
+size = Vector3(1, 1.3000001, 1.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_p3nl4"]
-size = Vector3(1, 1, 1.7)
+[sub_resource type="SphereShape3D" id="SphereShape3D_bvcoi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ja7ka"]
 size = Vector3(0.6, 0.5, 0.5)
 
+[sub_resource type="Gradient" id="Gradient_qb8n1"]
+offsets = PackedFloat32Array(0, 0.17045455, 0.3409091, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2pqqt"]
+gradient = SubResource("Gradient_qb8n1")
+
+[sub_resource type="Curve" id="Curve_bvcoi"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), -3.1645749, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5ltu8"]
+curve = SubResource("Curve_bvcoi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7i10j"]
+emission_shape_offset = Vector3(0, 0.3, 0)
+emission_shape_scale = Vector3(0.5, 0.5, 1.25)
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -641.2
+angle_max = 599.80005
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 2, 0)
+scale_min = 0.099999994
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_5ltu8")
+color_ramp = SubResource("GradientTexture1D_2pqqt")
+sub_emitter_keep_velocity = true
+
+[sub_resource type="Gradient" id="Gradient_qjybw"]
+offsets = PackedFloat32Array(0, 0.65217394)
+colors = PackedColorArray(1, 1, 1, 1, 0.8797844, 0.8797844, 0.8797844, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ju4po"]
+gradient = SubResource("Gradient_qjybw")
+fill = 1
+fill_from = Vector2(0.5192308, 0.50641024)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgnow"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = SubResource("GradientTexture2D_ju4po")
+emission_enabled = true
+emission = Color(0.8242486, 0.5978116, 0, 1)
+emission_energy_multiplier = 2.55
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_h2c06"]
+material = SubResource("StandardMaterial3D_tgnow")
+size = Vector2(0.7, 0.7)
+
 [node name="Rat" type="RigidBody3D" unique_id=2086646947]
 process_mode = 1
+collision_layer = 4
+collision_mask = 7
 input_ray_pickable = false
 physics_material_override = SubResource("PhysicsMaterial_pmwci")
 gravity_scale = 0.0
@@ -44,11 +101,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 target_position = Vector3(0, 0, -3)
 hit_from_inside = true
 
-[node name="NavigationAgent" type="NavigationAgent3D" parent="." unique_id=1100230062]
-navigation_layers = 3
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1055589215]
-transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 0.99999994, 0, 0.050000012, 0.19999997)
+transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 0.99999994, 0, 0.15000004, 0.19999997)
 shape = SubResource("BoxShape3D_pmwci")
 
 [node name="Sizer" type="Node3D" parent="." unique_id=1126142684]
@@ -56,14 +110,15 @@ shape = SubResource("BoxShape3D_pmwci")
 [node name="ParryArea" type="Area3D" parent="." unique_id=864704403]
 visible = false
 collision_layer = 0
-collision_mask = 3
+collision_mask = 0
 collision_priority = 10.0
 input_ray_pickable = false
 priority = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParryArea" unique_id=1749317741]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.70000005, -2.3000002)
-shape = SubResource("BoxShape3D_p3nl4")
+shape = SubResource("SphereShape3D_bvcoi")
+disabled = true
 
 [node name="ParrySound" type="AudioStreamPlayer3D" parent="." unique_id=936101028]
 stream = ExtResource("2_bvcoi")
@@ -97,7 +152,7 @@ max_polyphony = 50
 
 [node name="PursuitSound" type="AudioStreamPlayer3D" parent="." unique_id=2045796670]
 stream = ExtResource("7_8jfyp")
-volume_db = 2.0
+volume_db = -80.0
 max_distance = 200.0
 max_polyphony = 50
 bus = &"ReverbBus"
@@ -106,12 +161,20 @@ bus = &"ReverbBus"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35000002, -0.75)
 shape = SubResource("BoxShape3D_ja7ka")
 
-[node name="rat_legged" parent="." unique_id=1953934802 instance=ExtResource("8_7rj3b")]
+[node name="rat_legged" parent="." unique_id=1954404802 instance=ExtResource("8_7rj3b")]
 transform = Transform3D(-0.3, 0, 4.5298744e-08, 0, 0.3, 0, -4.5298744e-08, 0, -0.3, 0, 0.2, 0.1)
 
 [node name="PlayerDetector" type="RayCast3D" parent="." unique_id=355559157]
 target_position = Vector3(0, 0, 0)
 collision_mask = 3
 hit_from_inside = true
+
+[node name="FireEffect" type="GPUParticles3D" parent="." unique_id=260579237]
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_7i10j")
+draw_pass_1 = SubResource("QuadMesh_h2c06")
+script = ExtResource("9_bvcoi")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1194998034]
 
 [connection signal="body_entered" from="ParryArea" to="." method="_on_parry_area_body_entered"]

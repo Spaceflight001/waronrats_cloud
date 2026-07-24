@@ -8,9 +8,12 @@
 offset_right = 665.0
 offset_bottom = 366.0
 bbcode_enabled = true
-text = "[b]ARMORED RAT[/b]
+text = "[font_size=25]ARMORED RAT[/font_size] [i]Rattus Armadicus[/i]
 
-Equipped with a thick, heavy metal armor on its body, it can reduce incoming bullet damage by [color=red]90%[/color], which makes firearms less effective. the armor however, does not protect against the [color=green]Boys Rifle, Explosions, and Fire[/color]."
+Equipped with a thick, heavy metal armor on its body, it is capable of [color=tomato] reducing bullet damage by roughly 90%[/color], which renders traditional firearms less effective. the armor however, does not protect against the [color=pale_green]Boys Rifle, Explosions, and Fire[/color].
+
+[font_size=25]SPRING RAT[/font_size] [i]Rattus Springicus[/i]
+A type of rat wearing a special made spring-powered launcher device, which allows it to [color=tomato]lunge itself forward at very fast speeds in an instant[/color], while managing to survive the high G-forces. the device needs to be [color=pale_green]cranked in order to it to activate[/color]."
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1624988713]
 texture = SubResource("ViewportTexture_ocmvg")

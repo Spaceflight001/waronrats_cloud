@@ -1,9 +1,35 @@
 [gd_scene format=3 uid="uid://cho3xj85wd4hx"]
 
+[ext_resource type="Script" uid="uid://cn27cteibg6av" path="res://Scenes/inventory.gd" id="1_wdn4f"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0rdb"]
 bg_color = Color(0.22, 0.22, 0.22, 0.7607843)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wdn4f"]
+content_margin_left = 10.0
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5gp2"]
+bg_color = Color(0.060530387, 0.060530342, 0.060530342, 1)
+expand_margin_left = 5.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yxepq"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="Environment" id="Environment_0n8tc"]
+background_color = Color(1, 1, 1, 0)
+background_energy_multiplier = 0.6
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.3
+reflected_light_source = 1
+
+[sub_resource type="World3D" id="World3D_k1vlg"]
+environment = SubResource("Environment_0n8tc")
+
 [node name="Inventory" type="CanvasLayer" unique_id=1446429354]
+script = ExtResource("1_wdn4f")
 
 [node name="Background" type="Panel" parent="." unique_id=239515665]
 modulate = Color(1, 1, 1, 0)
@@ -22,7 +48,6 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_c0rdb")
 
 [node name="Panel" type="Panel" parent="." unique_id=1743025337]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -34,3 +59,152 @@ offset_right = 400.0
 offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ToolList" type="ScrollContainer" parent="Panel" unique_id=104418574]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 148.0
+offset_bottom = 408.0
+horizontal_scroll_mode = 0
+scroll_hint_mode = 1
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Panel/ToolList" unique_id=217136245]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+split_offsets = PackedInt32Array(23)
+split_offset = 23
+
+[node name="ButtonTemp" type="Button" parent="Panel/ToolList/VSplitContainer" unique_id=1216367953]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wdn4f")
+toggle_mode = true
+text = "Tool Name Here"
+alignment = 0
+text_overrun_behavior = 1
+
+[node name="AttList" type="ScrollContainer" parent="Panel" unique_id=1760455861]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -258.5
+offset_top = -85.0
+offset_right = 258.5
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+scroll_hint_mode = 1
+
+[node name="FlowContainer" type="HFlowContainer" parent="Panel/AttList" unique_id=390874080]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+
+[node name="ButtonTemp" type="Button" parent="Panel/AttList/FlowContainer" unique_id=1260985430]
+visible = false
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_k5gp2")
+alignment = 0
+text_overrun_behavior = 1
+
+[node name="Label" type="Label" parent="Panel/AttList/FlowContainer/ButtonTemp" unique_id=1701085015]
+layout_mode = 0
+offset_left = 3.5
+offset_top = 1.0
+offset_right = 67.5
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 8
+text = "Bayonet"
+
+[node name="NameLabel" type="Label" parent="Panel/AttList/FlowContainer/ButtonTemp" unique_id=1197340190]
+layout_mode = 0
+offset_left = 2.5
+offset_top = 7.0
+offset_right = 44.5
+offset_bottom = 30.0
+text = "naem here"
+
+[node name="StatList" type="ScrollContainer" parent="Panel" unique_id=1812603699]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 14.0
+offset_right = 786.0
+offset_bottom = 408.0
+horizontal_scroll_mode = 0
+scroll_hint_mode = 1
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Panel/StatList" unique_id=1243729208]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+split_offsets = PackedInt32Array(23)
+split_offset = 23
+
+[node name="ButtonTemp" type="Label" parent="Panel/StatList/VSplitContainer" unique_id=905305747]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text_overrun_behavior = 1
+
+[node name="Text2" type="Label" parent="Panel/StatList/VSplitContainer/ButtonTemp" unique_id=1525214765]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 10
+text = "20"
+horizontal_alignment = 2
+text_overrun_behavior = 1
+
+[node name="AttButtons" type="Control" parent="Panel" unique_id=618744897]
+anchors_preset = 0
+offset_left = -176.0
+offset_top = -74.0
+offset_right = -176.0
+offset_bottom = -74.0
+
+[node name="ButtonTemp" type="Button" parent="Panel/AttButtons" unique_id=555686109]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 22.0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 10
+text = "Bayonet"
+alignment = 0
+text_overrun_behavior = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel" unique_id=21584379]
+position = Vector2(401, 256.5)
+scale = Vector2(1, 0.9003906)
+texture = SubResource("ViewportTexture_yxepq")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=706758219]
+own_world_3d = true
+world_3d = SubResource("World3D_k1vlg")
+transparent_bg = true
+size = Vector2i(802, 500)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1080496464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.900001)
+
+[node name="OmniLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=1269904268]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9.3, 0)
+light_energy = 0.81
+light_specular = 2.0
+sky_mode = 1
+
+[connection signal="attname" from="." to="." method="_on_attname"]
+[connection signal="newtool" from="." to="." method="_on_newtool"]

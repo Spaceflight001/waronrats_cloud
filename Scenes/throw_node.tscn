@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8c1e5dejkpb7"]
 
-[ext_resource type="Script" uid="uid://dgra326p7dnmx" path="res://throw_node.gd" id="1_yjf1v"]
+[ext_resource type="Script" uid="uid://dgra326p7dnmx" path="res://Scripts/throw_node.gd" id="1_yjf1v"]
 [ext_resource type="PackedScene" uid="uid://dmxyk55athemb" path="res://Models/mills bomb.glb" id="2_luwgx"]
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_luwgx"]

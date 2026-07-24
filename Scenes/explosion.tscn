@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://drb6ugn7iudaa"]
 
-[ext_resource type="Script" uid="uid://c6bg4t72vv5dp" path="res://explosion.gd" id="1_q7epf"]
+[ext_resource type="Script" uid="uid://c6bg4t72vv5dp" path="res://Scripts/explosion.gd" id="1_q7epf"]
 
 [sub_resource type="Gradient" id="Gradient_j4sxf"]
 offsets = PackedFloat32Array(0, 0.14705883, 0.4019608, 0.95098037)

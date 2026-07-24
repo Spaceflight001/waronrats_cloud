@@ -1,15 +1,4 @@
 res://default_bus_layout.tres
-res://Scenes/ammo_crate.tscn
-res://Textures/wooden_plank.tres
-res://Scenes/ammo_crate.gd
-res://Scenes/main.tscn
-res://gun_node.gd
-res://Scenes/character.tscn
-res://character.gd
-res://Models/best_rat.tscn
-res://Scenes/explosion.tscn
-res://Scenes/projectile.tscn
-res://projectile.gd
-res://rat.gd
-res://Scenes/gun_node.tscn
+res://Scripts/AttachmentScripts/M1897_shotgun.gd
 res://Scenes/Weapon Models/m1897_shotgun.tscn
+res://Textures/wooden_plank.tres

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b35mvny6pc0ns"
+path="res://.godot/imported/smithwack dying.mp3-0003c3445e3b77878a445b033052d30b.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Voicelines/smithwack dying.mp3"
+dest_files=["res://.godot/imported/smithwack dying.mp3-0003c3445e3b77878a445b033052d30b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

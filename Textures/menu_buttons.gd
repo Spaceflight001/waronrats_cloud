@@ -2,9 +2,14 @@ extends CanvasLayer
 
 signal start
 
+func buttonpass():
+	$Click.play()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	for button in get_children(true):
+		if button.is_class("Button"):
+			button.button_down.connect(buttonpass)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -22,3 +27,7 @@ func _on_exit_button_down() -> void:
 
 func _on_settings_button_down() -> void:
 	get_tree().root.get_node("Main/Settings").visible = true
+
+
+func _on_credits_button_down() -> void:
+	get_node("CreditScreen").visible = true

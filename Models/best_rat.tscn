@@ -1,62 +1,69 @@
 [gd_scene format=3 uid="uid://32k2nnwkik5m"]
 
 [ext_resource type="PackedScene" uid="uid://bw1hgok35ftsv" path="res://Models/rat_legged.glb" id="1_bojo8"]
-[ext_resource type="Script" uid="uid://dlpt37uolgffp" path="res://best_rat.gd" id="2_3cmf6"]
+[ext_resource type="Script" uid="uid://dlpt37uolgffp" path="res://Scripts/best_rat.gd" id="2_3cmf6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3cmf6"]
 resource_local_to_scene = true
 transparency = 1
 albedo_color = Color(1, 0, 0, 0)
 
-[node name="rat_legged" unique_id=1954404802 instance=ExtResource("1_bojo8")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf74u"]
+specular_mode = 1
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.5
+rim_tint = 1.0
+clearcoat_enabled = true
+clearcoat_roughness = 0.15
+
+[node name="rat_legged" unique_id=1169817847 instance=ExtResource("1_bojo8")]
 script = ExtResource("2_3cmf6")
 
-[node name="Head" parent="Armature" parent_id_path=PackedInt32Array(300679823) index="1" unique_id=691817080]
-material_overlay = SubResource("StandardMaterial3D_3cmf6")
-
-[node name="HeadArmor" parent="Armature/Head" index="2" unique_id=1930051157]
+[node name="Circle" parent="Armature/Body" parent_id_path=PackedInt32Array(908138545) index="0" unique_id=1693693878]
+transform = Transform3D(1.3185679, -1.8282198e-07, -1.1280352e-07, -7.859279e-08, 0.6923827, -1.1221533, 2.1482198e-07, 1.1221533, 0.6923828, 0.14107445, 0.29097942, -0.642871)
 visible = false
 
-[node name="Helmet" parent="Armature/Head" index="3" unique_id=1642644922]
+[node name="Pouch" parent="Armature/Body" parent_id_path=PackedInt32Array(908138545) index="1" unique_id=529335750]
+transform = Transform3D(1, -1.4852148e-08, 7.813402e-08, -8.881784e-16, 0.93969274, 0.34202018, -7.549791e-08, -0.34202018, 0.9396928, 0.041074388, 0.4097655, 0.6428711)
 visible = false
 
-[node name="Tail" parent="Armature" parent_id_path=PackedInt32Array(300679823) index="2" unique_id=1027588478]
+[node name="Head" parent="Armature" parent_id_path=PackedInt32Array(1240017246) index="1" unique_id=1176968408]
 material_overlay = SubResource("StandardMaterial3D_3cmf6")
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(300679823) index="3" unique_id=1559598513]
-bones/1/position = Vector3(0.5314076, 3.5293303, 1.3038357)
+[node name="Eyes" parent="Armature/Head" index="0" unique_id=360631675]
+surface_material_override/0 = SubResource("StandardMaterial3D_yf74u")
+
+[node name="HeadArmor" parent="Armature/Head" index="2" unique_id=687625695]
+visible = false
+
+[node name="Helmet" parent="Armature/Head" index="3" unique_id=1728230188]
+visible = false
+
+[node name="Tail" parent="Armature" parent_id_path=PackedInt32Array(1240017246) index="2" unique_id=1353581204]
+material_overlay = SubResource("StandardMaterial3D_3cmf6")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1240017246) index="3" unique_id=867497735]
+bones/1/position = Vector3(0.51157486, 3.5275784, 1.0044972)
 bones/1/rotation = Quaternion(0.70458657, 0.021497397, -0.025263386, 0.70884234)
-bones/2/rotation = Quaternion(0.22502497, -0.029751223, -0.0172338, 0.9737462)
-bones/3/position = Vector3(0.5082636, 1.3967371, 0.76546454)
-bones/3/rotation = Quaternion(0.75627404, 0.029331425, -0.025097154, 0.65311515)
+bones/2/rotation = Quaternion(0.054854497, -0.026358392, -0.022076553, 0.9979022)
+bones/3/position = Vector3(0.5314079, 1.3531889, 1.0613832)
+bones/3/rotation = Quaternion(0.75627404, 0.029331427, -0.025097154, 0.6531152)
 bones/4/rotation = Quaternion(-0.4742189, -0.029362502, 0.014406731, 0.8797993)
 bones/5/position = Vector3(-0.511578, 3.5275784, 1.0044955)
 bones/5/rotation = Quaternion(0.7045865, -0.021498626, 0.025264613, 0.70884234)
-bones/6/rotation = Quaternion(-0.23420401, 0.018903134, 0.028719446, 0.9715793)
+bones/6/rotation = Quaternion(0.054854505, 0.026358388, 0.022076465, 0.9979023)
 bones/7/position = Vector3(-0.5314114, 1.3531889, 1.0613815)
 bones/7/rotation = Quaternion(0.75627404, -0.0293325, 0.02509839, 0.6531151)
 bones/8/rotation = Quaternion(-0.47421893, 0.029362489, -0.014406686, 0.8797992)
 
-[node name="LowerArm_R" parent="Armature/Skeleton3D" index="0" unique_id=919086479]
-transform = Transform3D(0.99207884, -0.12559405, -0.0023722304, -0.10386051, -0.8094881, -0.57789534, 0.0706595, 0.5735605, -0.8161101, -0.5705174, -1.398972, 0.9730031)
+[node name="LowerArm_R" parent="Armature/Skeleton3D" index="0" unique_id=149918037]
+transform = Transform3D(0.99207884, -0.10615955, 0.06715385, -0.103860505, -0.9939186, -0.03687328, 0.070659496, 0.029609196, -0.99706113, -0.5705174, -1.398972, 0.9730031)
 
-[node name="Racket" parent="Armature/Skeleton3D/LowerArm_R" index="0" unique_id=970058991]
+[node name="Racket" parent="Armature/Skeleton3D/LowerArm_R" index="0" unique_id=701198628]
 visible = false
 
-[node name="Armor" parent="Armature/Skeleton3D/Torso" parent_id_path=PackedInt32Array(1960673596) index="0" unique_id=1285447428]
+[node name="Armor" parent="Armature/Skeleton3D/Torso" parent_id_path=PackedInt32Array(1123221214) index="0" unique_id=517657093]
 visible = false
 
-[node name="Body" parent="Armature/Skeleton3D" index="2" unique_id=2081775112]
+[node name="Body" parent="Armature/Skeleton3D" index="2" unique_id=1251357512]
 material_overlay = SubResource("StandardMaterial3D_3cmf6")
-
-[node name="Plane" parent="." index="2" unique_id=1094619316]
-visible = false
-
-[node name="Cube_002" parent="." index="3" unique_id=1889957473]
-visible = false
-
-[node name="Cube_003" parent="." index="5" unique_id=2107298938]
-visible = false
-
-[node name="Cylinder_001" parent="." index="6" unique_id=173338339]
-visible = false

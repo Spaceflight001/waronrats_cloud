@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dboo18dshvaj5"]
+
+[ext_resource type="PackedScene" uid="uid://jimn8vys6qaq" path="res://Models/flamethrower.glb" id="1_io6xb"]
+[ext_resource type="AudioStream" uid="uid://ckeg01fk0e0cl" path="res://Sounds/flamethrower start.ogg" id="2_dm1t5"]
+[ext_resource type="AudioStream" uid="uid://dyihq8rx0rrb2" path="res://Sounds/flamethrower stream.ogg" id="3_121yb"]
+[ext_resource type="AudioStream" uid="uid://clqrh7ayq5neo" path="res://Sounds/flamethrower stop.ogg" id="4_bsu76"]
+
+[node name="flamethrower" unique_id=376870570 instance=ExtResource("1_io6xb")]
+
+[node name="AimPosition" type="Marker3D" parent="." index="6" unique_id=1568678774]
+transform = Transform3D(-4.3711378e-08, -0.99999964, -4.371136e-08, 0.99999976, -4.3711367e-08, -4.3711417e-08, 4.3711413e-08, -4.3711392e-08, 1, -0.11999999, -1.13, 0.075999916)
+
+[node name="Origin" type="Marker3D" parent="." index="7" unique_id=1024274562]
+transform = Transform3D(-4.371139e-08, -1, -4.3711367e-08, 1, -4.3711385e-08, -4.3711434e-08, 4.3711434e-08, -4.3711434e-08, 1, 0, 0.602, -0.07000005)
+
+[node name="StartSound" type="AudioStreamPlayer3D" parent="." index="8" unique_id=1172284145]
+stream = ExtResource("2_dm1t5")
+max_polyphony = 100
+
+[node name="StreamSound" type="AudioStreamPlayer3D" parent="." index="9" unique_id=980453784]
+stream = ExtResource("3_121yb")
+max_polyphony = 100
+
+[node name="StopSound" type="AudioStreamPlayer3D" parent="." index="10" unique_id=1602894561]
+stream = ExtResource("4_bsu76")
+max_polyphony = 100
