@@ -13,13 +13,22 @@ var colors: Dictionary = {
 	"Fuel" = Color(0.0, 0.167, 0.343, 1.0),
 }
 
+var amounts: Dictionary = {
+	".45 ACP" = 18,
+	".303 Brit" = 10,
+	"12 Gauge" = 5,
+	"Fuel" = 10,
+}
+
+
+
 func _ready() -> void:
 	index = randi_range(0, character.ammo_counts.size() - 1)
 	keyname = character.ammo_counts.keys()[index]
 	
 	if colors.has(keyname):
 		$Cube.material_override.albedo_color = colors[keyname]
-	ammo = ceil(randf() * 30)
+	ammo = amounts[keyname]
 
 func _on_body_entered(body: Node) -> void:
 	if body.name == "Character":

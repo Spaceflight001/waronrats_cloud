@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1krpgt1ucnkn"]
 
 [ext_resource type="Script" uid="uid://dtwgwt4hxlnp3" path="res://Scripts/bullet_hit.gd" id="1_cl8gq"]
+[ext_resource type="AudioStream" uid="uid://dofrckr30emny" path="res://Sounds/hit concrete 1.ogg" id="2_u6n4m"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cl8gq"]
 
@@ -69,7 +70,7 @@ height = 0.1
 radial_segments = 4
 rings = 2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5d3uu"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u6n4m"]
 particle_flag_align_y = true
 direction = Vector3(0, 0, -1)
 spread = 60.0
@@ -145,7 +146,7 @@ visibility_aabb = AABB(-5.8229275, -0.26153076, -3.8520534, 5.8732643, 0.7773418
 process_material = SubResource("ParticleProcessMaterial_cl8gq")
 draw_pass_1 = SubResource("SphereMesh_ux62q")
 
-[node name="Bloods" type="GPUParticles3D" parent="." unique_id=50122733]
+[node name="Bloods" type="GPUParticles3D" parent="." unique_id=260319595]
 emitting = false
 amount = 3
 lifetime = 0.75
@@ -154,7 +155,7 @@ explosiveness = 1.0
 randomness = 0.2
 fixed_fps = 0
 visibility_aabb = AABB(-5.8229275, -0.26153076, -3.8520534, 5.8732643, 0.7773418, 3.8520534)
-process_material = SubResource("ParticleProcessMaterial_5d3uu")
+process_material = SubResource("ParticleProcessMaterial_u6n4m")
 draw_pass_1 = SubResource("SphereMesh_5d3uu")
 
 [node name="Sparks" type="GPUParticles3D" parent="." unique_id=337853726]
@@ -168,3 +169,8 @@ fixed_fps = 60
 visibility_aabb = AABB(-5.8229275, -0.26153076, -3.8520534, 5.8732643, 0.7773418, 3.8520534)
 process_material = SubResource("ParticleProcessMaterial_bn608")
 draw_pass_1 = SubResource("SphereMesh_omka3")
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="." unique_id=156664837]
+stream = ExtResource("2_u6n4m")
+pitch_scale = 0.9
+max_distance = 20.0

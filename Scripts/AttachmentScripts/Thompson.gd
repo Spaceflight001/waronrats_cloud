@@ -32,10 +32,12 @@ func _on_attachment_change(att: String, change: bool) -> void:
 			if bolt == "Heavy":
 				bolt = "Light"
 				get_node("../../..").stat_change.emit("firerate", 1.5, "*")
+				get_node("../../..").stat_change.emit("recoil_frequency", 1.1, "*")
 				inv.attname.emit(att, "Light")
 			else:
 				bolt = "Heavy"
 				get_node("../../..").stat_change.emit("firerate", 1.0/1.5, "*")
+				get_node("../../..").stat_change.emit("recoil_frequency", 1.0/1.1, "*")
 				inv.attname.emit(att, "Heavy")
 	
 	else:

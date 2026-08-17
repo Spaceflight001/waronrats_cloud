@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://c6bg4t72vv5dp" path="res://Scripts/explosion.gd" id="1_q7epf"]
 
-[sub_resource type="Gradient" id="Gradient_j4sxf"]
-offsets = PackedFloat32Array(0, 0.14705883, 0.4019608, 0.95098037)
-colors = PackedColorArray(0.8046878, 0.7918574, 0.7570898, 1, 0.50519973, 0.4978681, 0.47800088, 0.57142854, 0.31764707, 0.3137255, 0.3019608, 0.2, 0.105882354, 0.105882354, 0.105882354, 0)
+[sub_resource type="Gradient" id="Gradient_aayv4"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_q7epf"]
-gradient = SubResource("Gradient_j4sxf")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a801j"]
+gradient = SubResource("Gradient_aayv4")
+
+[sub_resource type="Curve" id="Curve_aayv4"]
+_limits = [0.0, 6.0, 0.0, 1.0]
+_data = [Vector2(0, 6), 0.0, -16.34831, 0, 0, Vector2(1, 0), -0.09082409, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a801j"]
+curve = SubResource("Curve_aayv4")
 
 [sub_resource type="Curve" id="Curve_m5xho"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
@@ -18,40 +25,38 @@ point_count = 2
 curve = SubResource("Curve_m5xho")
 
 [sub_resource type="Curve" id="Curve_q7epf"]
-_data = [Vector2(0, 0.48314613), 0.0, 0.0, 0, 0, Vector2(0.515625, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.48314613), 0.0, 2.6468697, 0, 0, Vector2(0.515625, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_l04k4"]
 curve = SubResource("Curve_q7epf")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cf70p"]
-direction = Vector3(0, 0, 0)
 spread = 180.0
 initial_velocity_min = 3.0
 initial_velocity_max = 5.0
-gravity = Vector3(0, -1, 0)
-damping_max = 1.0
-scale_max = 1.5
+gravity = Vector3(0, -2, 0)
+damping_min = 2.0
+damping_max = 3.0000002
+scale_min = 2.0
+scale_max = 3.0
 scale_curve = SubResource("CurveTexture_l04k4")
-color = Color(0.53, 0.53, 0.53, 1)
-color_ramp = SubResource("GradientTexture1D_q7epf")
-hue_variation_min = 0.99999994
-hue_variation_max = 0.99999994
+color_ramp = SubResource("GradientTexture1D_a801j")
+emission_curve = SubResource("CurveTexture_a801j")
 hue_variation_curve = SubResource("CurveTexture_kmxf7")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rj46"]
 transparency = 1
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
-albedo_color = Color(1, 0.22000003, 0.22000003, 1)
-emission_enabled = true
-emission = Color(0.9999991, 0.8496621, 0.52697873, 1)
-emission_energy_multiplier = 3.0
+albedo_color = Color(0.9999996, 0.78996193, 0.49955922, 1)
+emission = Color(0.9999997, 0.8118633, 0.376447, 1)
+emission_energy_multiplier = 0.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_q7epf"]
 material = SubResource("StandardMaterial3D_7rj46")
-radial_segments = 10
-rings = 20
+radial_segments = 16
+rings = 8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxas0"]
 transparency = 1
@@ -67,8 +72,12 @@ rings = 20
 _data = [Vector2(0, 0.25842702), 0.0, 4.074906, 0, 0, Vector2(0.640625, 1), 0.14031237, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Gradient" id="Gradient_j4sxf"]
+offsets = PackedFloat32Array(0, 0.14705883, 0.4019608, 0.95098037)
+colors = PackedColorArray(1, 1, 1, 1, 0.50519973, 0.4978681, 0.47800088, 0.57142854, 0.2554303, 0.25208658, 0.24205676, 0.2, 0.105882354, 0.105882354, 0.105882354, 0)
+
 [sub_resource type="BoxMesh" id="BoxMesh_vxas0"]
-size = Vector3(0.2, 0.2, 0.2)
+size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="Curve" id="Curve_j4sxf"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
@@ -76,17 +85,14 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Explosion" type="Node3D" unique_id=171236107]
+process_mode = 1
 script = ExtResource("1_q7epf")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=439285321]
 emitting = false
-amount = 12
-lifetime = 0.75
+amount = 16
 one_shot = true
 explosiveness = 1.0
-use_fixed_seed = true
-seed = 1964853464
-fixed_fps = 50
 process_material = SubResource("ParticleProcessMaterial_cf70p")
 draw_pass_1 = SubResource("SphereMesh_q7epf")
 
@@ -112,7 +118,9 @@ color = Color(0.53333336, 0.53333336, 0.53333336, 0.38431373)
 color_ramp = SubResource("Gradient_j4sxf")
 
 [node name="Debris" type="CPUParticles3D" parent="." unique_id=1410190306]
+visible = false
 emitting = false
+lifetime = 3.0
 one_shot = true
 explosiveness = 1.0
 mesh = SubResource("BoxMesh_vxas0")
@@ -125,3 +133,9 @@ angular_velocity_curve = SubResource("Curve_j4sxf")
 angle_min = -40.0
 angle_max = 40.0
 scale_amount_max = 2.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1331620735]
+light_color = Color(0.80377114, 0.6118227, 0.42217404, 1)
+light_energy = 0.0
+light_specular = 3.0
+omni_range = 12.0

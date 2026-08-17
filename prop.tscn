@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://oo555elrsyx5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_t34q6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ky6l"]
+
+[node name="Prop" type="RigidBody3D" unique_id=97642788]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1964602650]
+mesh = SubResource("BoxMesh_t34q6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1329280099]
+shape = SubResource("BoxShape3D_7ky6l")

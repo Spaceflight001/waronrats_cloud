@@ -44,7 +44,7 @@ var mesh = BoxMesh.new()
 
 func frag():
 	mesh.size = Vector3.ONE * 0.1
-	if destroy == false:
+	if true:
 		var raycast = $Raycast
 		var x = deg_to_rad(360 * ((randf()) - 0.5)) * 2
 		var y = deg_to_rad(360 * ((randf()) - 0.5)) * 2
@@ -62,11 +62,18 @@ func frag():
 #
 func explode():
 	if destroy == false:
+		main.add_child(expeff)
+		expeff.position = position
+		expeff.scale *= 2
+		expeff.get_node("GPUParticles3D").restart()
+		expeff.get_node("Smoke").restart()
+		destroy = true
+		
 		$ExplodeSound.play(0.05)
 		
 		var character = main.get_node("Character")
 		var cam = character.get_node("Camera3D")
-		var camdist = position.distance_to(cam.global_position)
+		var camdist = position.distance_to(get_viewport().get_camera_3d().global_position)
 		
 		#var parts = get_parts_in_bounds(maxdist, global_position)
 		var parts2: Array
@@ -107,6 +114,7 @@ func explode():
 					parts2.append(part)
 		
 		for part in parts2:
+			print("FRAG FOUND")
 			var dist = part.position.distance_to(position)
 			if part.name.begins_with("Rat"):
 				if dist <= maxdist:
@@ -178,7 +186,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	lifetime += delta
 	
-	if lifetime > fusetime and destroy == false:
+	if lifetime > fusetime:
 		#for i in 40:
 			#frag()
 		explode()
@@ -187,13 +195,7 @@ func _process(delta: float) -> void:
 		freeze = true
 		hide()
 		lifetime = 0.0
-		
-		main.add_child(expeff)
-		expeff.position = position
-		expeff.scale *= 2
-		expeff.get_node("GPUParticles3D").restart()
-		expeff.get_node("Smoke").restart()
-		destroy = true
+
 	if destroy == true and lifetime > 5:
 		queue_free()
 
@@ -202,6 +204,12 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.name.begins_with("Rat") and linear_velocity.length() > 10:
 		if destroy == false:
-			body.health -= 10
+			body.health -= 100
 			main.feed.emit(str(10), hitcolor)
 	#explode()
+	#destroy = true
+	#set_physics_process(false)
+	#$CollisionShape3D.disabled = true
+	#freeze = true
+	#hide()
+	#lifetime = 0.0

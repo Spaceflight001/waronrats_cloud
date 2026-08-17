@@ -97,11 +97,12 @@ func _physics_process(delta: float) -> void:
 				#apply impulse
 				#var impoff: Vector3 = collider.position - $Raycast.get_collision_point()
 				#collider.apply_impulse(-(nextpos - position) * 3, impoff)
-			else:
-				destroy = true 
+			elif collider.get("health") != null:
+				collider.health -= damage
+				main.feed.emit(str(damage), hitcolor)
 			
 			#if it hit a meshinstance or smth
-			if collider.is_class("MeshInstance3D") or collider.is_class("CSGShape3D"):
+			elif collider.is_class("MeshInstance3D") or collider.is_class("CSGShape3D"):
 				
 				#create a hit effect
 				var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
@@ -115,9 +116,11 @@ func _physics_process(delta: float) -> void:
 					hit.get_node("Shards").material_override = $Raycast.get_collider().mesh.get_material()
 				hit.get_node("Shards").restart()
 				hit.get_node("Smoke").restart()
+				hit.get_node("HitSound").play()
+				destroy = true
 			
 			#if it hit a destructible plank
-			if collider.name.begins_with("Plank"):
+			elif collider.name.begins_with("Plank"):
 				if collider.has_node("../Plank1") and collider.has_node("../Plank2"):
 					var plank1 = collider.get_node("../Plank1")
 					var plank2 = collider.get_node("../Plank2")
@@ -131,6 +134,13 @@ func _physics_process(delta: float) -> void:
 					plank2.set_collision_mask_value(1, false)
 					plank1.reparent(main)
 					plank2.reparent(main)
+			
+			else:
+				destroy = true 
+		else:
+			collider.health -= damage
+			$Raycast.add_exception(collider)
+			position = nextpos
 	else:
 		position = nextpos
 	

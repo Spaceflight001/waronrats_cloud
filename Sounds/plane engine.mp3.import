@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ba5kslodscgev"
+path="res://.godot/imported/plane engine.mp3-d5da9a09c024ded6af5bab91ffbb7758.mp3str"
+
+[deps]
+
+source_file="res://Sounds/plane engine.mp3"
+dest_files=["res://.godot/imported/plane engine.mp3-d5da9a09c024ded6af5bab91ffbb7758.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

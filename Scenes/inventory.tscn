@@ -176,6 +176,7 @@ offset_right = -176.0
 offset_bottom = -74.0
 
 [node name="ButtonTemp" type="Button" parent="Panel/AttButtons" unique_id=555686109]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
 offset_right = 100.0

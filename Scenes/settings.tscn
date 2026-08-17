@@ -140,18 +140,18 @@ offset_bottom = 23.0
 text = "GRAPHICS"
 label_settings = SubResource("LabelSettings_x2hje")
 
-[node name="MuzzleSmoke" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1456582980]
+[node name="Shadows" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1456582980]
 layout_mode = 2
 mouse_filter = 0
 
-[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/MuzzleSmoke" unique_id=8358581]
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/Shadows" unique_id=8358581]
 layout_mode = 0
 offset_left = 11.0
 offset_right = 246.0
 offset_bottom = 23.0
 text = "MUZZLE SMOKE"
 
-[node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/MuzzleSmoke" unique_id=624095236]
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/Shadows" unique_id=624095236]
 layout_mode = 0
 offset_left = 619.0
 offset_right = 643.0

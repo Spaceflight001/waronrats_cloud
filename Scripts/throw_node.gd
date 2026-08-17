@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var actual_name: String
+@export var fuse_type: String = "Time"
 
 @onready var main: Node = get_tree().root.get_child(0)
 var lastthrow: float = 3.0
@@ -16,30 +17,6 @@ var arc_color: Color = Color(1, 1, 1, 1) # White
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
-func draw_projectile_arc(start_pos: Vector3, velocity: Vector3):
-	$AimArc.mesh.clear_surfaces()
-	
-	# Begin drawing lines
-	$AimArc.mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP, null)
-	$AimArc.mesh.surface_set_color(arc_color)
-	
-	var current_pos = start_pos
-	var current_velocity = velocity
-	var time_step: float = 0.1 # Adjust step for resolution
-	
-	for i in range(num_points):
-		$AimArc.mesh.surface_add_vertex(current_pos)
-		
-		# Apply physics calculations
-		current_velocity.y -= gravity * time_step
-		current_pos += current_velocity * time_step
-		
-		# Stop drawing if the arc hits the ground (e.g., y < 0)
-		if current_pos.y < -20:
-			break
-			
-	$AimArc.mesh.surface_end()
 
 func _input(event: InputEvent) -> void:
 	if get_parent().name == "Character":

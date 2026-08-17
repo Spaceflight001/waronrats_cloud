@@ -1,13 +1,16 @@
 extends Node
 
 signal feed
+signal command
 
 #referecnes
 @onready var character: CharacterBody3D = $Character
 
 @export var Settings: Dictionary = {
+	"Shadows": false,
+	
 	"Sensitivity": 15,
-	"AimSensMult": 0.5
+	"AimSensMult": 0.5,
 }
 
 @export var gamestate:String = "Menu"
@@ -27,42 +30,47 @@ func resize(object: Node, size: float):
 			part.position *= size
 	#object.health *= size
 
-#spawn rats function
-func spawn_random():
+func spawn_specific(type: String, position: Vector3):
 	rats += 1
 	var ratclone:RigidBody3D = rat.instantiate()
 	add_child(ratclone, true)
 	ratclone.health = 100.0
-	ratclone.position = Vector3(-80 + randf_range(-4,4),2, randf_range(-4,4))
+	ratclone.position = position
+	ratclone.rattype = type
 	
+	if type == "Thrower":
+		pass
+		#ratclone.get_node("rat_legged/Armature/Body/Pouch").visible = true
+	
+	if type == "Spring":
+		ratclone.get_node("rat_legged/Armature/Head").material_override = load("res://Textures/rat_skin_white.tres")
+		ratclone.get_node("rat_legged/Armature/Skeleton3D/Body").material_override = load("res://Textures/rat_skin_white.tres")
+	
+	if type == "Pursuit":
+		ratclone.get_node("PursuitSound").play()
+	
+	if type == "Tennis":
+		resize(ratclone, 1.5)
+		ratclone.health = 120
+		ratclone.get_node("rat_legged/Armature/Head/Helmet").visible = true
+	
+	if type == "Armored":
+		resize(ratclone, 2.0)
+		ratclone.armor = 0.75
+		ratclone.health = 200
+		ratclone.get_node("rat_legged/Armature/Head/HeadArmor").visible = true
+		ratclone.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = true
+
+#spawn rats function
+func spawn_random():
 	#decide the rat type
 	if RatType.size() > 0:
 		var norm = randi_range(1,2)
 		if norm == 1:
-			var type:String = RatType[randf_range(0, RatType.size())]
-			ratclone.rattype = type
-			
-			if type == "Thrower":
-				ratclone.get_node("rat_legged/Armature/Body/Pouch").visible = true
-			
-			if type == "Spring":
-				ratclone.get_node("rat_legged/Armature/Head").material_override = load("res://Textures/rat_skin_white.tres")
-				ratclone.get_node("rat_legged/Armature/Skeleton3D/Body").material_override = load("res://Textures/rat_skin_white.tres")
-			
-			if type == "Pursuit":
-				ratclone.get_node("PursuitSound").play()
-			
-			if type == "Tennis":
-				resize(ratclone, 1.5)
-				ratclone.health = 120
-				ratclone.get_node("rat_legged/Armature/Head/Helmet").visible = true
-			
-			if type == "Armored":
-				resize(ratclone, 2.0)
-				ratclone.armor = 0.9
-				ratclone.health = 200
-				ratclone.get_node("rat_legged/Armature/Head/HeadArmor").visible = true
-				ratclone.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = true
+			var type:String = RatType.pick_random()
+			spawn_specific(type, Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
+	else:
+		spawn_specific("Normal", Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
 
 func  _input(event: InputEvent) -> void:
 	#freemouse
@@ -102,14 +110,14 @@ func start_game():
 		$Character.velocity = Vector3.ZERO
 		$Buttons/DeathPanel.hide()
 		
-		for i in 0 + wave:
+		for i in 2:
 			spawn_random()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawn_random()
-	get_node("Rat").queue_free()
-	$Lighting.environment.ambient_light_energy = 0.0
+	#get_node("Rat").queue_free()
+	#$Lighting.environment.ambient_light_energy = 0.0
 	
 
 
@@ -167,6 +175,7 @@ func _on_buttons_start_2(msg) -> void:
 		
 		
 		character.axis_lock_linear_y = true
+		character.process_mode = Node.PROCESS_MODE_PAUSABLE
 		character.position = Vector3(0,-200,0)
 		get_tree().root.get_node("Main/Orbit/MenuCamera").current = true
 		get_tree().root.get_node("Main/MenuButtons").visible = true
@@ -178,10 +187,23 @@ func _on_buttons_start_2(msg) -> void:
 			get_tree().root.get_node("Main/MainMenu").play()
 		get_tree().root.get_node("Main").feed.emit("CLEAR FEED")
 		
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_node("Buttons/PausePanel").visible = false
 		get_tree().paused = false
 		$Character.health = 0
 		$Buttons/DeathPanel.hide()
 		$Buttons/DeathPanel/Label.modulate.a = 0
 		$Buttons/DeathPanel.self_modulate = Color(1,1,1,1)
+
+
+func _on_command(command: String, arg1: String) -> void:
+	if command == "!spawnrat":
+		var camdir = -character.get_node("Camera3D").global_basis.z * 5
+		spawn_specific(arg1, character.position + camdir)
+	elif command == "!freeus":
+		$Environment/FREEUS.position = Vector3(0,-600,0)
+		$Environment/FREEUS.hide()
+	elif command == "!speed":
+		character.speedmult = float(arg1)
+	elif command == "!health":
+		character.health = float(arg1)

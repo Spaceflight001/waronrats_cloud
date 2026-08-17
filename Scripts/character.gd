@@ -14,11 +14,13 @@ signal say
 
 
 @export var health: float = 100.0
+@export var speed: float = 10.0
+@export var speedmult: float = 1.0
 @export var progress: float = 0.0
 @export var walljump: int = 1
-var lastequip = 0.0
-var lastjump = 0.0
-var lastmelee = 0.0
+var lastequip:float = 0.0
+var lastjump:float = 0.0
+var lastmelee:float = 0.0
 
 #camera shake variables
 @export var camshake: float = 0.0
@@ -59,11 +61,8 @@ var lastinair: bool = false
 var currtoolname: String = ""
 var currtoolindex: int = 0
 
-@export var speed: float = 3.0
-@export var speedmult: float = 1.0
-
 const jump_vel: float = 8.5
-var accel: float = 30.0
+var accel: float = 60.0
 var charvely: float = 0.0
 
 var aimspeed: float = 6
@@ -122,7 +121,7 @@ func equip(index):
 					stool.get_node("GunAnimate/Gun/GunModel/StreamSound").playing = false
 				
 				#if the slot has a tool:
-				if backpack.get_child(index):
+				if backpack.get_child(index) and backpack.get_child(index).name != "None":
 					var tool = backpack.get_child(index)
 					tool.reparent(self, false)
 					currtoolname = tool.name
@@ -130,18 +129,20 @@ func equip(index):
 					currtoolindex = index
 					$".."/Buttons.currenttool = tool
 					tool.position.y = 0.5
+					tool.process_mode = Node.PROCESS_MODE_INHERIT
 					
 					
 					#give equip anim
-					if tool.find_child("GunAnimate"):
+					if tool.find_child("GunAnimate") or tool.find_child("MeleeAnimate"):
 						tool.sprintoff = 3
-						tool.sprintvel = -2
+						tool.sprintvel = -0.1
 				else:
+					main.feed.emit("There is no equipped item in this slot", Color(1,1,1))
 					unequip()
 					$".."/Buttons.currenttool = null
 		else:
 			#if the slot has a tool:
-			if backpack.get_child(index):
+			if backpack.get_child(index) and backpack.get_child(index).name != "None":
 				var tool = backpack.get_child(index)
 				tool.reparent(self, false)
 				currtoolname = tool.name
@@ -149,13 +150,15 @@ func equip(index):
 				currtoolindex = index
 				$".."/Buttons.currenttool = tool
 				tool.position.y = 0.5
+				tool.process_mode = Node.PROCESS_MODE_INHERIT
 				
 				
 				#give equip anim
-				if tool.find_child("GunAnimate"):
+				if tool.find_child("GunAnimate") or tool.find_child("MeleeAnimate"):
 					tool.sprintoff = 3
-					tool.sprintvel = -2
+					tool.sprintvel = -0.1
 			else:
+				main.feed.emit("There is no equipped item in this slot", Color(1,1,1))
 				unequip()
 				$".."/Buttons.currenttool = null
 
@@ -171,7 +174,7 @@ func _input(event: InputEvent) -> void:
 			else:
 				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"])
 				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"])
-			movcamvel.z += event.relative.x * 0.0002
+			movcamvel.z += event.relative.x * 0.0004
 			camrot.x = clampf(camrot.x, deg_to_rad(-85.0),deg_to_rad(85.0))
 			
 			#sway helmet torch
@@ -180,11 +183,11 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action("aim"):
 		aimtime = 0.0
-		speed = 6
+		speed = 6.0 * speedmult
 	
 	#fist logic
 	if event.is_action_pressed("melee") and has_node("GunNode") == false:
-		if lastmelee > 0.3:
+		if lastmelee > 0.5:
 			lastmelee = 0
 			camvel += Vector3(0.2,0,0)
 			var miss: bool = true
@@ -207,9 +210,9 @@ func _input(event: InputEvent) -> void:
 			#melee rats
 			var meleedmg: float
 			if lastmelee < 1:
-				meleedmg = 40.0
+				meleedmg = 20.0
 			else:
-				meleedmg = 30.0
+				meleedmg = 15.0
 			var dmg = meleedmg
 			
 			var ray = get_node("Camera3D/MeleeRaycast")
@@ -227,9 +230,9 @@ func _input(event: InputEvent) -> void:
 					collid.lastability = 0.0
 					
 					if collid.rattype == "Armored":
-						if collid.armor > 0:
-							collid.get_node("ArmorBreakSound").play()
-						collid.armor = 0
+						#if collid.armor > 0:
+							#collid.get_node("ArmorBreakSound").play()
+						#collid.armor = 0
 						collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
 						collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
 						collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
@@ -333,17 +336,17 @@ func _physics_process(delta: float) -> void:
 	
 	#unzoom camera if theres no gun
 	if has_node("GunNode") == false:
-		camera.fov = move_toward(camera.fov, 75, delta * 5 * abs(75 - camera.fov))
+		camera.fov = move_toward(camera.fov, 75, delta * 6 * abs(75 - camera.fov))
 	
 	#if camlookdown is true, turn the camera down
 	if camlookdown == true:
 		var t = deg_to_rad(-80) - camrot.x
-		targcamrotx = move_toward(targcamrotx, t, delta * 5 * abs(targcamrotx - t))
+		targcamrotx = move_toward(targcamrotx, t, delta * 3 * abs(targcamrotx - t))
 		main.get_node("Inventory/Background").modulate.a = move_toward(main.get_node("Inventory/Background").modulate.a, 1, delta*5)
 		if main.get_node("Inventory/Panel").visible == false:
 			main.get_node("Inventory/Panel").visible = true
 	else:
-		targcamrotx = move_toward(targcamrotx, 0, delta * 5 * abs(targcamrotx))
+		targcamrotx = move_toward(targcamrotx, 0, delta * 4 * abs(targcamrotx))
 		main.get_node("Inventory/Background").modulate.a = move_toward(main.get_node("Inventory/Background").modulate.a, 0, delta*5)
 		if main.get_node("Inventory/Panel").visible == true:
 			main.get_node("Inventory/Panel").visible = false
@@ -377,7 +380,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	# Handle jump.
-	if Input.is_action_pressed("jump") and lastjump > 0.3:
+	if Input.is_action_pressed("jump") and lastjump > 0.3 and camlookdown == false:
 		if is_on_floor():
 			if axis_lock_linear_y == false:
 				lastjump = 0
@@ -393,19 +396,18 @@ func _physics_process(delta: float) -> void:
 	# handle sprinting
 	if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
 		movcamvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.02
-		footsteps.pitch_scale = 1.5
+		footsteps.pitch_scale = 1.5*speedmult
 		if Input.is_action_pressed("fire") == false:
-			if speed < 10:
+			if speed < 10 * speedmult:
 				speed += accel * delta
-			elif speed != 10:
-				speed = 10
-				accel = 60.0
+			elif speed != 10 * speedmult:
+				speed = 10*speedmult
 	else:
-		footsteps.pitch_scale = 1.2
-		if speed > 3:
+		footsteps.pitch_scale = 1.2*speedmult
+		if speed > 3*speedmult:
 			speed -= accel * delta
-		elif speed != 3:
-			speed = 3
+		elif speed != 3*speedmult:
+			speed = 3*speedmult
 	
 	#handle aiming
 	if Input.is_action_pressed("aim"):
@@ -417,20 +419,20 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("move_left","move_right", "move_forward", "move_backward").rotated(-$Camera3D.global_rotation.y)
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	#var maxspeed = direction * speed * speedmult
-	if direction:
+	if direction and camlookdown == false:
 		if footsteps.playing == false:
 			footsteps.playing = true
-		velocity.x += direction.x * accel * delta
-		velocity.z += direction.z * accel * delta
-		velocity *= speedmult
-		if Vector3(velocity.x,0,velocity.z).length_squared() / 5 > speed:
+		velocity.x += direction.x * accel * delta * speedmult
+		velocity.z += direction.z * accel * delta * speedmult
+		if Vector3(velocity.x,0,velocity.z).length_squared() / 5 > speed*speedmult:
 			velocity.x -= velocity.x * 10 * delta
 			velocity.z -= velocity.z * 10 * delta
+		
+		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.02
 	else:
 		footsteps.playing = false
-		velocity.x -= velocity.x * (delta * accel * 0.25)
-		velocity.z -= velocity.z * (delta * accel * 0.25)
+		velocity.x -= velocity.x * (delta * accel * 0.25) * speedmult
+		velocity.z -= velocity.z * (delta * accel * 0.25) * speedmult
 	
 	if has_node("GunNode") and $GunNode.has_node("GunAnimate"):
 		pass

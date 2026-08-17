@@ -20,6 +20,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+# gonna optimize this
 func _process(delta: float) -> void:
 	scorelife += delta
 	
@@ -30,10 +31,10 @@ func _process(delta: float) -> void:
 		$DeathPanel/Label.modulate.a += move_toward($DeathPanel/Label.modulate.a, 1, delta * 0.5)
 	
 	#display crosshair or not
-	if Input.is_action_pressed("aim"):
-		$Crosshair.visible = false
-	else:
-		$Crosshair.visible = true
+	#if Input.is_action_pressed("aim"):
+		#$Crosshair.visible = false
+	#else:
+		#$Crosshair.visible = true
 	
 	$ProgressBar.value = character.progress
 	if character.progress <= 0:
@@ -102,6 +103,12 @@ func _on_main_feed(message: String, color: Color = Color(1,1,1), _score: float =
 		for button in get_children():
 			if button.name.begins_with("FeedLabel") and button.name != "FeedLabel":
 				button.queue_free()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("aim"):
+		$Crosshair.visible = false
+	elif event.is_action_released("aim"):
+		$Crosshair.visible = true
 
 
 func _on_resume_button_down() -> void:

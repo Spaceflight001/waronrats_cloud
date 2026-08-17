@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bj8ecywkiqtxh"
+path="res://.godot/imported/lee enfield shoot.ogg-d9fcc84c115ccf76c336f8dfb1676825.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/lee enfield shoot.ogg"
+dest_files=["res://.godot/imported/lee enfield shoot.ogg-d9fcc84c115ccf76c336f8dfb1676825.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

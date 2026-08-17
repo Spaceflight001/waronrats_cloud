@@ -1,17 +1,10 @@
 extends Node3D
 
-var lifetime: float = 3.0
+@onready var omnilight:OmniLight3D = $OmniLight3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
-	#var parts = get_parts_in_bounds(10, position)
-	#for part in parts:
-		#if part["collider"].name.begins_with("Rat"):
-			#part["collider"].queue_free()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if lifetime < 0:
-		queue_free()
-	lifetime -= delta
+	omnilight.light_energy = 10
+	create_tween().tween_property(omnilight, "light_energy", 0.0 ,1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await create_tween().tween_interval(3).finished
+	queue_free()

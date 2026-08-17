@@ -1,4 +1,4 @@
 res://default_bus_layout.tres
-res://Scripts/AttachmentScripts/M1897_shotgun.gd
-res://Scenes/Weapon Models/m1897_shotgun.tscn
+res://Scenes/character.tscn
+res://Textures/rat_skin.tres
 res://Textures/wooden_plank.tres

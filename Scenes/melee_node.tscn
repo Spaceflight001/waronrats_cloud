@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cso58vid3wjfs"]
+
+[ext_resource type="Script" uid="uid://btadb8jktfs7q" path="res://Scenes/melee_node.gd" id="1_84mfq"]
+[ext_resource type="PackedScene" uid="uid://c1krpgt1ucnkn" path="res://Scenes/bullet_hit.tscn" id="2_5wpsk"]
+[ext_resource type="PackedScene" uid="uid://386r0i855j3v" path="res://Models/sledgehammer.glb" id="2_30krf"]
+[ext_resource type="AudioStream" uid="uid://cvylitpkxn4gm" path="res://Sounds/weapon_swing.mp3" id="3_30krf"]
+
+[node name="MeleeNode" type="Node3D" unique_id=1301492122]
+script = ExtResource("1_84mfq")
+actual_name = "Sledgehammer"
+melee_damage = 100.0
+hiteffect = ExtResource("2_5wpsk")
+
+[node name="sledgehammer" parent="." unique_id=326590151 instance=ExtResource("2_30krf")]
+transform = Transform3D(-8.305164e-09, 0, 0.19, 0, 0.19, 0, -0.19, 0, -8.305164e-09, 0.4, -0.50000006, -1)
+
+[node name="SwingSound" type="AudioStreamPlayer3D" parent="." unique_id=988972544]
+stream = ExtResource("3_30krf")
+pitch_scale = 0.7
+max_distance = 30.0
+max_polyphony = 50
+
+[node name="MeleeAnimate" type="Node3D" parent="." unique_id=604294856]
+
+[node name="MeleeRaycast" type="RayCast3D" parent="." unique_id=1238610982]
+target_position = Vector3(0, 0, -5)
+collision_mask = 14

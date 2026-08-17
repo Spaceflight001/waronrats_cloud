@@ -20,12 +20,13 @@ tool = SubResource("PackedScene_3t0wh")
 
 [node name="GunNode" parent="." unique_id=1868586264 instance=ExtResource("2_yxnuo")]
 actual_name = "Flamethrower"
+gun_type = "Special"
 gunscene = ExtResource("3_rmsd5")
 damage = 40.0
 damagemin = 20.0
-firerate = 900.0
-accuracy = 30.0
-velocity = 30.0
+firerate = 850.0
+accuracy = 35.0
+velocity = 40.0
 aimspeed = 2.0
 ammo_type = "Fuel"
 capacity = 60

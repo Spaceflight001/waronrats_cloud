@@ -26,7 +26,6 @@ font_size = 30
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5sm3h"]
-font_size = 20
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
@@ -123,9 +122,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -310.0
-offset_top = -209.0
+offset_top = -180.0
 offset_right = -1.0
-offset_bottom = -167.0
+offset_bottom = -138.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 30
@@ -180,6 +179,7 @@ text = "100 / 100"
 label_settings = SubResource("LabelSettings_q21lg")
 
 [node name="WaveLabel" type="Label" parent="." unique_id=1637559068]
+visible = false
 offset_left = 472.0
 offset_right = 689.0
 offset_bottom = 69.0

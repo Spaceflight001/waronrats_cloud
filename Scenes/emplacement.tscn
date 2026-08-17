@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bnj7cfhdufyxu"]
+
+[ext_resource type="Script" uid="uid://rcgoltxuyhw6" path="res://Scenes/emplacement.gd" id="1_pcknl"]
+[ext_resource type="PackedScene" uid="uid://bgdfy4j5bt44y" path="res://Scenes/projectile.tscn" id="2_8yygj"]
+[ext_resource type="AudioStream" uid="uid://dnhv26kkihk6c" path="res://Sounds/cannon.mp3" id="3_lvuut"]
+[ext_resource type="AudioStream" uid="uid://cacutrw88ifgs" path="res://Sounds/turret crank.ogg" id="4_vjfsu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ea4n"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pcknl"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pcknl"]
+top_radius = 0.15
+bottom_radius = 0.15
+
+[sub_resource type="Gradient" id="Gradient_lvuut"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a801j"]
+gradient = SubResource("Gradient_lvuut")
+
+[sub_resource type="Curve" id="Curve_vjfsu"]
+_limits = [0.0, 6.0, 0.0, 1.0]
+_data = [Vector2(0, 6), 0.0, -16.34831, 0, 0, Vector2(1, 0), -0.09082409, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a801j"]
+curve = SubResource("Curve_vjfsu")
+
+[sub_resource type="Curve" id="Curve_hria5"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_kmxf7"]
+curve = SubResource("Curve_hria5")
+
+[sub_resource type="Curve" id="Curve_ybtp3"]
+_data = [Vector2(0, 0.48314613), 0.0, 2.6468697, 0, 0, Vector2(0.515625, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_l04k4"]
+curve = SubResource("Curve_ybtp3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x7xxe"]
+direction = Vector3(0, 0, -1)
+spread = 20.0
+initial_velocity_min = 12.0
+initial_velocity_max = 16.0
+gravity = Vector3(0, -2, 0)
+damping_min = 2.0
+damping_max = 3.0000002
+scale_min = 0.5
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_l04k4")
+color_ramp = SubResource("GradientTexture1D_a801j")
+emission_curve = SubResource("CurveTexture_a801j")
+hue_variation_curve = SubResource("CurveTexture_kmxf7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rj46"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.9999996, 0.78996193, 0.49955922, 1)
+emission = Color(0.9999997, 0.8118633, 0.376447, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_5i56y"]
+material = SubResource("StandardMaterial3D_7rj46")
+radial_segments = 16
+rings = 8
+
+[node name="Emplacement" type="RigidBody3D" unique_id=1062143134]
+script = ExtResource("1_pcknl")
+bullet_scene = ExtResource("2_8yygj")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="." unique_id=1041708892]
+mesh = SubResource("BoxMesh_8ea4n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1601475865]
+shape = SubResource("BoxShape3D_pcknl")
+
+[node name="CameraStick" type="Node3D" parent="." unique_id=439893239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, 0)
+
+[node name="Camera" type="Camera3D" parent="CameraStick" unique_id=474077482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19999999, 1.2)
+
+[node name="Turret" type="Node3D" parent="." unique_id=51862718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Turret" unique_id=1175819818]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.2999999, -0.90000004)
+mesh = SubResource("CylinderMesh_pcknl")
+
+[node name="FlashParticle" type="GPUParticles3D" parent="Turret" unique_id=259666678]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, -0.3, -1.1)
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_x7xxe")
+draw_pass_1 = SubResource("SphereMesh_5i56y")
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=2064483101]
+stream = ExtResource("3_lvuut")
+
+[node name="TurretCrank" type="AudioStreamPlayer3D" parent="." unique_id=683608364]
+stream = ExtResource("4_vjfsu")
+volume_db = 5.0
+max_db = 5.0
+max_distance = 20.0
+parameters/looping = true

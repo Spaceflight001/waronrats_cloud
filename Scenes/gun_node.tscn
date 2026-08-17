@@ -12,17 +12,17 @@
 offsets = PackedFloat32Array(0, 0.3482143, 1)
 colors = PackedColorArray(0.6872149, 0.68721503, 0.6872149, 0.54901963, 0.3647059, 0.3647059, 0.3647059, 0.5019608, 0.41981313, 0.41981313, 0.4198131, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_wp5la"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vgt3j"]
 gradient = SubResource("Gradient_jen24")
 
 [sub_resource type="Curve" id="Curve_ytnxk"]
 _data = [Vector2(0, 0.1460675), 0.0, 2.0422473, 0, 0, Vector2(0.96875, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_vgt3j"]
+[sub_resource type="CurveTexture" id="CurveTexture_pdtgn"]
 curve = SubResource("Curve_ytnxk")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pdtgn"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y3vy8"]
 direction = Vector3(0, 1, 0)
 spread = 7.0
 initial_velocity_min = 2.0
@@ -33,20 +33,21 @@ damping_min = 2.0
 damping_max = 3.0000002
 scale_min = 0.6
 scale_max = 0.6
-scale_curve = SubResource("CurveTexture_vgt3j")
+scale_curve = SubResource("CurveTexture_pdtgn")
 color = Color(0.8117647, 0.8117647, 0.8117647, 0.30588236)
-color_ramp = SubResource("GradientTexture1D_wp5la")
+color_ramp = SubResource("GradientTexture1D_vgt3j")
 
-[sub_resource type="Gradient" id="Gradient_ux62q"]
+[sub_resource type="Gradient" id="Gradient_y3vy8"]
+offsets = PackedFloat32Array(0.21333334, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_127jl"]
-gradient = SubResource("Gradient_ux62q")
+gradient = SubResource("Gradient_y3vy8")
 fill = 1
 fill_from = Vector2(0.5153846, 0.4923077)
 fill_to = Vector2(0.88461536, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_827i6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6ld5"]
 transparency = 1
 vertex_color_use_as_albedo = true
 albedo_texture = SubResource("GradientTexture2D_127jl")
@@ -57,7 +58,7 @@ particles_anim_v_frames = 1
 particles_anim_loop = false
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_l8111"]
-material = SubResource("StandardMaterial3D_827i6")
+material = SubResource("StandardMaterial3D_k6ld5")
 size = Vector2(1, 1)
 orientation = 2
 
@@ -154,6 +155,7 @@ max_polyphony = 50
 
 [node name="SwingSound" type="AudioStreamPlayer3D" parent="." unique_id=536313517]
 stream = ExtResource("4_jen24")
+pitch_scale = 0.8
 max_distance = 30.0
 max_polyphony = 50
 
@@ -167,24 +169,22 @@ max_polyphony = 100
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Gun" type="Node3D" parent="GunAnimate" unique_id=795990506]
-transform = Transform3D(1, 0, 0, 0, -4.3711402e-08, 1, 0, -1, -4.371139e-08, 0.4, -0.20000006, -0.8)
+transform = Transform3D(1, 0, 0, 0, -4.3711406e-08, 1, 0, -1, -4.371139e-08, 0.4, -0.20000008, -1)
 
 [node name="CasingSpawn" type="Marker3D" parent="GunAnimate/Gun" unique_id=1130602736]
 transform = Transform3D(1, 0, 0, 0, 1, -2.4868996e-14, 0, 0, 1, 0.03999999, -0.51, -0.049999893)
 
-[node name="Origin2" type="RayCast3D" parent="GunAnimate/Gun" unique_id=482137910]
+[node name="OriginLiteral" type="RayCast3D" parent="GunAnimate/Gun" unique_id=482137910]
 transform = Transform3D(1, 0, 0, 0, 1, -7.1054274e-15, 0, 0, 1, 0, 0.5, 2.9802322e-08)
 target_position = Vector3(0, 0.1, 0)
 hit_from_inside = true
 
-[node name="Smoke" type="GPUParticles3D" parent="GunAnimate/Gun" unique_id=385621037]
-transform = Transform3D(1, 0, 0, 0, 1, -1.4210855e-14, 0, 0, 1, 0, 0.73, -0.060000032)
-visible = false
+[node name="Smoke" type="GPUParticles3D" parent="GunAnimate/Gun" unique_id=963165572]
+transform = Transform3D(1, 0, 0, 0, 1, -1.7763568e-14, 0, 0, 1, 0, 0.73, -0.07000002)
 emitting = false
-amount = 6
 speed_scale = 1.2
 fixed_fps = 60
-process_material = SubResource("ParticleProcessMaterial_pdtgn")
+process_material = SubResource("ParticleProcessMaterial_y3vy8")
 draw_pass_1 = SubResource("PlaneMesh_l8111")
 
 [node name="AimPosition" type="Marker3D" parent="GunAnimate/Gun" unique_id=2043579540]
@@ -192,10 +192,10 @@ transform = Transform3D(-4.3711378e-08, -0.99999964, -4.371136e-08, 0.99999976, 
 visible = false
 
 [node name="Origin" type="Marker3D" parent="GunAnimate/Gun" unique_id=1877810124]
-transform = Transform3D(-4.371139e-08, -1, -4.3711367e-08, 1, -4.3711385e-08, -4.371149e-08, 4.371149e-08, -4.371149e-08, 1, 0, 1.48, -0.055)
+transform = Transform3D(-4.371139e-08, -1, -4.3711367e-08, 1, -4.3711385e-08, -4.3711502e-08, 4.3711502e-08, -4.3711502e-08, 1, 0, 0.73, -0.07500005)
 
 [node name="FlashLight" type="OmniLight3D" parent="GunAnimate/Gun" unique_id=163806940]
-transform = Transform3D(-4.371139e-08, -1, -4.371142e-08, 1, -4.3711385e-08, -4.3711445e-08, 4.3711434e-08, -4.3711434e-08, 1.0000002, 0.0025001764, 0.73249996, -0.05000007)
+transform = Transform3D(-4.371139e-08, -1, -4.3711424e-08, 1, -4.3711385e-08, -4.371143e-08, 4.3711438e-08, -4.3711438e-08, 1.0000002, 0.0025001764, 0.73249996, -0.07000008)
 light_color = Color(0.9455041, 0.9234665, 0.6446268, 1)
 light_energy = 0.0
 shadow_bias = 0.5
@@ -211,6 +211,6 @@ visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1477568653]
 libraries/ = SubResource("AnimationLibrary_jen24")
-speed_scale = 2.0
+speed_scale = 1.1
 
 [connection signal="stat_change" from="." to="." method="_on_stat_change"]

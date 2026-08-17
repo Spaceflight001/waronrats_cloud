@@ -31,13 +31,13 @@ func _on_attachment_change(att: String, change: bool) -> void:
 			if ammo == "Buckshot":
 				ammo = "Slug"
 				get_node("../../..").stat_change.emit("pellets", 1, "=")
-				get_node("../../..").stat_change.emit("damage", -8.0, "+")
+				get_node("../../..").stat_change.emit("damage", 1.0/1.15, "*")
 				get_node("../../..").stat_change.emit("accuracy", 3.0, "*")
 				inv.attname.emit(att, "Slug")
 			else:
 				ammo = "Buckshot"
 				get_node("../../..").stat_change.emit("pellets", 8, "=")
-				get_node("../../..").stat_change.emit("damage", 8.0, "+")
+				get_node("../../..").stat_change.emit("damage", 1.15, "*")
 				get_node("../../..").stat_change.emit("accuracy", 1.0/3, "*")
 				inv.attname.emit(att, "Buckshot")
 		

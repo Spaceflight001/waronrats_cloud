@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://wxpof08jtjek"]
+
+[ext_resource type="Script" uid="uid://c352fjewhjl63" path="res://Scenes/dev_console.gd" id="1_4kj63"]
+
+[node name="DevConsole" type="CanvasLayer" unique_id=2058044292]
+process_mode = 3
+script = ExtResource("1_4kj63")
+
+[node name="Container" type="MarginContainer" parent="." unique_id=523219599]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -317.5
+offset_bottom = 317.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Container" unique_id=879170497]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container" unique_id=1237071007]
+layout_mode = 2
+alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/VBoxContainer" unique_id=1867676820]
+clip_contents = false
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+bbcode_enabled = true
+text = "CONSOLE"
+vertical_alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="Container/VBoxContainer" unique_id=1223815412]
+layout_mode = 2
+clear_button_enabled = true
+flat = true
+
+[connection signal="text_submitted" from="Container/VBoxContainer/LineEdit" to="." method="_on_text_submitted"]

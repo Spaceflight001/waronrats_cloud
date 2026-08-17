@@ -7,12 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://bhv2spbju6tmq" path="res://Scenes/use_node.tscn" id="4_px5sl"]
 [ext_resource type="PackedScene" uid="uid://cjddc6sgp6rad" path="res://Scenes/Weapon Models/thompson.tscn" id="4_wbia7"]
 [ext_resource type="AudioStream" uid="uid://bvs7navwhaipf" path="res://Sounds/whoosh.mp3" id="4_wfnr8"]
+[ext_resource type="PackedScene" uid="uid://cso58vid3wjfs" path="res://Scenes/melee_node.tscn" id="5_2daya"]
 [ext_resource type="PackedScene" uid="uid://ccvwko4y7wt77" path="res://Scenes/Weapon Models/m1897_shotgun.tscn" id="5_kq7hj"]
 [ext_resource type="AudioStream" uid="uid://brnqf3fyrg3im" path="res://Sounds/footstep concrete.mp3" id="6_0qfo5"]
-[ext_resource type="PackedScene" uid="uid://d4hi55tiwou8u" path="res://Scenes/build_node.tscn" id="9_7iw6i"]
+[ext_resource type="PackedScene" uid="uid://cre5o4e5ng74h" path="res://Scenes/Weapon Models/lee_enfield.tscn" id="8_mvyft"]
 [ext_resource type="AudioStream" uid="uid://bdpnyiqimq56d" path="res://Sounds/fist hit.ogg" id="11_l1rcp"]
 [ext_resource type="AudioStream" uid="uid://c110q0m35bhwv" path="res://Sounds/fist swing.ogg" id="12_le1tg"]
 [ext_resource type="AudioStream" uid="uid://2ilelijirniy" path="res://Sounds/Voicelines/smithwack foundtool 1.mp3" id="14_2daya"]
+[ext_resource type="PackedScene" uid="uid://bthhtsej53jpc" path="res://Models/humanoid.glb" id="14_mvyft"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vu45j"]
 radius = 0.4
@@ -32,7 +34,7 @@ speed = 50.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="MeleeRaycast" type="RayCast3D" parent="Camera3D" unique_id=1411867498]
-target_position = Vector3(0, 0, -4)
+target_position = Vector3(0, 0, -3)
 collision_mask = 15
 debug_shape_custom_color = Color(0, 0, 0, 0)
 
@@ -42,7 +44,7 @@ collision_mask = 3
 debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Camera3D" unique_id=141478766]
-light_energy = 6.0
+light_energy = 0.0
 light_indirect_energy = 0.0
 light_specular = 1.0
 spot_range = 80.0
@@ -57,7 +59,6 @@ visible = false
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1143795358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35000002, 0)
 visible = false
-layers = 0
 mesh = SubResource("CapsuleMesh_vu45j")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1087644899]
@@ -68,21 +69,7 @@ debug_color = Color(0, 0.6, 0.69803923, 0)
 [node name="Backpack" type="Node3D" parent="." unique_id=921638713]
 visible = false
 
-[node name="GunNode2" parent="Backpack" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
-actual_name = "M1897"
-gunscene = ExtResource("5_kq7hj")
-damage = 140.0
-damagemin = 105.0
-firerate = 165.0
-accuracy = 25.0
-pellets = 8
-velocity = 120.0
-ammo_type = "12 Gauge"
-ammo = 6
-capacity = 6
-cam_recoil_power = 40.0
-gun_recoil_power = 3.0
-recoil_frequency = 2.0
+[node name="None" type="Node3D" parent="Backpack" unique_id=249275967]
 
 [node name="ThrowNode" parent="Backpack" unique_id=1301492122 instance=ExtResource("3_wa5vi")]
 actual_name = "Mills Bomb"
@@ -90,13 +77,15 @@ actual_name = "Mills Bomb"
 [node name="UseNode" parent="Backpack" unique_id=784520067 instance=ExtResource("4_px5sl")]
 actual_name = "Medical Kit"
 
-[node name="BuildNode" parent="Backpack" unique_id=938130812 instance=ExtResource("9_7iw6i")]
+[node name="MeleeNode" parent="Backpack" unique_id=1423093820 instance=ExtResource("5_2daya")]
 
 [node name="Storage" type="Node3D" parent="." unique_id=1303772169]
 visible = false
 
 [node name="GunNode3" parent="Storage" unique_id=1998043706 instance=ExtResource("2_pjt0s")]
+process_mode = 4
 actual_name = "M1928 Thompson"
+gun_type = "Submachine Gun"
 gunscene = ExtResource("4_wbia7")
 damage = 40.0
 damagemin = 20.0
@@ -104,13 +93,33 @@ cam_recoil_power = 30.0
 gun_recoil_power = 0.5
 recoil_frequency = 1.5
 
+[node name="GunNode4" parent="Storage" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
+process_mode = 4
+actual_name = "Lee-Enfield"
+gun_type = "Rifle"
+gunscene = ExtResource("8_mvyft")
+damage = 110.0
+damagemin = 102.0
+firerate = 42.0
+fullauto = false
+accuracy = 300.0
+velocity = 300.0
+aimspeed = 3.0
+ammo = 10
+capacity = 10
+cam_recoil_power = 25.0
+gun_recoil_power = 0.7
+recoil_frequency = 1.2
+
 [node name="GunNode2" parent="Storage" unique_id=1408962625 instance=ExtResource("2_pjt0s")]
+process_mode = 4
 actual_name = "M1897"
+gun_type = "Shotgun"
 gunscene = ExtResource("5_kq7hj")
 damage = 180.0
 damagemin = 120.0
 firerate = 165.0
-accuracy = 15.0
+accuracy = 30.0
 pellets = 8
 velocity = 120.0
 ammo_type = "12 Gauge"
@@ -146,6 +155,10 @@ max_polyphony = 5
 
 [node name="Voiceline" type="AudioStreamPlayer3D" parent="." unique_id=225986921]
 stream = ExtResource("14_2daya")
+
+[node name="humanoid" parent="." unique_id=1998356064 instance=ExtResource("14_mvyft")]
+transform = Transform3D(-0.275, 0, -4.1523847e-08, 0, 0.275, 0, 4.1523847e-08, 0, -0.275, 0, 0.10000001, 0)
+visible = false
 
 [connection signal="say" from="." to="." method="_on_voiceline_trigger"]
 [connection signal="child_entered_tree" from="Storage" to="." method="_on_storage_child_entered"]

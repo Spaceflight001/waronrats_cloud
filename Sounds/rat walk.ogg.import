@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c1nkho3x68dr2"
+path="res://.godot/imported/rat walk.ogg-9d587318786d7f52e2c57e2fa6bd5084.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/rat walk.ogg"
+dest_files=["res://.godot/imported/rat walk.ogg-9d587318786d7f52e2c57e2fa6bd5084.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

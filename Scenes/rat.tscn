@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://cjagx7f87hp60" path="res://Sounds/pursuit_rat.wav" id="7_8jfyp"]
 [ext_resource type="PackedScene" uid="uid://32k2nnwkik5m" path="res://Models/best_rat.tscn" id="8_7rj3b"]
 [ext_resource type="Script" uid="uid://e2m8c7mafkdm" path="res://Scenes/fire_effect.gd" id="9_bvcoi"]
+[ext_resource type="AudioStream" uid="uid://c1nkho3x68dr2" path="res://Sounds/rat walk.ogg" id="10_7i10j"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pmwci"]
 resource_local_to_scene = true
@@ -17,8 +18,6 @@ friction = 0.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_pmwci"]
 resource_local_to_scene = true
 size = Vector3(1, 1.3000001, 1.4)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_bvcoi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ja7ka"]
 size = Vector3(0.6, 0.5, 0.5)
@@ -94,6 +93,7 @@ script = ExtResource("1_qb8n1")
 
 [node name="CollisionRay" type="RayCast3D" parent="." unique_id=852237630]
 target_position = Vector3(0, -0.6, 0)
+collision_mask = 6
 hit_from_inside = true
 
 [node name="JumpRaycast" type="RayCast3D" parent="." unique_id=201819909]
@@ -107,22 +107,10 @@ shape = SubResource("BoxShape3D_pmwci")
 
 [node name="Sizer" type="Node3D" parent="." unique_id=1126142684]
 
-[node name="ParryArea" type="Area3D" parent="." unique_id=864704403]
-visible = false
-collision_layer = 0
-collision_mask = 0
-collision_priority = 10.0
-input_ray_pickable = false
-priority = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ParryArea" unique_id=1749317741]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.70000005, -2.3000002)
-shape = SubResource("SphereShape3D_bvcoi")
-disabled = true
-
 [node name="ParrySound" type="AudioStreamPlayer3D" parent="." unique_id=936101028]
 stream = ExtResource("2_bvcoi")
-max_distance = 30.0
+volume_db = 2.0
+max_distance = 40.0
 max_polyphony = 50
 
 [node name="BiteSound" type="AudioStreamPlayer3D" parent="." unique_id=338070134]
@@ -161,7 +149,7 @@ bus = &"ReverbBus"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35000002, -0.75)
 shape = SubResource("BoxShape3D_ja7ka")
 
-[node name="rat_legged" parent="." unique_id=1954404802 instance=ExtResource("8_7rj3b")]
+[node name="rat_legged" parent="." unique_id=1336016927 instance=ExtResource("8_7rj3b")]
 transform = Transform3D(-0.3, 0, 4.5298744e-08, 0, 0.3, 0, -4.5298744e-08, 0, -0.3, 0, 0.2, 0.1)
 
 [node name="PlayerDetector" type="RayCast3D" parent="." unique_id=355559157]
@@ -175,6 +163,18 @@ process_material = SubResource("ParticleProcessMaterial_7i10j")
 draw_pass_1 = SubResource("QuadMesh_h2c06")
 script = ExtResource("9_bvcoi")
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1194998034]
+[node name="RatWalk" type="AudioStreamPlayer3D" parent="." unique_id=945480642]
+stream = ExtResource("10_7i10j")
+max_distance = 30.0
 
-[connection signal="body_entered" from="ParryArea" to="." method="_on_parry_area_body_entered"]
+[node name="VisibleNotifier" type="VisibleOnScreenNotifier3D" parent="." unique_id=1959639714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000002, 0.70000005)
+aabb = AABB(-0.7, -0.6, -1.8000001, 1.4, 1.2, 3.6000001)
+
+[node name="ThrowPreview" type="RayCast3D" parent="." unique_id=1140980881]
+visible = false
+debug_shape_custom_color = Color(0, 1, 1, 1)
+debug_shape_thickness = 5
+
+[connection signal="screen_entered" from="VisibleNotifier" to="." method="_on_visible_notifier_screen_entered"]
+[connection signal="screen_exited" from="VisibleNotifier" to="." method="_on_visible_notifier_screen_exited"]

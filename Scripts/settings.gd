@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@onready var main = get_tree().root.get_child(0)
+@onready var main:Node = get_tree().root.get_child(0)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("escape"):

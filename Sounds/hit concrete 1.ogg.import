@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dofrckr30emny"
+path="res://.godot/imported/hit concrete 1.ogg-fb784185aa7143e315ac51d5f3ceaf6e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/hit concrete 1.ogg"
+dest_files=["res://.godot/imported/hit concrete 1.ogg-fb784185aa7143e315ac51d5f3ceaf6e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

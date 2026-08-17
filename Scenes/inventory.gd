@@ -24,6 +24,8 @@ func add_stat(stat: String):
 	button.text = stat.capitalize()
 	button.name = stat.capitalize()
 	button.get_node("Text2").text = str($SubViewport/Preview.get(stat))
+	if $SubViewport/Preview.get(stat) is float:
+		button.get_node("Text2").text = str(snapped($SubViewport/Preview.get(stat),0.1))
 	button.show()
 
 func att_button_click(att_name: String):

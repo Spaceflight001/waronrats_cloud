@@ -15,6 +15,8 @@ var character: CharacterBody3D
 @onready var objpool:Array = main.objpool
 
 @export var actual_name: String
+@export var gun_type: String
+
 @export var gunscene: PackedScene
 
 @export var damage: float
@@ -40,11 +42,12 @@ var trueacc: float = 45.0
 
 @export var bullet_mesh: PackedScene
 
-@export var melee_damage: float = 30.0
-@export var melee_cooldown: float = 0.35
+@export var melee_damage: float = 35.0
+@export var melee_cooldown: float = 0.8
 
 var camrotation: = Vector3.ZERO
 var camdiff: = Vector3.ZERO
+var reload_cancel:bool = false
 
 var swayosc: Vector2 = Vector2(0,1)
 
@@ -90,12 +93,16 @@ func _input(event: InputEvent) -> void:
 	
 	#reload logic
 	if event.is_action_pressed("reload"):
+		reload_cancel = false
 		if $GunAnimate/Gun/GunModel/AnimationPlayer.is_connected("animation_finished", anim_finished) == false:
 			$GunAnimate/Gun/GunModel/AnimationPlayer.animation_finished.connect(anim_finished)
 		if parent.name == "Character":
 			var ammotype = parent.ammo_counts[ammo_type]
 			var fillamount = capacity - ammo
 			if ammo < capacity and ammotype > 0:
+				
+				if not find_child("GunAnimate/Gun/GunModel/AnimationPlayer"):
+					anim_finished("Reload")
 				
 				if $AnimationPlayer.current_animation == "" and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
 					if $GunAnimate/Gun/GunModel/AnimationPlayer.has_animation("Reload"):
@@ -104,6 +111,7 @@ func _input(event: InputEvent) -> void:
 						$GunAnimate/Gun/GunModel/AnimationPlayer.play("StartReload")
 	
 	if event.is_action_pressed("fire"):
+		reload_cancel = true
 		firing = true
 		if gunmodel.has_node("StartSound") and parent.name == "Character":
 			$GunAnimate/Gun/GunModel/StartSound.play()
@@ -122,10 +130,11 @@ func _input(event: InputEvent) -> void:
 			
 			if lastmelee > melee_cooldown and  $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
 				lastmelee = 0
+				lastfire = -1 + firerate
 				animplayer.stop()
 				animplayer.play("Melee")
 				$SwingSound.play(0.1)
-				parent.camvel += Vector3(0.2,0.3,0)
+				parent.camvel += Vector3(0.4,0.6,0)
 				
 				var parts = main.get_children(true)
 				for part in parts:
@@ -134,7 +143,7 @@ func _input(event: InputEvent) -> void:
 					if part.name.begins_with("projectile"):
 						var dist = part.position.distance_to(global_position)
 						if dist < 20:
-							$ParrySound.play(0.1)
+							$ParrySound.play(0.13)
 							part.linear_velocity += (-parent.get_node("Camera3D").global_basis.z).normalized() * 25
 				
 				#melee rats
@@ -155,8 +164,8 @@ func _input(event: InputEvent) -> void:
 						collid.lastability = 0.0
 						
 						if collid.rattype == "Armored":
-							if collid.armor > 0:
-								collid.get_node("ArmorBreakSound").play()
+							#if collid.armor > 0:
+								#collid.get_node("ArmorBreakSound").play()
 							collid.armor = 0
 							collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
 							collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
@@ -202,7 +211,7 @@ func anim_finished(animname):
 			if ammo < capacity and ammotype > 0:
 				ammo += 1
 				character.ammo_counts[ammo_type] = ammotype - 1
-				if ammo < capacity:
+				if ammo < capacity and reload_cancel == false:
 					$GunAnimate/Gun/GunModel/AnimationPlayer.play("MidReload")
 				else:
 					$GunAnimate/Gun/GunModel/AnimationPlayer.play("FinishReload")
@@ -285,8 +294,8 @@ func fire():
 		parent.freq = recoil_frequency
 		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
 	$GunAnimate/Gun/Smoke.emitting = true
-	if $GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a < 0.6:
-		$GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a += 0.08 * pellets
+	if $GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a < 0.7:
+		$GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a += 0.2 * pellets
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -303,10 +312,12 @@ func _ready() -> void:
 		gscene.scale = Vector3.ONE * 0.19
 		gunmodel = gscene
 		
-		$GunAnimate/Gun/Origin.position = gscene.get_node("Origin").position
-		$GunAnimate/Gun/FlashLight.position = gscene.get_node("Origin").position
-		$GunAnimate/Gun/Smoke.position = gscene.get_node("Origin").position
-		aimposnode.position = gscene.get_node("AimPosition").position
+		var literalpos = gscene.get_node("Origin").global_position
+		
+		$GunAnimate/Gun/Origin.global_position = literalpos
+		$GunAnimate/Gun/FlashLight.global_position = literalpos
+		$GunAnimate/Gun/Smoke.global_position = literalpos
+		aimposnode.global_position = gscene.get_node("AimPosition").global_position
 		aimpos = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
 	
 	var ledge = pow((pow(accuracy, 2.0) + 1),0.5)
@@ -386,11 +397,11 @@ func _process(delta: float) -> void:
 		camrotation = parent.get_node("Camera3D").rotation
 		
 		#make gun move when camera move
-		recoilvel -= camdiff.x * 0.5
-		recoilvelh -= camdiff.y * 0.5
+		recoilvel -= camdiff.x * 4
+		recoilvelh -= camdiff.y * 4
 		
 		rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
-		#parent.camoff.y += deg_to_rad(randf_range(-crecoilpos * 100, crecoilpos * 100) / 100) * 10
+		#rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
 		
 		#handle sway
 		var input_dir := Input.get_vector("move_left","move_right", "move_forward", "move_backward")
@@ -415,8 +426,7 @@ func _process(delta: float) -> void:
 			else:
 				sway = move_toward(sway, 0.0, delta / 1.25)
 		
-		#var cam = parent.find_child("Camera3D")
-		#var diff = aimpos.distance_to(unaimpos)
+		#rotate camera when strafing
 		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
 			sprintoff *= 1-delta*6
 			var dist = gunanimate2.position.distance_to(aimpos)
@@ -426,7 +436,7 @@ func _process(delta: float) -> void:
 		charvely *= 1-delta*3
 		
 		#make the gun sway
-		var horvel = Vector3(parent.velocity.x,0,parent.velocity.z) / 4
+		var horvel = Vector3(parent.velocity.x,0,parent.velocity.z) / 3.3
 		swayosc = swayosc.rotated(deg_to_rad(delta* 2 + 360.0 * delta * horvel.length()))
 		gunoff.y = swayosc.x * walksway
 	else:
@@ -472,6 +482,8 @@ func _on_stat_change(stat: String, value, operation: String) -> void:
 		#change stat in inventory
 		var scontainer = main.get_node("Inventory/Panel/StatList/VSplitContainer")
 		print(stat.capitalize())
-		print(scontainer.get_children())
 		if scontainer.has_node(stat.capitalize()):
+			print(" it has node ")
 			scontainer.get_node(stat.capitalize()).get_node("Text2").text = str(get(stat))
+			if get(stat) is float:
+				scontainer.get_node(stat.capitalize()).get_node("Text2").text = str(snapped(get(stat),0.1))
