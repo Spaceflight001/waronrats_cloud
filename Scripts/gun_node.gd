@@ -5,14 +5,12 @@ signal stat_change
 
 #key nodes
 @onready var main: Node = get_tree().root.get_child(0)
+@onready var objpool:Array = main.objpool
 var character: CharacterBody3D
 @onready var gunanimate2: Node = $GunAnimate/Gun
 @onready var gunmodel:Node3D = $GunAnimate/Gun/GunModel
 @onready var aimposnode:Marker3D = $GunAnimate/Gun/AimPosition
 @onready var animplayer:AnimationPlayer = $AnimationPlayer
-
-
-@onready var objpool:Array = main.objpool
 
 @export var actual_name: String
 @export var gun_type: String
@@ -77,15 +75,24 @@ var recoilpos:float = 0.0
 var recoilposh:float = 0.0
 @export var recoilvelh:float = 0.0
 
+#forward/backward gun recoil spring
+var recoilposz: float = 0.0
+@export var recoilvelz:float = 0.0
+
+#gun rotational spring
+var rotrecoilpos: Vector3 = Vector3()
+var rotrecoilvel: Vector3 = Vector3()
+
 #camera recoil spring
 var crecoilpos:Vector3 = Vector3()
 var crecoilvel:Vector3 = Vector3()
 
 var noise:FastNoiseLite = FastNoiseLite.new()
+var swaynoise:FastNoiseLite = FastNoiseLite.new()
 
-@onready var unaimpos = gunanimate2.position
-@onready var aimpos = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
-@onready var aimdist = unaimpos.distance_to(aimpos)
+@onready var unaimpos:Vector3 = gunanimate2.position
+@onready var aimpos:Vector3 = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
+@onready var aimdist:float = unaimpos.distance_to(aimpos)
 
 func _input(event: InputEvent) -> void:
 	
@@ -97,11 +104,13 @@ func _input(event: InputEvent) -> void:
 		if $GunAnimate/Gun/GunModel/AnimationPlayer.is_connected("animation_finished", anim_finished) == false:
 			$GunAnimate/Gun/GunModel/AnimationPlayer.animation_finished.connect(anim_finished)
 		if parent.name == "Character":
-			var ammotype = parent.ammo_counts[ammo_type]
-			var fillamount = capacity - ammo
+			var ammotype:int = parent.ammo_counts[ammo_type]
+			#var fillamount:int = capacity - ammo
 			if ammo < capacity and ammotype > 0:
 				
-				if not find_child("GunAnimate/Gun/GunModel/AnimationPlayer"):
+				if $GunAnimate/Gun/GunModel/AnimationPlayer.has_animation("Reload") or $GunAnimate/Gun/GunModel/AnimationPlayer.has_animation("MidReload"):
+					pass
+				else:
 					anim_finished("Reload")
 				
 				if $AnimationPlayer.current_animation == "" and $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
@@ -136,12 +145,12 @@ func _input(event: InputEvent) -> void:
 				$SwingSound.play(0.1)
 				parent.camvel += Vector3(0.4,0.6,0)
 				
-				var parts = main.get_children(true)
-				for part in parts:
+				var parts:Array[Node] = main.get_children(true)
+				for part:Node in parts:
 					
 					#parry projectiles
 					if part.name.begins_with("projectile"):
-						var dist = part.position.distance_to(global_position)
+						var dist:float = part.position.distance_to(global_position)
 						if dist < 20:
 							$ParrySound.play(0.13)
 							part.linear_velocity += (-parent.get_node("Camera3D").global_basis.z).normalized() * 25
@@ -149,33 +158,38 @@ func _input(event: InputEvent) -> void:
 				#melee rats
 				
 				
-				var dmg = melee_damage
+				var dmg:float = melee_damage
 				
-				var ray = get_node("../Camera3D/MeleeRaycast")
-				var collid = ray.get_collider()
+				var ray:RayCast3D = get_node("../Camera3D/MeleeRaycast")
+				var collid:Object = ray.get_collider()
 				if collid != null:
 					#if melee rat
 					if collid.name.begins_with("Rat"):
 						collid.health -= dmg
 						get_node("..").camshake += 1
 						main.feed.emit(str(dmg), Color(1,0.5,0.5))
-						var dir = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
+						var dir:Vector3 = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
 						collid.linear_velocity += dir
 						collid.lastability = 0.0
 						
-						if collid.rattype == "Armored":
-							#if collid.armor > 0:
+						#if rat is lunging, insta death
+						if collid.linear_velocity.length() > 20:
+							if collid.position.direction_to(character.position).dot(collid.linear_velocity.normalized()) > 0.5:
+								collid.health = 0
+						
+						#if collid.rattype == "Armored":
+							##if collid.armor > 0:
 								#collid.get_node("ArmorBreakSound").play()
-							collid.armor = 0
-							collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
-							collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
-							collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+							#collid.armor = 0
+							#collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
+							#collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
+							#collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
 					
 					#if melee plank barricade
 					if collid.name.begins_with("Plank"):
 						if collid.has_node("../Plank1") and collid.has_node("../Plank2"):
-							var plank1 = collid.get_node("../Plank1")
-							var plank2 = collid.get_node("../Plank2")
+							var plank1:Node = collid.get_node("../Plank1")
+							var plank2:Node = collid.get_node("../Plank2")
 							plank1.freeze = false
 							plank2.freeze = false
 							collid.get_node("../Plank1/BreakSound").play()
@@ -191,11 +205,11 @@ func _input(event: InputEvent) -> void:
 					if collid.has_node("Buildable"):
 						collid.health -= melee_damage
 
-func anim_finished(animname):
+func anim_finished(animname:StringName) -> void:
 	if character != null:
 		if animname == "Reload":
-			var ammotype = character.ammo_counts[ammo_type]
-			var fillamount = capacity - ammo
+			var ammotype:int = character.ammo_counts[ammo_type]
+			var fillamount:int = capacity - ammo
 			if ammotype >= fillamount:
 				character.ammo_counts[ammo_type] = ammotype - fillamount
 				ammo += fillamount
@@ -207,7 +221,7 @@ func anim_finished(animname):
 			$GunAnimate/Gun/GunModel/AnimationPlayer.play("MidReload")
 		
 		elif animname == "MidReload":
-			var ammotype = character.ammo_counts[ammo_type]
+			var ammotype:int = character.ammo_counts[ammo_type]
 			if ammo < capacity and ammotype > 0:
 				ammo += 1
 				character.ammo_counts[ammo_type] = ammotype - 1
@@ -218,18 +232,17 @@ func anim_finished(animname):
 			else:
 				$GunAnimate/Gun/GunModel/AnimationPlayer.play("FinishReload")
 
-func fire():
+func fire() -> void:
 	lastfire = 0.0
 	ammo -= 1
 	get_node("..").freq = recoil_frequency
-	print(aimspeed)
 	
 	var parent:Node = get_parent()
 	
 	#pellets
 	for pellet in pellets:
-		var bullet
-		var findbullet = objpool.find(bullet_mesh.instantiate())
+		var bullet: Node3D
+		var findbullet:int = objpool.find(bullet_mesh.instantiate())
 		
 		if findbullet == -1:
 			bullet = bullet_mesh.instantiate()
@@ -237,18 +250,18 @@ func fire():
 		else:
 			bullet = objpool[findbullet]
 			objpool.remove_at(findbullet)
-			bullet = objpool
+			#bullet = objpool
 		
-		# 1. Calculate the spread (adjust 5.0 to change max spread angle)
-		var spread_amount = deg_to_rad(trueacc)
-		var random_roll = randf() * TAU
-		var random_pitch = randf() * spread_amount
+		# 1. Calculate the spread (adjust to change max spread angle)
+		var spread_amount:float = deg_to_rad(trueacc)
+		var random_roll:float = randf() * TAU
+		var random_pitch:float = randf() * spread_amount
 		
 		# 2. Create the spread rotation
-		var spread_rot = Basis().rotated(Vector3.UP, random_roll) * Basis().rotated(Vector3.RIGHT, random_pitch)
+		var spread_rot:Basis = Basis().rotated(Vector3.UP, random_roll) * Basis().rotated(Vector3.RIGHT, random_pitch)
 		
 		# 3. Apply it to the gun's current global_basis
-		var spreaded = gunanimate2.global_basis * spread_rot
+		var spreaded:Basis = gunanimate2.global_basis.orthonormalized() * spread_rot
 		
 		# 4. Assign to bullet
 		bullet.get_node("Raycast").add_exception(parent)
@@ -276,21 +289,27 @@ func fire():
 	if fullauto == false:
 		reset = true
 	
+	$GunAnimate/Gun/GunModel/AnimationPlayer.stop()
 	$GunAnimate/Gun/GunModel/AnimationPlayer.play("Fire")
-	$GunAnimate/Gun/FlashLight.light_energy = 2
+	$GunAnimate/Gun/FlashLight.light_energy = 6
+	$GunAnimate/Gun/Flash.modulate.a = 1
 	
 	#apply recoil to gunmodel and camera
-	var recoilinc = -recoilpos
+	var recoilinc:float = 0
 	if Input.is_action_pressed("aim"):
 		recoilvel += (gun_recoil_power + recoilinc) * aim_recoil
-		recoilvelh += randf_range(-400,400)/4000 + recoilinc
-		gunanimate2.position.z += 0.02
+		recoilvelh += randf_range(-400,400)/1600 + recoilinc
+		recoilvelz -= gun_recoil_power*aim_recoil*2
+		rotrecoilvel.x += gun_recoil_power * aim_recoil
+		#gunanimate2.position.z += 0.02
 		parent.freq = recoil_frequency
 		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
 	else:
 		recoilvel += gun_recoil_power + recoilinc
-		recoilvelh += randf_range(-400,400)/2000 + recoilinc
-		gunanimate2.position.z += 0.04
+		recoilvelh += randf_range(-400,400)/800 + recoilinc
+		recoilvelz -= gun_recoil_power*2
+		rotrecoilvel.x += gun_recoil_power
+		#gunanimate2.position.z += 0.04
 		parent.freq = recoil_frequency
 		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
 	$GunAnimate/Gun/Smoke.emitting = true
@@ -303,8 +322,13 @@ func _ready() -> void:
 	noise.noise_type = FastNoiseLite.TYPE_PERLIN
 	noise.frequency = 0.9
 	
+	swaynoise.noise_type = FastNoiseLite.TYPE_PERLIN
+	swaynoise.frequency = 0.1
+	
+	
+	
 	if has_node("GunAnimate/Gun/GunModel") == false:
-		var gscene = gunscene.instantiate()
+		var gscene:Node3D = gunscene.instantiate()
 		get_node("GunAnimate/Gun").add_child(gscene, true)
 		gscene.name = "GunModel"
 		gscene.position = Vector3(0,-0.4,-0.2)
@@ -312,16 +336,17 @@ func _ready() -> void:
 		gscene.scale = Vector3.ONE * 0.19
 		gunmodel = gscene
 		
-		var literalpos = gscene.get_node("Origin").global_position
+		var literalpos:Vector3 = gscene.get_node("Origin").global_position
 		
 		$GunAnimate/Gun/Origin.global_position = literalpos
 		$GunAnimate/Gun/FlashLight.global_position = literalpos
 		$GunAnimate/Gun/Smoke.global_position = literalpos
+		$GunAnimate/Gun/Flash.global_position = literalpos
 		aimposnode.global_position = gscene.get_node("AimPosition").global_position
 		aimpos = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
 	
-	var ledge = pow((pow(accuracy, 2.0) + 1),0.5)
-	var cosangle = accuracy/ledge
+	var ledge:float = pow((pow(accuracy, 2.0) + 1),0.5)
+	var cosangle:float = accuracy/ledge
 	trueacc = rad_to_deg(acos(cosangle))
 
 
@@ -329,13 +354,18 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	#if find_child("GunAnimate/Gun/GunModel"):
 	var parent:Node = get_parent()
-
+	
 	lastfire += delta
 	lastmelee += delta
 	recoilpos += recoilvel * delta
 	recoilposh += recoilvelh * delta
+	recoilposz += recoilvelz * delta
+	rotrecoilpos += rotrecoilvel * delta
 	crecoilpos += crecoilvel * delta
-	sprintoff += sprintvel / 5
+	sprintoff += sprintvel * 12 * delta
+	
+	swaynoise.offset += Vector3(delta,0,0)
+	
 	if main.wave == 0 and ammo < capacity:
 		ammo = capacity
 	
@@ -356,10 +386,13 @@ func _process(delta: float) -> void:
 	
 	#release aim logic
 	if Input.is_action_pressed("aim") == false or parent.name != "Character" or $AnimationPlayer.current_animation != "":
-		var dist = gunanimate2.position.distance_to(unaimpos)
+		var dist:float = gunanimate2.position.distance_to(unaimpos)
 		gunanimate2.position = gunanimate2.position.move_toward(unaimpos, aimspeed * delta * dist)
 	
+	$GunAnimate/Gun/Flash.modulate.a -= 18*delta
 	if parent.name == "Character":
+		
+		
 		character = parent
 		main.get_node("Character/Camera3D").fov = 75 - unaimpos.distance_to(gunanimate2.position) * zoom
 		
@@ -388,7 +421,7 @@ func _process(delta: float) -> void:
 		
 				
 		#handle muzzle flash
-		$GunAnimate/Gun/FlashLight.light_energy = move_toward($GunAnimate/Gun/FlashLight.light_energy, 0, delta * 16)
+		$GunAnimate/Gun/FlashLight.light_energy = move_toward($GunAnimate/Gun/FlashLight.light_energy, 0, delta * 24)
 		
 		gunanimate2.rotation.y = 0.3 * sprintoff
 		gunanimate2.rotation.x = -PI/2 + 0.2 * sprintoff
@@ -401,6 +434,8 @@ func _process(delta: float) -> void:
 		recoilvelh -= camdiff.y * 4
 		
 		rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
+		$GunAnimate.position.z = -recoilposz
+		$GunAnimate/Gun.rotation = Vector3(deg_to_rad(-90),0,0) + rotrecoilpos
 		#rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
 		
 		#handle sway
@@ -415,12 +450,12 @@ func _process(delta: float) -> void:
 			else:
 				if parent.velocity.length_squared() / 5 < 4:
 					sway = move_toward(sway, 0.1, delta)
-					walksway = move_toward(walksway, 0.2, delta * 2)
+					walksway = move_toward(walksway, 0.2, delta)
 				else:
 					sway = move_toward(sway, 0.1, delta * 0.5)
-					walksway = move_toward(walksway, 0.2, delta * 0.5)
+					walksway = move_toward(walksway, 0.2, delta * 0.25)
 		else:
-			walksway = move_toward(walksway, 0, delta / 4)
+			walksway = move_toward(walksway, 0, delta / 5)
 			if Input.is_action_pressed("aim"):
 				sway = move_toward(sway, 0.0, delta)
 			else:
@@ -429,33 +464,46 @@ func _process(delta: float) -> void:
 		#rotate camera when strafing
 		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
 			sprintoff *= 1-delta*6
-			var dist = gunanimate2.position.distance_to(aimpos)
+			var dist:float = gunanimate2.position.distance_to(aimpos)
 			gunanimate2.position = gunanimate2.position.move_toward(aimpos, aimspeed * delta * dist)
+		else:
+			
+			#make gun sway when not aiming
+			recoilvel += (swaynoise.get_noise_1d(0)-0.5)*0.1
+			recoilvelh += (swaynoise.get_noise_1d(20)-0.5)*0.1
 		
 		charvely += clampf(parent.velocity.y * delta * 0.1, -30, 20)
 		charvely *= 1-delta*3
 		
 		#make the gun sway
-		var horvel = Vector3(parent.velocity.x,0,parent.velocity.z) / 3.3
+		var horvel:Vector3 = Vector3(parent.velocity.x,0,parent.velocity.z) / 3.3
 		swayosc = swayosc.rotated(deg_to_rad(delta* 2 + 360.0 * delta * horvel.length()))
 		gunoff.y = swayosc.x * walksway
 	else:
 		pass
 	
 	#recoil springs
-	var recoilinc = -recoilpos * recoil_frequency
+	var recoilinc:float = -recoilpos * recoil_frequency
 	recoilvel += recoilinc
-	recoilvel *= 1-delta*5
+	recoilvel *= 1-delta*7
 	
-	var recoilinch = -recoilposh * recoil_frequency
+	var recoilinch:float = -recoilposh * recoil_frequency
 	recoilvelh += recoilinch
-	recoilvelh *= 1-delta*5
+	recoilvelh *= 1-delta*8
 	
-	var crecoilinc = -crecoilpos * recoil_frequency
+	var recoilincz:float = -recoilposz * recoil_frequency
+	recoilvelz += recoilincz
+	recoilvelz *= 1-delta*5
+	
+	var rotrecoilinc:Vector3 = -rotrecoilpos * (recoil_frequency / 2)
+	rotrecoilvel += rotrecoilinc
+	rotrecoilvel *= 1-delta*8
+	
+	var crecoilinc:Vector3 = -crecoilpos * recoil_frequency
 	crecoilvel += crecoilinc
-	crecoilvel *= 1-delta*5
+	crecoilvel *= 1-delta*7
 		
-	var sprintinc = -sprintoff * 0.03
+	var sprintinc:float = -sprintoff * 0.03
 	sprintvel += sprintinc
 	sprintvel *= 1-delta*3
 	sprintoff *= 1-delta*2
@@ -464,12 +512,12 @@ func _process(delta: float) -> void:
 		
 
 
-func _on_stat_change(stat: String, value, operation: String) -> void:
+func _on_stat_change(stat: String, value: Variant, operation: String) -> void:
 	if stat == "Origin":
 		position = value
 	else:
 		if value is float:
-			var stat_value = get(stat)
+			var stat_value:Variant = get(stat)
 			if operation == "+":
 				set(stat, stat_value + value)
 			elif operation == "*":
@@ -480,10 +528,8 @@ func _on_stat_change(stat: String, value, operation: String) -> void:
 			set(stat, value)
 		
 		#change stat in inventory
-		var scontainer = main.get_node("Inventory/Panel/StatList/VSplitContainer")
-		print(stat.capitalize())
+		var scontainer:Control = main.get_node("Inventory/Panel/StatList/VSplitContainer")
 		if scontainer.has_node(stat.capitalize()):
-			print(" it has node ")
 			scontainer.get_node(stat.capitalize()).get_node("Text2").text = str(get(stat))
 			if get(stat) is float:
 				scontainer.get_node(stat.capitalize()).get_node("Text2").text = str(snapped(get(stat),0.1))

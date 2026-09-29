@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://cjddc6sgp6rad"]
 
 [ext_resource type="PackedScene" uid="uid://4q5pam2jpuu7" path="res://Models/tommy.glb" id="1_80ms8"]
-[ext_resource type="AudioStream" uid="uid://cvxjvl70it2gu" path="res://Sounds/gun_shot_1.mp3" id="2_5uq7o"]
 [ext_resource type="Script" uid="uid://c0hj4go6oit77" path="res://Scripts/AttachmentScripts/Thompson.gd" id="2_r0my8"]
+[ext_resource type="AudioStream" uid="uid://c4ncoagotu2b6" path="res://Sounds/45 acp.ogg" id="3_r0my8"]
 
 [node name="Thompson" unique_id=2089200744 instance=ExtResource("1_80ms8")]
 script = ExtResource("2_r0my8")
 
-[node name="LeftArm" parent="Receiver" parent_id_path=PackedInt32Array(788605345) index="5" unique_id=873746862]
-transform = Transform3D(-0.07156782, 0.7728354, -0.51259935, -0.99597573, -0.025839783, 0.076170996, 0.053947914, 0.5482018, 0.7262347, 2.7290606, -0.92675436, -0.08757566)
+[node name="Bolt" parent="Receiver" parent_id_path=PackedInt32Array(245915963) index="1" unique_id=307282676]
+transform = Transform3D(0.12040168, 0, 0, 0, 0.12040168, 0, 0, 0, 0.10033473, -0.627739, 0.0973807, -0.0018310193)
 
-[node name="Magazine" parent="Receiver" parent_id_path=PackedInt32Array(788605345) index="6" unique_id=613588171]
+[node name="LeftArm" parent="Receiver" parent_id_path=PackedInt32Array(245915963) index="5" unique_id=67002491]
+transform = Transform3D(-0.067845814, 0.78699076, -0.5340759, -0.9441771, -0.026313178, 0.07936242, 0.05114217, 0.55824244, 0.7566624, 2.7290606, -0.92675436, -0.08757565)
+
+[node name="Magazine" parent="Receiver" parent_id_path=PackedInt32Array(245915963) index="6" unique_id=762886850]
 transform = Transform3D(3.199289e-07, 0.23644519, 0, -1.0191529, 7.422404e-08, 0, 0, 0, 0.84929407, 1.0339231, -0.9908493, -0.0018310213)
 
 [node name="CasingSpawn" type="Marker3D" parent="." index="3" unique_id=760764951]
@@ -24,7 +27,7 @@ transform = Transform3D(-4.371139e-08, -1, -4.3711367e-08, 1, -4.3711385e-08, -4
 gizmo_extents = 0.0
 
 [node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="6" unique_id=1673439574]
-stream = ExtResource("2_5uq7o")
+stream = ExtResource("3_r0my8")
 volume_db = -10.0
 max_polyphony = 100
 

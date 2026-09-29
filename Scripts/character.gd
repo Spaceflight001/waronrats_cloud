@@ -2,15 +2,17 @@ extends CharacterBody3D
 
 var camrot: Vector3 = Vector3(0,0,0)
 
+var has_said: Array[String] = []
+
 @warning_ignore("unused_signal")
 signal say
-@onready var tween = create_tween()
+@onready var tween: = create_tween()
 
 #references
-@onready var main = get_parent()
-@onready var backpack = $Backpack
-@onready var footsteps = $Footsteps
-@onready var camera = $Camera3D
+@onready var main:Node = get_parent()
+@onready var backpack:Node3D = $Backpack
+@onready var footsteps: = $Footsteps
+@onready var camera: = $Camera3D
 
 
 @export var health: float = 100.0
@@ -22,14 +24,18 @@ var lastequip:float = 0.0
 var lastjump:float = 0.0
 var lastmelee:float = 0.0
 
+var tinnitus_level: float = 0.0
+
+@export var knocked: bool = false
+
 #camera shake variables
 @export var camshake: float = 0.0
 var sprintbob := FastNoiseLite.new()
 var bobpos := 0.0
 var camshakeoff: Vector3 = Vector3.ZERO
 
-var camlookdown = false
-var targcamrotx = 0
+var camlookdown: bool = false
+var targcamrotx: float = 0
 #firearm recoil camera spring
 @export var camvel: Vector3 = Vector3(0,0,0)
 @export var freq: float = 1.5
@@ -75,18 +81,18 @@ var recoilmax: float = 40.0
 
 var sensitivity: float = 1.0
 
-var unaimpos = Vector3(0.3,-0.3,-0.9)
-@onready var aimpos = Vector3(0,0,0)
+var unaimpos:Vector3 = Vector3(0.3,-0.3,-0.9)
+@onready var aimpos:Vector3 = Vector3(0,0,0)
 
 #camera recoil function
-func fire():
+func fire() -> void:
 	camoff.x = randf_range(-10,10)/500
 	camoff.y = randf_range(-10,10)/500
 	camrot.x += deg_to_rad(0.2)
 
-func unequip():
+func unequip() -> void:
 	if has_node("GunNode"):
-		var stool = $GunNode
+		var stool:Node3D = $GunNode
 		stool.reparent(backpack, false)
 		backpack.move_child(stool, currtoolindex)
 		stool.name = currtoolname
@@ -95,12 +101,12 @@ func unequip():
 		if stool.has_node("GunAnimate/Gun/GunModel/StreamSound"):
 			stool.get_node("GunAnimate/Gun/GunModel/StreamSound").playing = false
 
-func equip(index):
+func equip(index: int) -> void:
 	if main.get_node("Inventory/Panel").visible == false:
 		if has_node("GunNode"):
 			if currtoolindex == index:
 				#stool = store tool / tool to be stored
-				var stool = $GunNode
+				var stool: Node3D = $GunNode
 				stool.reparent(backpack, false)
 				backpack.move_child(stool, currtoolindex)
 				stool.name = currtoolname
@@ -111,7 +117,7 @@ func equip(index):
 					stool.get_node("GunAnimate/Gun/GunModel/StreamSound").playing = false
 			else:
 				#stool = store tool / tool to be stored
-				var stool = $GunNode
+				var stool:Node3D = $GunNode
 				stool.reparent(backpack, false)
 				backpack.move_child(stool, currtoolindex)
 				stool.name = currtoolname
@@ -122,7 +128,7 @@ func equip(index):
 				
 				#if the slot has a tool:
 				if backpack.get_child(index) and backpack.get_child(index).name != "None":
-					var tool = backpack.get_child(index)
+					var tool:Node3D = backpack.get_child(index)
 					tool.reparent(self, false)
 					currtoolname = tool.name
 					tool.name = "GunNode"
@@ -143,7 +149,7 @@ func equip(index):
 		else:
 			#if the slot has a tool:
 			if backpack.get_child(index) and backpack.get_child(index).name != "None":
-				var tool = backpack.get_child(index)
+				var tool:Node3D = backpack.get_child(index)
 				tool.reparent(self, false)
 				currtoolname = tool.name
 				tool.name = "GunNode"
@@ -174,7 +180,7 @@ func _input(event: InputEvent) -> void:
 			else:
 				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"])
 				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"])
-			movcamvel.z += event.relative.x * 0.0004
+			movcamvel.z += event.relative.x * 0.0001
 			camrot.x = clampf(camrot.x, deg_to_rad(-85.0),deg_to_rad(85.0))
 			
 			#sway helmet torch
@@ -192,17 +198,17 @@ func _input(event: InputEvent) -> void:
 			camvel += Vector3(0.2,0,0)
 			var miss: bool = true
 			
-			var rotdir = randi_range(0,1)
+			var rotdir: int = randi_range(0,1)
 			if rotdir == 0:
 				rotdir = -1
 			camvel.z += rotdir * 0.5
 			
-			var parts = main.get_children(true)
+			var parts:Array[Node] = main.get_children(true)
 			for part in parts:
 				
 				#parry projectiles
 				if part.name.begins_with("projectile"):
-					var dist = part.position.distance_to(global_position)
+					var dist:float = part.position.distance_to(global_position)
 					if dist < 20:
 						$FistSound.play(0.1)
 						part.linear_velocity += (-get_node("Camera3D").global_basis.z).normalized() * 25
@@ -213,10 +219,10 @@ func _input(event: InputEvent) -> void:
 				meleedmg = 20.0
 			else:
 				meleedmg = 15.0
-			var dmg = meleedmg
+			var dmg: float = meleedmg
 			
-			var ray = get_node("Camera3D/MeleeRaycast")
-			var collid = ray.get_collider()
+			var ray:RayCast3D = get_node("Camera3D/MeleeRaycast")
+			var collid:Object = ray.get_collider()
 			if collid != null:
 				#if melee rat
 				if collid.name.begins_with("Rat"):
@@ -225,7 +231,7 @@ func _input(event: InputEvent) -> void:
 					collid.health -= dmg
 					camshake += 1
 					main.feed.emit(str(dmg), Color(1,0.5,0.5))
-					var dir = (collid.position - get_node("Camera3D").global_position).normalized() * 8
+					var dir:Vector3 = (collid.position - get_node("Camera3D").global_position).normalized() * 8
 					collid.linear_velocity += dir
 					collid.lastability = 0.0
 					
@@ -240,8 +246,8 @@ func _input(event: InputEvent) -> void:
 				#if melee plank barricade
 				if collid.name.begins_with("Plank"):
 					if collid.has_node("../Plank1") and collid.has_node("../Plank2"):
-						var plank1 = collid.get_node("../Plank1")
-						var plank2 = collid.get_node("../Plank2")
+						var plank1:Node = collid.get_node("../Plank1")
+						var plank2:Node = collid.get_node("../Plank2")
 						plank1.freeze = false
 						plank2.freeze = false
 						collid.get_node("../Plank1/BreakSound").play()
@@ -314,19 +320,28 @@ func _ready() -> void:
 	sprintbob.frequency = 1.2
 
 func _physics_process(delta: float) -> void:
+	main.threat_meter = move_toward(main.threat_meter, 0, delta)
+	
 	bobpos += delta
 	aimtime += delta
 	lastequip += delta
 	lastjump += delta
 	lastmelee += delta
 	
+	var threat_bonus:float = clampf(1.0 + main.threat_meter/180,1,2)
+	
+	move_and_collide(linear_velocity * delta)
+	
 	#helmet torch sway
 	camera.get_node("SpotLight3D").rotation *= 0.85-delta
 	
-	#reduce light energy over time
-	#var spotlight = $Camera3D/SpotLight3D
-	#if spotlight.light_energy > 0:
-		#spotlight.light_energy = move_toward(spotlight.light_energy,0,delta * 400)
+	#handle knocking
+	if knocked == true:
+		camera.position.y = move_toward(camera.position.y, -0.6, delta*5)
+		if has_node("GunNode"):
+			unequip()
+	#else:
+		#camera.position.y = 0.5
 
 	#handle camera
 	camoff += camvel * delta
@@ -340,12 +355,14 @@ func _physics_process(delta: float) -> void:
 	
 	#if camlookdown is true, turn the camera down
 	if camlookdown == true:
-		var t = deg_to_rad(-80) - camrot.x
+		main.get_node("Inventory").show()
+		var t:float = deg_to_rad(-80) - camrot.x
 		targcamrotx = move_toward(targcamrotx, t, delta * 3 * abs(targcamrotx - t))
 		main.get_node("Inventory/Background").modulate.a = move_toward(main.get_node("Inventory/Background").modulate.a, 1, delta*5)
 		if main.get_node("Inventory/Panel").visible == false:
 			main.get_node("Inventory/Panel").visible = true
 	else:
+		main.get_node("Inventory").hide()
 		targcamrotx = move_toward(targcamrotx, 0, delta * 4 * abs(targcamrotx))
 		main.get_node("Inventory/Background").modulate.a = move_toward(main.get_node("Inventory/Background").modulate.a, 0, delta*5)
 		if main.get_node("Inventory/Panel").visible == true:
@@ -354,9 +371,9 @@ func _physics_process(delta: float) -> void:
 	
 	#shake the camera
 	camshake *= 1-delta*6
-	var shakex = deg_to_rad(randf_range(-camshake, camshake))
-	var shakey = deg_to_rad(randf_range(-camshake, camshake))
-	var shakez = deg_to_rad(randf_range(-camshake, camshake))
+	var shakex:float = deg_to_rad(randf_range(-camshake, camshake))
+	var shakey:float = deg_to_rad(randf_range(-camshake, camshake))
+	var shakez:float = deg_to_rad(randf_range(-camshake, camshake))
 	camshakeoff = Vector3(shakex, shakey, shakez)
 	
 	#gun collision
@@ -365,14 +382,20 @@ func _physics_process(delta: float) -> void:
 		#if $Camera3D.global_position.distance_to(point) < 2:
 			#if has_node("GunNode") and $GunNode.has_node("GunAnimate"):
 				#$GunNode.sprintvel += 0.1
+	if health < 50:
+		if has_said.has("Medic") == false and $Voiceline.playing == false:
+			has_said.append("Medic")
+			say.emit("Medic")
 	
 	
 	#add gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 2
+		linear_velocity *= 0.99
 	else:
 		velocity.y = 0.0
 		walljump = 1
+		linear_velocity *= 0.9
 	
 	#if player falls, reset
 	if position.y < -100:
@@ -382,10 +405,20 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_pressed("jump") and lastjump > 0.3 and camlookdown == false:
 		if is_on_floor():
+			
 			if axis_lock_linear_y == false:
-				lastjump = 0
-				velocity.y += jump_vel
-				$JumpSound.play(0.2)
+				#jump or get up
+				
+				if knocked == false:
+					lastjump = 0
+					velocity.y += jump_vel
+					$JumpSound.play(0.2)
+				else:
+					lastjump = -1
+					knocked = false
+					movcamvel.x -= 5.0
+					create_tween().tween_property(camera, "position", Vector3(0,0.5,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+					
 		elif is_on_wall() and walljump > 0:
 			if axis_lock_linear_y == false:
 				lastjump = 0
@@ -395,19 +428,19 @@ func _physics_process(delta: float) -> void:
 	
 	# handle sprinting
 	if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
-		movcamvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.02
-		footsteps.pitch_scale = 1.5*speedmult
+		movcamvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.005
+		footsteps.pitch_scale = 1.7*speedmult*threat_bonus
 		if Input.is_action_pressed("fire") == false:
-			if speed < 10 * speedmult:
+			if speed < 8 * speedmult * threat_bonus:
 				speed += accel * delta
-			elif speed != 10 * speedmult:
-				speed = 10*speedmult
+			elif speed != 8 * speedmult * threat_bonus:
+				speed = 8*speedmult * threat_bonus
 	else:
-		footsteps.pitch_scale = 1.2*speedmult
-		if speed > 3*speedmult:
+		footsteps.pitch_scale = 1.3*speedmult*threat_bonus
+		if speed > 4*speedmult*threat_bonus:
 			speed -= accel * delta
-		elif speed != 3*speedmult:
-			speed = 3*speedmult
+		elif speed != 4*speedmult*threat_bonus:
+			speed = 4*speedmult*threat_bonus
 	
 	#handle aiming
 	if Input.is_action_pressed("aim"):
@@ -419,16 +452,23 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("move_left","move_right", "move_forward", "move_backward").rotated(-$Camera3D.global_rotation.y)
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction and camlookdown == false:
+	
+	
+	if direction and camlookdown == false and knocked == false:
 		if footsteps.playing == false:
 			footsteps.playing = true
 		velocity.x += direction.x * accel * delta * speedmult
 		velocity.z += direction.z * accel * delta * speedmult
 		if Vector3(velocity.x,0,velocity.z).length_squared() / 5 > speed*speedmult:
-			velocity.x -= velocity.x * 10 * delta
-			velocity.z -= velocity.z * 10 * delta
+			#velocity.x -= velocity.x * 5 * delta * speedmult
+			#velocity.z -= velocity.z * 5 * delta * speedmult
+			var chanvel:Vector3 = velocity
+			velocity.x = (chanvel.normalized() * speed*speedmult).x
+			velocity.z = (chanvel.normalized() * speed*speedmult).z
+			#velocity.x = velocity.x * 0.9
+			#velocity.z = velocity.z * 0.9
 		
-		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.02
+		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.01
 	else:
 		footsteps.playing = false
 		velocity.x -= velocity.x * (delta * accel * 0.25) * speedmult
@@ -438,11 +478,11 @@ func _physics_process(delta: float) -> void:
 		pass
 	
 	#camera recoil spring logic
-	var caminc = -camoff * freq
+	var caminc:Vector3 = -camoff * freq
 	camvel += caminc
 	camvel *= 1-delta*3
 	
-	var movcaminc = -movcamoff * 0.75
+	var movcaminc:Vector3 = -movcamoff * 0.75
 	movcamvel += movcaminc
 	movcamvel *= 1-delta*5
 	
@@ -470,7 +510,7 @@ func _physics_process(delta: float) -> void:
 		unequip()
 		#
 		#clear ammo
-		for ammo in ammo_counts:
+		for ammo:StringName in ammo_counts:
 			ammo_counts[ammo] = 0
 		#
 		#axis_lock_linear_y = true
@@ -488,6 +528,17 @@ func _physics_process(delta: float) -> void:
 	#health regen logic
 	#if health < 100:
 		#health += 1*delta
+	
+	#audio server
+	var aei:AudioEffectInstance = AudioServer.get_bus_effect_instance(1,0)
+	var level: float = aei.get_magnitude_for_frequency_range(0,10000).length()
+	
+	tinnitus_level += level
+	tinnitus_level *= 0.97
+	tinnitus_level = clampf(tinnitus_level, 0, 8)
+	AudioServer.get_bus_effect(1,1).cutoff_hz = clampf(20500.0 - tinnitus_level * 2000, 20500, 3000)
+	$Tinnitus.volume_db = -70 + tinnitus_level ** 1.7
+	
 
 #say voicelines
 func _on_voiceline_trigger(voiceline: String) -> void:
@@ -505,14 +556,14 @@ func _on_voiceline_trigger(voiceline: String) -> void:
 	
 	#hurt voicelines
 	if voiceline == "Hurt 1":
-		$Voiceline.stop()
-		$Voiceline.stream = load("res://Sounds/Voicelines/smithwack hurt 1.mp3")
-		$Voiceline.play()
+		if $Voiceline.playing == false:
+			$Voiceline.stream = load("res://Sounds/Voicelines/smithwack hurt 1.mp3")
+			$Voiceline.play()
 	
 	if voiceline == "Hurt 2":
-		$Voiceline.stop()
-		$Voiceline.stream = load("res://Sounds/Voicelines/smithwack hurt 2.ogg")
-		$Voiceline.play()
+		if $Voiceline.playing == false:
+			$Voiceline.stream = load("res://Sounds/Voicelines/smithwack hurt 2.ogg")
+			$Voiceline.play()
 	
 	if voiceline == "Foundtool 1":
 		$Voiceline.stop()
@@ -529,6 +580,17 @@ func _on_voiceline_trigger(voiceline: String) -> void:
 		sublabel.text = "SMITHWACK: Perfect!"
 		tween = create_tween()
 		await tween.tween_interval(0.8).finished
+		sublabel.text = ""
+	
+	if voiceline == "Medic":
+		$Voiceline.stop()
+		$Voiceline.stream = load("res://Sounds/Voicelines/smithwack call medic.ogg")
+		$Voiceline.play()
+		tween = create_tween()
+		await tween.tween_interval(0.1).finished
+		sublabel.text = "SMITHWACK: MEDIC!"
+		tween = create_tween()
+		await tween.tween_interval(0.9).finished
 		sublabel.text = ""
 
 

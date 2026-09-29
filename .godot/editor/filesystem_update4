@@ -1,4 +1,16 @@
-res://default_bus_layout.tres
+res://Scripts/gun_node.gd
 res://Scenes/character.tscn
 res://Textures/rat_skin.tres
+res://Textures/grass.tres
+res://Textures/brick_1.tres
+res://Textures/brick_2.tres
+res://Shaders/water_shader.gdshader
+res://Textures/brick_3.tres
 res://Textures/wooden_plank.tres
+res://settings.cfg
+res://Scripts/rat.gd
+res://Scenes/main.tscn
+res://Scenes/human.gd
+res://Scenes/audio_player.gd
+res://Scenes/melee_node.gd
+res://Scripts/main.gd

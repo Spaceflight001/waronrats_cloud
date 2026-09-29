@@ -29,6 +29,9 @@ func _ready() -> void:
 	if colors.has(keyname):
 		$Cube.material_override.albedo_color = colors[keyname]
 	ammo = amounts[keyname]
+	
+	await create_tween().tween_interval(8).finished
+	queue_free()
 
 func _on_body_entered(body: Node) -> void:
 	if body.name == "Character":

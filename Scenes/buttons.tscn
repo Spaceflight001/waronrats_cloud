@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kt75u1005gyj" path="res://Scripts/buttons.gd" id="1_pg40h"]
 [ext_resource type="Script" uid="uid://bcy6h43iqc5vq" path="res://Scripts/feed_label.gd" id="2_5sm3h"]
+[ext_resource type="FontFile" uid="uid://pd4bun0xxhou" path="res://Fonts/SpecialElite-Regular.ttf" id="3_m6m5g"]
 
 [sub_resource type="Gradient" id="Gradient_5sm3h"]
 offsets = PackedFloat32Array(0.5862069, 1)
@@ -33,25 +34,33 @@ outline_color = Color(0, 0, 0, 1)
 font_size = 30
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_2kh5i"]
+font_size = 50
+font_color = Color(1, 0.26000598, 0.2008352, 1)
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p1pc"]
 bg_color = Color(0, 0.7313913, 0.20906562, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5sm3h"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kxuq"]
+bg_color = Color(0.22376983, 0.22376983, 0.22376983, 0.43400002)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mti6b"]
+font_size = 30
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q21lg"]
 bg_color = Color(1, 1, 1, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_g606t"]
-font_size = 50
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6m5g"]
+bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixhct"]
-content_margin_left = 10.0
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ndr1n"]
-content_margin_left = 10.0
-bg_color = Color(1, 1, 1, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+line_spacing = 10.0
+font = ExtResource("3_m6m5g")
+font_size = 22
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc2ao"]
 bg_color = Color(1, 1, 1, 1)
@@ -62,6 +71,17 @@ font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_m6m5g"]
 font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixhct"]
+content_margin_left = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ndr1n"]
+content_margin_left = 10.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g606t"]
+font_size = 50
 
 [node name="Buttons" type="CanvasLayer" unique_id=1004121363]
 script = ExtResource("1_pg40h")
@@ -179,7 +199,6 @@ text = "100 / 100"
 label_settings = SubResource("LabelSettings_q21lg")
 
 [node name="WaveLabel" type="Label" parent="." unique_id=1637559068]
-visible = false
 offset_left = 472.0
 offset_right = 689.0
 offset_bottom = 69.0
@@ -187,6 +206,22 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_l2us2")
 text = "WAVE 1: 15.0"
 label_settings = SubResource("LabelSettings_q21lg")
+horizontal_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="." unique_id=1483361324]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -354.0
+offset_top = 68.0
+offset_right = 355.0
+offset_bottom = 232.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_l2us2")
+text = "A HORDE OF RATS IS COMING"
+label_settings = SubResource("LabelSettings_2kh5i")
 horizontal_alignment = 1
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=660882753]
@@ -225,6 +260,42 @@ allow_greater = true
 allow_lesser = true
 show_percentage = false
 
+[node name="ThreatBox" type="Panel" parent="." unique_id=961546408]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = -66.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4kxuq")
+
+[node name="ThreatLabel" type="Label" parent="ThreatBox" unique_id=1124377499]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -10.0
+offset_right = -5.0
+offset_bottom = 32.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "0"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="Label" type="Label" parent="ThreatBox" unique_id=187212721]
+layout_mode = 0
+offset_top = 15.0
+offset_right = 100.0
+offset_bottom = 38.0
+text = "Threat Level:"
+
 [node name="Crosshair" type="Panel" parent="." unique_id=1940948086]
 anchors_preset = 8
 anchor_left = 0.5
@@ -240,6 +311,111 @@ grow_vertical = 2
 scale = Vector2(0.1, 0.1)
 pivot_offset = Vector2(20, 20)
 theme_override_styles/panel = SubResource("StyleBoxFlat_q21lg")
+
+[node name="IntroScreen" type="Panel" parent="." unique_id=690267833]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_m6m5g")
+
+[node name="Label" type="Label" parent="IntroScreen" unique_id=367288722]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -242.0
+offset_right = 410.0
+offset_bottom = -41.0
+grow_vertical = 0
+text = "\"Out of the Blue\"
+
+28th September, 1938
+Birmingham, United Kingdom
+James Smithwack
+"
+label_settings = SubResource("LabelSettings_4kxuq")
+visible_characters_behavior = 1
+
+[node name="DeathPanel" type="Panel" parent="." unique_id=125501306]
+visible = false
+self_modulate = Color(2, 2, 2, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.5
+offset_top = -327.0
+offset_right = 577.5
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dc2ao")
+
+[node name="Label" type="Label" parent="DeathPanel" unique_id=1520608808]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -77.0
+offset_right = 180.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ARE DEAD"
+label_settings = SubResource("LabelSettings_3p1pc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathMessage" type="Label" parent="DeathPanel" unique_id=2124047406]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -36.0
+offset_right = 180.5
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ARE DEAD"
+label_settings = SubResource("LabelSettings_m6m5g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu2" type="Button" parent="DeathPanel" unique_id=1744910281]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 154.0
+offset_right = 125.0
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Return back to the main menu"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ixhct")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
+text = "MAIN MENU"
 
 [node name="PausePanel" type="Panel" parent="." unique_id=688667395]
 visible = false
@@ -336,82 +512,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
 text = "MAIN MENU"
 
-[node name="DeathPanel" type="Panel" parent="." unique_id=125501306]
-visible = false
-self_modulate = Color(2, 2, 2, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -577.5
-offset_top = -327.0
-offset_right = 577.5
-offset_bottom = 327.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_dc2ao")
-
-[node name="Label" type="Label" parent="DeathPanel" unique_id=1520608808]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -77.0
-offset_right = 180.5
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "YOU ARE DEAD"
-label_settings = SubResource("LabelSettings_3p1pc")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DeathMessage" type="Label" parent="DeathPanel" unique_id=2124047406]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -36.0
-offset_right = 180.5
-offset_bottom = 53.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "YOU ARE DEAD"
-label_settings = SubResource("LabelSettings_m6m5g")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MainMenu2" type="Button" parent="DeathPanel" unique_id=1744910281]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -125.0
-offset_top = 154.0
-offset_right = 125.0
-offset_bottom = 193.0
-grow_horizontal = 2
-grow_vertical = 2
-tooltip_text = "Return back to the main menu"
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_ixhct")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
-text = "MAIN MENU"
-
+[connection signal="button_down" from="DeathPanel/MainMenu2" to="." method="_on_main_menu_button_down"]
 [connection signal="button_down" from="PausePanel/Resume" to="." method="_on_resume_button_down"]
 [connection signal="button_down" from="PausePanel/Settings" to="." method="_on_settings_button_down"]
 [connection signal="button_down" from="PausePanel/MainMenu2" to="." method="_on_main_menu_button_down"]
-[connection signal="button_down" from="DeathPanel/MainMenu2" to="." method="_on_main_menu_button_down"]

@@ -33,7 +33,7 @@ capacity = 60
 cam_recoil_power = 6.0
 gun_recoil_power = 0.1
 aim_recoil = 0.7
-recoil_frequency = 0.25
+recoil_frequency = 0.8
 bullet_mesh = ExtResource("4_kskir")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1048026216]

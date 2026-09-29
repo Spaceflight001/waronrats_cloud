@@ -2,34 +2,53 @@
 
 [ext_resource type="PackedScene" uid="uid://bpqsm87mkdlnh" path="res://Models/lee enfield.glb" id="1_ff1j8"]
 [ext_resource type="AudioStream" uid="uid://bj8ecywkiqtxh" path="res://Sounds/lee enfield shoot.ogg" id="2_ff1j8"]
+[ext_resource type="Script" uid="uid://didclbi60vfxh" path="res://Scenes/Weapon Models/lee_enfield.gd" id="2_mvqio"]
+[ext_resource type="AudioStream" uid="uid://cxr2km7kx22fq" path="res://Sounds/Reloads/bolt cycle 1.ogg" id="4_2jcu8"]
 
 [node name="lee enfield" unique_id=2027478144 instance=ExtResource("1_ff1j8")]
+script = ExtResource("2_mvqio")
 
-[node name="Empty" parent="." index="0" unique_id=428114772]
+[node name="Empty" parent="." index="0" unique_id=1486713155]
 transform = Transform3D(2.5751555, 0, 0, 0, -3.0698249e-07, -2.5751555, 0, 2.5751555, -3.0698249e-07, 1.7702146, -1.5239863, -0.0013858788)
 
-[node name="Bolt" parent="Receiver" parent_id_path=PackedInt32Array(292642613) index="3" unique_id=1041639999]
-transform = Transform3D(1.699754e-07, 0.60604835, 0, -0.54146695, 1.9024856e-07, 0, 0, 0, 0.6042489, -11.089831, -0.17794223, 0.02856085)
+[node name="Bolt" parent="Receiver" parent_id_path=PackedInt32Array(487441099) index="3" unique_id=1092223679]
+transform = Transform3D(1.699754e-07, 0.60604835, 1.9129842e-11, -0.54146695, 1.9024856e-07, 5.241024e-18, -6.847532e-19, -1.918681e-11, 0.6042489, -11.089833, -0.17794201, 0.02856085)
 
-[node name="BoltBack" parent="Receiver" parent_id_path=PackedInt32Array(292642613) index="4" unique_id=58795484]
-transform = Transform3D(7.984571e-08, 0.44652954, 0, -0.44652954, 7.984571e-08, 0, 0, 0, 0.49830365, -11.987432, -0.17782633, 0.028560856)
+[node name="BoltBack" parent="Receiver" parent_id_path=PackedInt32Array(487441099) index="4" unique_id=1352466781]
+transform = Transform3D(7.984571e-08, 0.44652954, 0, -0.44652954, 7.984571e-08, 0, 0, 0, 0.49830365, -11.987431, -0.17782637, 0.028560854)
 
-[node name="RightArm" parent="Receiver" parent_id_path=PackedInt32Array(292642613) index="14" unique_id=853968244]
-transform = Transform3D(0.12132491, 3.234224, 2.1412551, -3.5947185, 0.7111802, -0.9531524, -1.129982, -1.9151638, 3.2620895, -10.906018, -4.187512, 0.3990801)
+[node name="Magazine" parent="Receiver" parent_id_path=PackedInt32Array(487441099) index="11" unique_id=1389738047]
+transform = Transform3D(0.71072894, -3.7252903e-09, 0, 3.7252903e-09, 0.71072894, 0, 0, 0, 0.65098464, -6.3589764, -3.6932988, -3.7252903e-09)
 
-[node name="Empty_001" parent="." index="2" unique_id=52657463]
+[node name="RightArm" parent="Receiver" parent_id_path=PackedInt32Array(487441099) index="14" unique_id=1528274]
+transform = Transform3D(0.18198639, 4.851335, 3.2118838, -5.392079, 1.0667696, -1.4297295, -1.6949735, -2.8727462, 4.893134, -10.906017, -4.1875114, 0.3990801)
+
+[node name="Empty_001" parent="." index="2" unique_id=2046448829]
 transform = Transform3D(2.459847, 0, 0, 0, -2.9323664e-07, -2.459847, 0, 2.459847, -2.9323664e-07, 1.7838345, 0.13256276, -0.0013858788)
 
-[node name="CasingSpawn" type="Marker3D" parent="." index="4" unique_id=2078080178]
+[node name="Attachments" type="Node3D" parent="." index="3" unique_id=1520523726]
+
+[node name="Stock" type="Node3D" parent="Attachments" index="0" unique_id=461744202]
+
+[node name="CasingSpawn" type="Marker3D" parent="." index="5" unique_id=2078080178]
 transform = Transform3D(1.0692, 0, 0, 0, -0.9674309, -0.5473791, 0, 0.9674309, -0.5473791, 1.587688, 0.8169924, 0.23868379)
 
-[node name="AimPosition" type="Marker3D" parent="." index="5" unique_id=2038616499]
+[node name="AimPosition" type="Marker3D" parent="." index="6" unique_id=2038616499]
 transform = Transform3D(-4.6736208e-08, -1.0691996, -4.154328e-08, 1.0691997, -4.673619e-08, -4.1543334e-08, 4.6736243e-08, -4.673622e-08, 0.95040005, -5.398591, 1.4327984, 0.0010837559)
 
-[node name="Origin" type="Marker3D" parent="." index="6" unique_id=436492773]
+[node name="Origin" type="Marker3D" parent="." index="7" unique_id=436492773]
 transform = Transform3D(-4.673622e-08, -1.0692, -4.1543284e-08, 1.0692, -4.673622e-08, -4.154335e-08, 4.6736265e-08, -4.6736265e-08, 0.95040005, 13.257525, 1.0172894, 0.0010836292)
 
-[node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=1841451138]
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="8" unique_id=1841451138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17612791, -0.03836763, 0.0010837559)
 stream = ExtResource("2_ff1j8")
+volume_db = 1.0
 max_polyphony = 100
+
+[node name="CycleSound" type="AudioStreamPlayer3D" parent="." index="9" unique_id=1200942974]
+stream = ExtResource("4_2jcu8")
+volume_db = -3.0
+max_db = 0.0
+pitch_scale = 0.9
+
+[connection signal="attachment_change" from="." to="." method="_on_attachment_change"]

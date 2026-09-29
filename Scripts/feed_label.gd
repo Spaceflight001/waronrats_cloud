@@ -10,8 +10,8 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+#func _process(delta: float) -> void:
+	#pass
 		#lifetime += delta
 	#if lifetime > 5:
 		#modulate.a -= 0.5*delta

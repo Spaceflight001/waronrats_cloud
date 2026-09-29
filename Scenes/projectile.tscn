@@ -52,6 +52,7 @@ volume_db = -1.0
 unit_size = 40.0
 max_db = 0.0
 max_distance = 300.0
+bus = &"Filter"
 
 [node name="mills bomb" parent="." unique_id=1303986835 instance=ExtResource("3_e1077")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)

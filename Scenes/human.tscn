@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bpxppe6a2j7j"]
+
+[ext_resource type="PackedScene" uid="uid://bthhtsej53jpc" path="res://Models/humanoid.glb" id="1_byrx8"]
+[ext_resource type="Script" uid="uid://sytxmyamwujh" path="res://Scenes/human.gd" id="1_j03jf"]
+[ext_resource type="PackedScene" uid="uid://bfld3bxx0xrcb" path="res://Scenes/bullet.tscn" id="2_073c6"]
+[ext_resource type="PackedScene" uid="uid://cjddc6sgp6rad" path="res://Scenes/Weapon Models/thompson.tscn" id="4_42mg8"]
+[ext_resource type="AudioStream" uid="uid://cd5goioimd28a" path="res://Sounds/45 acp.ogg" id="5_8atu2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+size = Vector3(1.8000001, 7.2000003, 1)
+
+[node name="Human" type="RigidBody3D" unique_id=568994589]
+process_mode = 1
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+linear_damp = 10.0
+angular_damp = 5.0
+script = ExtResource("1_j03jf")
+bullet_mesh = ExtResource("2_073c6")
+
+[node name="humanoid" parent="." unique_id=1998356064 instance=ExtResource("1_byrx8")]
+transform = Transform3D(-0.275, 0, 2.4041263e-08, 0, 0.275, 0, -2.4041263e-08, 0, -0.275, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=977870224]
+transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, -2.2351742e-08, -0.46750003, 0)
+shape = SubResource("BoxShape3D_4kxuq")
+
+[node name="NPCGunNode" type="Node3D" parent="." unique_id=1121095971]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, 0)
+
+[node name="Thompson" parent="NPCGunNode" unique_id=2089200744 instance=ExtResource("4_42mg8")]
+transform = Transform3D(-5.245365e-09, 0, 0.12, 0, 0.12, 0, -0.12, 0, -5.245365e-09, -2.2729924e-07, -0.1, -0.70000005)
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="NPCGunNode" unique_id=297088551]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.3, -0.40000004, -0.9)
+stream = ExtResource("5_8atu2")
+volume_db = 0.76
+max_db = 6.0
+max_distance = 200.0
+max_polyphony = 100
+bus = &"Filter"
+
+[node name="ScanRaycast" type="RayCast3D" parent="." unique_id=1620429586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+collision_mask = 7
+debug_shape_custom_color = Color(1, 1, 0, 1)
+
+[node name="NavigationAgent" type="NavigationAgent3D" parent="." unique_id=55039372]
+path_height_offset = -0.5
+path_metadata_flags = 0
+simplify_path = true
+avoidance_enabled = true

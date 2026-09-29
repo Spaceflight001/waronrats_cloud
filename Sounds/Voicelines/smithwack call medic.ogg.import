@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c62swix8vjwms"
+path="res://.godot/imported/smithwack call medic.ogg-d74c2c3631946d065ea631aca45a53e3.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Voicelines/smithwack call medic.ogg"
+dest_files=["res://.godot/imported/smithwack call medic.ogg-d74c2c3631946d065ea631aca45a53e3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drb6ugn7iudaa"]
 
 [ext_resource type="Script" uid="uid://c6bg4t72vv5dp" path="res://Scripts/explosion.gd" id="1_q7epf"]
+[ext_resource type="AudioStream" uid="uid://rkgg1rle0qsf" path="res://Sounds/freesound_community-hq-explosion-6288.mp3" id="2_a801j"]
 
 [sub_resource type="Gradient" id="Gradient_aayv4"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
@@ -139,3 +140,10 @@ light_color = Color(0.80377114, 0.6118227, 0.42217404, 1)
 light_energy = 0.0
 light_specular = 3.0
 omni_range = 12.0
+
+[node name="ExplodeSound" type="AudioStreamPlayer3D" parent="." unique_id=928361403]
+stream = ExtResource("2_a801j")
+volume_db = 3.0
+max_distance = 100.0
+max_polyphony = 50
+bus = &"Filter"

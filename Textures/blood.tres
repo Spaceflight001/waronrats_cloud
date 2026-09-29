@@ -4,3 +4,4 @@
 resource_local_to_scene = true
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
+albedo_color = Color(0.6122401, 0, 0.0025220031, 1)

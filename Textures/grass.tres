@@ -12,5 +12,8 @@ noise = SubResource("FastNoiseLite_robth")
 color_ramp = SubResource("Gradient_vddna")
 
 [resource]
-albedo_color = Color(0.13799098, 0.38569757, 0, 1)
+albedo_color = Color(0.19320738, 0.46337748, 0.1516619, 1)
 albedo_texture = SubResource("NoiseTexture2D_apeov")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

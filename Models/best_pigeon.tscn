@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://brl75uc5kwg3u"]
+
+[ext_resource type="PackedScene" uid="uid://gtjfntqok8f4" path="res://Models/pigeon.glb" id="1_oiqjv"]
+
+[node name="pigeon" unique_id=1067062282 instance=ExtResource("1_oiqjv")]
+
+[node name="Bone_001" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(631744583) index="0" unique_id=1580616520]
+transform = Transform3D(1, 0, 0, 0, 0.99672574, -0.08085684, 0, 0.08085684, 0.99672574, 0, 1.27173, 0.2830778)
+
+[node name="LookAt" type="LookAtModifier3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(631744583) index="2" unique_id=683290232]
+target_node = NodePath("../../../LTNode")
+bone_name = "Bone.001"
+bone = 1
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 3.1415927
+primary_damp_threshold = 0.5
+secondary_limit_angle = 3.1415927
+secondary_damp_threshold = 0.5
+
+[node name="LTNode" type="Node3D" parent="." index="2" unique_id=1327451057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 2.4)
+
+[node name="Wing_L" parent="." index="3" unique_id=1201342314]
+visible = false
+
+[node name="Wing_R" parent="." index="4" unique_id=2054019630]
+visible = false

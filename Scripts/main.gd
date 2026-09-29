@@ -1,12 +1,18 @@
 extends Node
 
+@warning_ignore("unused_signal")
 signal feed
+@warning_ignore("unused_signal")
 signal command
+
+
+# Load data from a file.
 
 #referecnes
 @onready var character: CharacterBody3D = $Character
 
 @export var Settings: Dictionary = {
+	"RenderResolution": 1.0,
 	"Shadows": false,
 	
 	"Sensitivity": 15,
@@ -19,58 +25,75 @@ signal command
 @export var objpool: Array = []
 @export var effpool: Array = []
 
+@export var threat_meter: float = 0.0
+
 var RatType: Array[String] = []
 
-@onready var rat = preload("res://Scenes/rat.tscn")
+@onready var rat:PackedScene = preload("res://Scenes/rat.tscn")
 
-func resize(object: Node, size: float):
+func resize(object: Node, size: float) -> void:
 	for part in object.get_children():
 		if part.is_class("Node3D"):
 			part.scale *= size
 			part.position *= size
 	#object.health *= size
 
-func spawn_specific(type: String, position: Vector3):
-	rats += 1
-	var ratclone:RigidBody3D = rat.instantiate()
-	add_child(ratclone, true)
-	ratclone.health = 100.0
-	ratclone.position = position
-	ratclone.rattype = type
-	
-	if type == "Thrower":
-		pass
-		#ratclone.get_node("rat_legged/Armature/Body/Pouch").visible = true
-	
-	if type == "Spring":
-		ratclone.get_node("rat_legged/Armature/Head").material_override = load("res://Textures/rat_skin_white.tres")
-		ratclone.get_node("rat_legged/Armature/Skeleton3D/Body").material_override = load("res://Textures/rat_skin_white.tres")
-	
-	if type == "Pursuit":
-		ratclone.get_node("PursuitSound").play()
-	
-	if type == "Tennis":
-		resize(ratclone, 1.5)
-		ratclone.health = 120
-		ratclone.get_node("rat_legged/Armature/Head/Helmet").visible = true
-	
-	if type == "Armored":
-		resize(ratclone, 2.0)
-		ratclone.armor = 0.75
-		ratclone.health = 200
-		ratclone.get_node("rat_legged/Armature/Head/HeadArmor").visible = true
-		ratclone.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = true
+func spawn_specific(type: String, position: Vector3) -> void:
+	if true:
+		rats += 1
+		var ratclone:RigidBody3D = rat.instantiate()
+		add_child(ratclone, true)
+		ratclone.health = 100.0
+		ratclone.position = position
+		ratclone.rattype = type
+		resize(ratclone, 0.9)
+		ratclone.lastability = randf()*4
+		#ratclone.get_node("NavigationAgent").radius = ratclone.get_node("Sizer").scale.x
+		
+		if type == "Thrower":
+			pass
+			#ratclone.get_node("rat_legged/Armature/Body/Pouch").visible = true
+		
+		if type == "Pursuit":
+			resize(ratclone, 0.8)
+			ratclone.health = 85
+		
+		if type == "Spring":
+			ratclone.get_node("rat_legged/Armature/Head").material_override = load("res://Textures/rat_skin_white.tres")
+			ratclone.get_node("rat_legged/Armature/Skeleton3D/Body").material_override = load("res://Textures/rat_skin_white.tres")
+		
+		if type == "Tennis":
+			resize(ratclone, 1.5)
+			ratclone.health = 120
+			ratclone.get_node("rat_legged/Armature/Head/Helmet").visible = true
+		
+		if type == "Armored":
+			resize(ratclone, 2.0)
+			ratclone.armor = 0.8
+			ratclone.health = 250
+			ratclone.get_node("rat_legged/Armature/Head/HeadArmor").visible = true
+			ratclone.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = true
+		
+		if type == "Bomber":
+			ratclone.get_node("rat_legged/Armature/Head/Flat Cap").show()
 
 #spawn rats function
-func spawn_random():
+func spawn_random() -> void:
 	#decide the rat type
 	if RatType.size() > 0:
-		var norm = randi_range(1,2)
+		var norm:int = randi_range(1,2)
 		if norm == 1:
 			var type:String = RatType.pick_random()
-			spawn_specific(type, Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
+			spawn_specific(type, $RatSpawn.position + Vector3(randf_range(-4,4),2, randf_range(-4,4)))
 	else:
 		spawn_specific("Normal", Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
+
+func spawn_horde(type: String) -> void:
+	if type == null:
+		type= RatType.pick_random()
+		
+	for i in 20:
+		spawn_specific(type, Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
 
 func  _input(event: InputEvent) -> void:
 	#freemouse
@@ -88,7 +111,7 @@ func  _input(event: InputEvent) -> void:
 				get_node("Inventory").visible = true
 				get_tree().paused = false
 
-func start_game():
+func start_game() -> void:
 	#start the game
 	if wave == 0:
 		$bullet_hit/Bloods.restart()
@@ -96,10 +119,11 @@ func start_game():
 	
 		$Settings.visible = false
 		$MainMenu.stop()
+		rats = 0
 		RatType.clear()
 		wave = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		$WaveTimer.start(15)
+		$WaveTimer.start(4)
 		$Character.axis_lock_linear_y = false
 		$Character/Camera3D.rotation = Vector3(0,90,0)
 		$Character.health = 100
@@ -110,52 +134,56 @@ func start_game():
 		$Character.velocity = Vector3.ZERO
 		$Buttons/DeathPanel.hide()
 		
-		for i in 2:
-			spawn_random()
+		#for i in 2:
+			#spawn_random()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	spawn_random()
-	#get_node("Rat").queue_free()
-	#$Lighting.environment.ambient_light_energy = 0.0
+	var config:ConfigFile = ConfigFile.new()
+	var err:Error = config.load("res://settings.cfg")
+	if err != OK:
+		return
 	
+	for section in config.get_sections():
+		for key in config.get_section_keys(section):
+			Settings[key] = config.get_value(section, key)
+			print(config.get_value(section, key))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	#timer += delta
-	#if timer > 2 and rats < 50:
-		#timer = 0.0
-	$Orbit.rotation += Vector3(0,0.025,0) * delta
 
 
 func _on_wave_timer_timeout() -> void:
 	wave += 1
+	
+	#$WaveTimer.start(15.0 / (1 + (threat_meter * 0.1)))
 	
 	#add new rats
 	if wave == 4:
 		RatType.append("Pursuit")
 	if wave == 3:
 		RatType.append("Armored")
-	if wave == 2:
+	if wave == 5:
 		RatType.append("Tennis")
 	if wave == 6:
-		RatType.append("Thrower")
+		pass
 	if wave == 2:
 		RatType.append("Spring")
+		RatType.append("Bomber")
 	
 	#spawn random rats
-	for i in 3 + floor(wave / 2):
+	for i:int in 4:
 		spawn_random()
+	
 
 
 #when
-func _on_menu_buttons_start(msg) -> void:
+func _on_menu_buttons_start(msg: String) -> void:
 	if msg == "StartGame":
 		start_game()
 
 
-func _on_buttons_start_2(msg) -> void:
+func _on_buttons_start_2(msg: String) -> void:
 	if msg == "Resume":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_node("Buttons/PausePanel").visible = false
@@ -198,8 +226,10 @@ func _on_buttons_start_2(msg) -> void:
 
 func _on_command(command: String, arg1: String) -> void:
 	if command == "!spawnrat":
-		var camdir = -character.get_node("Camera3D").global_basis.z * 5
+		var camdir:Vector3 = -character.get_node("Camera3D").global_basis.z * 5
 		spawn_specific(arg1, character.position + camdir)
+	if command == "!spawnhorde":
+		spawn_horde(arg1)
 	elif command == "!freeus":
 		$Environment/FREEUS.position = Vector3(0,-600,0)
 		$Environment/FREEUS.hide()
@@ -207,3 +237,7 @@ func _on_command(command: String, arg1: String) -> void:
 		character.speedmult = float(arg1)
 	elif command == "!health":
 		character.health = float(arg1)
+	elif command == "!ammo":
+		if character.has_node("GunNode"):
+			#var ammotype:String = character.ammo_counts[character.get_node("GunNode").get("ammo_type")]
+			character.ammo_counts[character.get_node("GunNode").get("ammo_type")] = int(arg1)

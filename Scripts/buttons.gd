@@ -2,21 +2,30 @@ extends CanvasLayer
 
 signal start2
 
+@onready var death_panel: Panel = $DeathPanel
+
 @export var currenttool: Node
 @onready var main = get_tree().root.get_child(0)
 
 @onready var character = main.get_node("Character")
 
 @onready var crosshair = $Crosshair
+@onready var threat_label: Label = $ThreatBox/ThreatLabel
 
 var scorelife: float = 0.0
 var scoreadd: float = 0.0
 
 var armorhitcolor:Color = Color(1,0.8,0.5)
 
+var threatcolor: Gradient = Gradient.new()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	threatcolor.colors = [Color(1,1,1)]
+	threatcolor.add_point(0.0, Color(1,1,1))
+	threatcolor.add_point(1.0, Color(1,1,0.2))
+	threatcolor.add_point(2.0, Color(1,0.2,0.2))
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -24,17 +33,30 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	scorelife += delta
 	
-	if $DeathPanel.visible:
-		$DeathPanel.self_modulate.r -= delta * 3.5
-		$DeathPanel.self_modulate.g -= delta * 4
-		$DeathPanel.self_modulate.b -= delta * 4
-		$DeathPanel/Label.modulate.a += move_toward($DeathPanel/Label.modulate.a, 1, delta * 0.5)
+	if death_panel.visible:
+		death_panel.self_modulate.r -= delta * 3.5
+		death_panel.self_modulate.g -= delta * 4
+		death_panel.self_modulate.b -= delta * 4
+		death_panel.get_node("Label").modulate.a += move_toward(death_panel.get_node("Label").modulate.a, 1, delta * 0.5)
 	
 	#display crosshair or not
 	#if Input.is_action_pressed("aim"):
 		#$Crosshair.visible = false
 	#else:
 		#$Crosshair.visible = true
+	
+	var threat_level:float = snapped(main.threat_meter, 0.1)
+	threat_label.text = str(threat_level)
+	threat_label.label_settings.font_color = threatcolor.sample(threat_level/25)
+	
+	if character.axis_lock_linear_y == false:
+		if $IntroScreen/Label.visible_characters < $IntroScreen/Label.get_total_character_count():
+			$IntroScreen/Label.visible_characters += 1
+		else:
+			$IntroScreen.modulate.a = move_toward($IntroScreen.modulate.a, 0,delta/4)
+	else:
+		$IntroScreen/Label.visible_characters = 0
+		$IntroScreen.modulate.a = 1
 	
 	$ProgressBar.value = character.progress
 	if character.progress <= 0:
@@ -116,9 +138,9 @@ func _on_resume_button_down() -> void:
 
 
 func _on_main_menu_button_down() -> void:
-	$DeathPanel.hide()
-	$DeathPanel/Label.modulate.a = 0
-	$DeathPanel.self_modulate = Color(1,1,1,1)
+	death_panel.hide()
+	death_panel.get_node("Label").modulate.a = 0
+	death_panel.self_modulate = Color(1,1,1,1)
 	start2.emit("MainMenu")
 
 

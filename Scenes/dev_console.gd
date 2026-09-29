@@ -33,12 +33,10 @@ func _on_text_submitted(new_text: String) -> void:
 	#if its a command
 	if splits[0].begins_with("!"):
 		
-		if splits[0] == "!speed":
+		if splits[0] == "!ammo":
 			if splits.size() > 1:
-				main.command.emit("!speed", splits[1])
-				printout("smithwack's speed is now " + splits[1])
-			else:
-				printout("enter desired speed")
+				main.command.emit("!ammo", splits[1])
+				printout("gave ammo to smithwack")
 		
 		if splits[0] == "!freeus":
 			main.command.emit("!freeus", "")
@@ -51,6 +49,9 @@ func _on_text_submitted(new_text: String) -> void:
 			else:
 				printout("enter desired health amount")
 		
+		if splits[0] == "!say":
+			main.get_node("Character").say.emit(splits[1])
+		
 		if splits[0] == "!spawnrat":
 			if splits.size() > 1:
 				main.command.emit("!spawnrat", splits[1])
@@ -58,9 +59,39 @@ func _on_text_submitted(new_text: String) -> void:
 			else:
 				printout("enter rat name")
 		
+		if splits[0] == "!spawnhorde":
+			if splits.size() > 1:
+				main.command.emit("!spawnhorde", splits[1])
+				printout("spawned a horde of rats with type " + str(splits[1]).to_lower())
+			else:
+				printout("enter rat name")
+		
+		if splits[0] == "!speed":
+			if splits.size() > 1:
+				main.command.emit("!speed", splits[1])
+				printout("smithwack's speed is now " + splits[1])
+			else:
+				printout("enter desired speed")
+		
+		
+		if splits[0] == "!threat":
+			if splits.size() > 1:
+				main.threat_meter = float(splits[1])
+				printout("set threat level to " + splits[1])
+		
 		if splits[0] == "!timescale":
 			if splits.size() > 1:
 				Engine.time_scale = float(splits[1])
+				AudioServer.playback_speed_scale = float(splits[1])
+		
+		if splits[0] == "!timer":
+			if splits.size() > 0:
+				if splits[1] == "true":
+					main.get_node("WaveTimer").paused = false
+					printout("wave timer is unpaused")
+				elif splits[1] == "false":
+					main.get_node("WaveTimer").paused = true
+					printout("wave timer is paused")
 		
 		#quitgame
 		if splits[0] == "!quitgame":

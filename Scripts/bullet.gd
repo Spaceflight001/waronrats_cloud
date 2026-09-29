@@ -1,7 +1,7 @@
 extends MeshInstance3D
 
-@onready var main = get_tree().root.get_child(0)
-@onready var effpool = main.effpool
+@onready var main:Node = get_tree().root.get_child(0)
+@onready var effpool:Array = main.effpool
 
 @export var damage: float
 @export var damage_end: float
@@ -9,11 +9,11 @@ extends MeshInstance3D
 @export var velocity: Vector3
 @export var origin: Vector3
 @export var hiteffect: PackedScene
-var accel = Vector3(0,-9.8,0)
+var accel:Vector3 = Vector3(0,-9.8,0)
 
 var lifetime: float = 0.0
 var disttravel: float = 0.0
-var destroy = false
+var destroy:bool = false
 
 var hitcolor:Color = Color(1,0.5,0.5)
 var armorhitcolor:Color = Color(1,0.8,0.5)
@@ -42,13 +42,13 @@ func _physics_process(delta: float) -> void:
 		main.objpool.append(self)
 		lifetime = 0.0
 	
-	var nextx = origin.x + velocity.x*lifetime + 0.5*accel.x * lifetime**2
-	var nexty = origin.y + velocity.y*lifetime + 0.5*accel.y * lifetime**2
-	var nextz = origin.z + velocity.z*lifetime + 0.5*accel.z * lifetime**2
+	var nextx:float = origin.x + velocity.x*lifetime + 0.5*accel.x * lifetime**2
+	var nexty:float = origin.y + velocity.y*lifetime + 0.5*accel.y * lifetime**2
+	var nextz:float = origin.z + velocity.z*lifetime + 0.5*accel.z * lifetime**2
 	
 	
-	var nextpos = Vector3(nextx,nexty,nextz)
-	var dist = position.distance_to(nextpos)
+	var nextpos:Vector3 = Vector3(nextx,nexty,nextz)
+	var dist:float = position.distance_to(nextpos)
 	disttravel += dist
 	look_at(nextpos, Vector3.UP)
 	rotation += Vector3(deg_to_rad(90),0,0)
@@ -58,11 +58,11 @@ func _physics_process(delta: float) -> void:
 	$Raycast.force_raycast_update()
 	
 	if $Raycast.is_colliding():
-		var collider = $Raycast.get_collider()
+		var collider: Node3D = $Raycast.get_collider()
 		if collider.name != "Character":
 			position = $Raycast.get_collision_point()
 			
-			var hit
+			var hit:Node
 			if effpool.is_empty():
 				hit = hiteffect.instantiate()
 				main.add_child(hit)
@@ -75,29 +75,37 @@ func _physics_process(delta: float) -> void:
 			if collider.name.begins_with("Rat"):
 				$Raycast.add_exception(collider)
 				if collider.health > 0:
-					var mult = (-collider.armor) + 1
-					if collider.armor == 0.0:
+					var mult:float = (-collider.armor) + 1
+					if collider.armor == 0.0 or disttravel < 5:
 						main.feed.emit(str(damage), hitcolor)
 						
 						#create a blood effect
-						var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
+						var look: Vector3 = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
 						hit.position = $Raycast.get_collision_point()
 						hit.look_at(look)
 						hit.get_node("Bloods").restart()
+						if collider.health - damage <= 0:
+							main.threat_meter += 5
+					
+						collider.health -= (damage)
 					else:
 						#create a spark effect
-						var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
+						var look:Vector3 = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
 						hit.position = $Raycast.get_collision_point()
 						hit.look_at(look)
 						hit.get_node("Sparks").restart()
 						main.feed.emit(str(damage * mult), armorhitcolor)
 						destroy = true
-					collider.health -= (damage * mult)
+						if collider.health - damage*mult <= 0:
+							main.threat_meter += 10
+					
+						collider.health -= (damage * mult)
 				
 				#apply impulse
 				#var impoff: Vector3 = collider.position - $Raycast.get_collision_point()
 				#collider.apply_impulse(-(nextpos - position) * 3, impoff)
 			elif collider.get("health") != null:
+				$Raycast.add_exception(collider)
 				collider.health -= damage
 				main.feed.emit(str(damage), hitcolor)
 			
@@ -105,7 +113,7 @@ func _physics_process(delta: float) -> void:
 			elif collider.is_class("MeshInstance3D") or collider.is_class("CSGShape3D"):
 				
 				#create a hit effect
-				var look = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
+				var look:Vector3 = $Raycast.get_collision_point() + $Raycast.get_collision_normal()
 				hit.position = $Raycast.get_collision_point()
 				hit.look_at(look)
 				if collider.is_class("CSGShape3D"):
@@ -116,14 +124,14 @@ func _physics_process(delta: float) -> void:
 					hit.get_node("Shards").material_override = $Raycast.get_collider().mesh.get_material()
 				hit.get_node("Shards").restart()
 				hit.get_node("Smoke").restart()
-				hit.get_node("HitSound").play()
+				#hit.get_node("HitSound").play()
 				destroy = true
 			
 			#if it hit a destructible plank
 			elif collider.name.begins_with("Plank"):
 				if collider.has_node("../Plank1") and collider.has_node("../Plank2"):
-					var plank1 = collider.get_node("../Plank1")
-					var plank2 = collider.get_node("../Plank2")
+					var plank1:Node3D = collider.get_node("../Plank1")
+					var plank2:Node3D = collider.get_node("../Plank2")
 					plank1.freeze = false
 					plank2.freeze = false
 					collider.get_node("../Plank1/BreakSound").play()
@@ -134,6 +142,7 @@ func _physics_process(delta: float) -> void:
 					plank2.set_collision_mask_value(1, false)
 					plank1.reparent(main)
 					plank2.reparent(main)
+					position = nextpos
 			
 			else:
 				destroy = true 
@@ -145,11 +154,11 @@ func _physics_process(delta: float) -> void:
 		position = nextpos
 	
 	lifetime += delta
-	var reduce = (damage - damage_end)/damage_dist
+	var reduce:float = (damage - damage_end)/damage_dist
 	#if damage > damage_end:
 		#damage -= reduce * dist
 	damage = move_toward(damage, damage_end, reduce)
-	damage = float(roundf(damage * 10)/10)
+	damage = roundf(damage * 10)/10
 	
 	if lifetime > 3:
 		destroy = true

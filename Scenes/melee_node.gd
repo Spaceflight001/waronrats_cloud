@@ -70,19 +70,20 @@ func raycast():
 		if collid.name.begins_with("Rat"):
 			collid.health -= dmg
 			collid.stun += 5.0
-			get_node("..").camshake += 1
+			get_node("..").camshake += 2
 			main.feed.emit(str(dmg), Color(1,0.5,0.5))
 			var dir = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
 			collid.linear_velocity += dir
 			collid.lastability = 0.0
 			
 			if collid.rattype == "Armored":
-				#if collid.armor > 0:
-					#collid.get_node("ArmorBreakSound").play()
-				collid.armor = 0
-				collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
-				collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
-				collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+				if collid.armor > 0:
+					collid.get_node("ArmorBreakSound").play()
+				else:
+					collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
+					collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
+					collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+				collid.armor = move_toward(collid.armor, 0, 0.5)
 		
 		#if melee plank barricade
 		elif collid.name.begins_with("Plank"):
@@ -103,13 +104,12 @@ func raycast():
 		#if melee buildable
 		elif collid.has_node("Buildable"):
 			collid.health -= melee_damage
-		
 		else:
 			var look = ray.get_collision_point() + ray.get_collision_normal()
 			hit.position = ray.get_collision_point()
 			hit.look_at(look)
 			hit.get_node("Smoke").restart()
-			hit.get_node("HitSound").play()
+			AudioPlayer.play_sound(position)
 
 func _input(event: InputEvent) -> void:
 	if get_parent().name == "Character":

@@ -7,17 +7,17 @@ extends Node3D
 @export var damage_dist: float
 @export var velocity: Vector3
 @export var origin: Vector3
-var sticking = false
+var sticking:bool = false
 
 var lifetime: float = 0.0
 var disttravel: float = 0.0
-var destroy = false
-var stick = false
+var destroy:bool = false
+var stick:bool = false
 
 var burncolor:Color = Color(1,0.5,0.5)
 var killcolor:Color = Color(0.8,0,0)
 
-var accel = Vector3(0,-9.8,0)
+var accel:Vector3 = Vector3(0,-9.8,0)
 
 func _physics_process(delta: float) -> void:
 	$MeshInstance3D.mesh.size += Vector2.ONE * delta
@@ -67,6 +67,8 @@ func _physics_process(delta: float) -> void:
 					
 					$Raycast.add_exception(collider)
 					main.feed.emit(str(damage), burncolor)
+					if collider.health - damage <= 0:
+						main.threat_meter += 8
 					collider.health -= (damage)
 					collider.get_node("FireEffect").duration = 10
 				else:

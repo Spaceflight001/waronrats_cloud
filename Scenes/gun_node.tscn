@@ -62,6 +62,17 @@ material = SubResource("StandardMaterial3D_k6ld5")
 size = Vector2(1, 1)
 orientation = 2
 
+[sub_resource type="Gradient" id="Gradient_vgt3j"]
+offsets = PackedFloat32Array(0.259542, 0.3740458)
+colors = PackedColorArray(1, 0.6550007, 0.3734831, 1, 0.9211772, 0.5866181, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mti6b"]
+gradient = SubResource("Gradient_vgt3j")
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.9)
+
 [sub_resource type="Animation" id="Animation_l8111"]
 resource_name = "Melee"
 step = 0.1
@@ -152,24 +163,28 @@ bullet_mesh = ExtResource("2_127jl")
 stream = ExtResource("4_l8111")
 max_distance = 30.0
 max_polyphony = 50
+bus = &"Filter"
 
 [node name="SwingSound" type="AudioStreamPlayer3D" parent="." unique_id=536313517]
 stream = ExtResource("4_jen24")
 pitch_scale = 0.8
 max_distance = 30.0
 max_polyphony = 50
+bus = &"Filter"
 
 [node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=108344139]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.3, -0.40000004, -0.9)
 stream = ExtResource("1_nfwbb")
-volume_db = -10.0
+volume_db = 0.76
+max_db = 6.0
 max_polyphony = 100
+bus = &"Filter"
 
 [node name="GunAnimate" type="Node3D" parent="." unique_id=1295335352]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Gun" type="Node3D" parent="GunAnimate" unique_id=795990506]
-transform = Transform3D(1, 0, 0, 0, -4.3711406e-08, 1, 0, -1, -4.371139e-08, 0.4, -0.20000008, -1)
+transform = Transform3D(1, 0, 0, 0, -4.371142e-08, 1, 0, -1, -4.371139e-08, 0.4, -0.20000014, -1)
 
 [node name="CasingSpawn" type="Marker3D" parent="GunAnimate/Gun" unique_id=1130602736]
 transform = Transform3D(1, 0, 0, 0, 1, -2.4868996e-14, 0, 0, 1, 0.03999999, -0.51, -0.049999893)
@@ -209,8 +224,14 @@ visible = false
 transform = Transform3D(3.6303022e-16, 8.305164e-09, 0.19, 0.19, -8.305164e-09, 0, 8.305164e-09, 0.19, -8.305164e-09, 0, -0.4, -0.2)
 visible = false
 
+[node name="Flash" type="Sprite3D" parent="GunAnimate/Gun" unique_id=55639487]
+modulate = Color(1, 1, 1, 0)
+billboard = 1
+double_sided = false
+texture = SubResource("GradientTexture2D_mti6b")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1477568653]
 libraries/ = SubResource("AnimationLibrary_jen24")
-speed_scale = 1.1
+speed_scale = 1.5
 
 [connection signal="stat_change" from="." to="." method="_on_stat_change"]

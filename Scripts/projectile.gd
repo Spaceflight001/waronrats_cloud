@@ -69,7 +69,7 @@ func explode():
 		expeff.get_node("Smoke").restart()
 		destroy = true
 		
-		$ExplodeSound.play(0.05)
+		#$ExplodeSound.play(0.05)
 		
 		var character = main.get_node("Character")
 		var cam = character.get_node("Camera3D")
@@ -78,35 +78,6 @@ func explode():
 		#var parts = get_parts_in_bounds(maxdist, global_position)
 		var parts2: Array
 		
-		#first, raycast for hit objects
-		#for part in parts:
-			#
-			##use raycasting to check if it hits
-			#var dir: Vector3 = position.direction_to(part["collider"].position)
-			#var dist: float = part["collider"].position.distance_to(position)
-			#
-			#var mesh = BoxMesh.new()
-			#mesh.size = Vector3.ONE * 0.1
-			#
-			#for i in 9:
-				#rotation = Vector3.ZERO
-				#$Raycast.force_raycast_update()
-				#$Raycast.target_position = dir * dist + positionseq[i]
-				#$Raycast.force_raycast_update()
-				#print(str($Raycast.get_collider()) + " vs " + str(part["collider"]))
-				#
-				#if $Raycast.is_colliding():
-					#var new = MeshInstance3D.new()
-					#main.add_child(new)
-					#new.mesh = mesh
-					#new.position = $Raycast.get_collision_point()
-					#
-				#
-				##if the raycast hits
-				#if $Raycast.get_collider() == part["collider"]:
-					#if parts2.has($Raycast.get_collider()) != true:
-						#parts2.append($Raycast.get_collider())
-		
 		for i in 800:
 			var part = frag()
 			if part != null:
@@ -114,8 +85,8 @@ func explode():
 					parts2.append(part)
 		
 		for part in parts2:
-			print("FRAG FOUND")
 			var dist = part.position.distance_to(position)
+			var dir = part.position.direction_to(position)
 			if part.name.begins_with("Rat"):
 				if dist <= maxdist:
 					var reduc: float = (maxdist - dist) / maxdist
@@ -154,6 +125,7 @@ func explode():
 					if camdist <= maxdist:
 						var reduc2: float = (maxdist - camdist) / maxdist
 						character.health -= explode_damage * reduc2
+						character.linear_velocity -= dir * reduc2 * 50
 		
 		destroy = true
 		
@@ -204,8 +176,8 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.name.begins_with("Rat") and linear_velocity.length() > 10:
 		if destroy == false:
-			body.health -= 100
-			main.feed.emit(str(10), hitcolor)
+			body.health -= 1
+			main.feed.emit(str(1), hitcolor)
 	#explode()
 	#destroy = true
 	#set_physics_process(false)

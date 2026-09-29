@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cxibnc5f51pjw"
+path="res://.godot/imported/bolt 4.ogg-4530a601c458b25b0fbefb54b75e54e8.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Reloads/bolt 4.ogg"
+dest_files=["res://.godot/imported/bolt 4.ogg-4530a601c458b25b0fbefb54b75e54e8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

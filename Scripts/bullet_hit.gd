@@ -1,7 +1,7 @@
 extends Node3D
 
-@onready var main = get_tree().root.get_child(0)
-@onready var effpool = main.effpool
+@onready var main:Node = get_tree().root.get_child(0)
+@onready var effpool:Array = main.effpool
 
 @export var material: Material
 
@@ -11,8 +11,3 @@ func _ready() -> void:
 	await create_tween().tween_interval(2).finished
 	set_process(false)
 	effpool.append(self)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

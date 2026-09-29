@@ -6,10 +6,12 @@
 [ext_resource type="AudioStream" uid="uid://h0pvcolqeb1m" path="res://Sounds/armor_break.wav" id="4_ju4po"]
 [ext_resource type="AudioStream" uid="uid://clqp2aq6hjlcc" path="res://Sounds/rat_squeak (3).mp3" id="5_h2c06"]
 [ext_resource type="AudioStream" uid="uid://btcs8m3tgph87" path="res://Sounds/spring_launch.mp3" id="6_bpg02"]
-[ext_resource type="AudioStream" uid="uid://cjagx7f87hp60" path="res://Sounds/pursuit_rat.wav" id="7_8jfyp"]
+[ext_resource type="AudioStream" uid="uid://26yvw4v55742" path="res://Sounds/fuse.ogg" id="7_7i10j"]
+[ext_resource type="AudioStream" uid="uid://rkgg1rle0qsf" path="res://Sounds/freesound_community-hq-explosion-6288.mp3" id="7_ju4po"]
 [ext_resource type="PackedScene" uid="uid://32k2nnwkik5m" path="res://Models/best_rat.tscn" id="8_7rj3b"]
 [ext_resource type="Script" uid="uid://e2m8c7mafkdm" path="res://Scenes/fire_effect.gd" id="9_bvcoi"]
 [ext_resource type="AudioStream" uid="uid://c1nkho3x68dr2" path="res://Sounds/rat walk.ogg" id="10_7i10j"]
+[ext_resource type="Material" uid="uid://cmwbpnntrhbgc" path="res://Textures/blood.tres" id="12_h2c06"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pmwci"]
 resource_local_to_scene = true
@@ -20,7 +22,7 @@ resource_local_to_scene = true
 size = Vector3(1, 1.3000001, 1.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ja7ka"]
-size = Vector3(0.6, 0.5, 0.5)
+size = Vector3(0.6, 0.6, 0.5)
 
 [sub_resource type="Gradient" id="Gradient_qb8n1"]
 offsets = PackedFloat32Array(0, 0.17045455, 0.3409091, 1)
@@ -76,6 +78,19 @@ billboard_mode = 1
 material = SubResource("StandardMaterial3D_tgnow")
 size = Vector2(0.7, 0.7)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mm1bc"]
+emission_shape = 1
+emission_sphere_radius = 0.45
+spread = 180.0
+initial_velocity_max = 4.0
+scale_min = 0.25
+collision_mode = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_4kxuq"]
+material = ExtResource("12_h2c06")
+radius = 0.2
+height = 0.4
+
 [node name="Rat" type="RigidBody3D" unique_id=2086646947]
 process_mode = 1
 collision_layer = 4
@@ -86,23 +101,37 @@ gravity_scale = 0.0
 can_sleep = false
 continuous_cd = true
 contact_monitor = true
-max_contacts_reported = 8
+max_contacts_reported = 4
 linear_damp = 1.0
 angular_damp = 10.0
 script = ExtResource("1_qb8n1")
+explode_damage = 150.0
+maxdist = 20.0
 
 [node name="CollisionRay" type="RayCast3D" parent="." unique_id=852237630]
 target_position = Vector3(0, -0.6, 0)
 collision_mask = 6
 hit_from_inside = true
 
+[node name="Raycast" type="RayCast3D" parent="." unique_id=1404385628]
+target_position = Vector3(0, -0.6, 0)
+collision_mask = 15
+debug_shape_custom_color = Color(0.8092441, 0, 0.17448154, 1)
+
 [node name="JumpRaycast" type="RayCast3D" parent="." unique_id=201819909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 target_position = Vector3(0, 0, -3)
+collision_mask = 7
 hit_from_inside = true
 
+[node name="PlayerDetector" type="RayCast3D" parent="." unique_id=355559157]
+target_position = Vector3(0, 0, 0)
+collision_mask = 7
+hit_from_inside = true
+debug_shape_custom_color = Color(0.44297108, 0.9704087, 0.44297108, 1)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1055589215]
-transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 0.99999994, 0, 0.15000004, 0.19999997)
+transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 0.99999994, 0, 0.25000006, 0.19999997)
 shape = SubResource("BoxShape3D_pmwci")
 
 [node name="Sizer" type="Node3D" parent="." unique_id=1126142684]
@@ -112,6 +141,7 @@ stream = ExtResource("2_bvcoi")
 volume_db = 2.0
 max_distance = 40.0
 max_polyphony = 50
+bus = &"Filter"
 
 [node name="BiteSound" type="AudioStreamPlayer3D" parent="." unique_id=338070134]
 stream = ExtResource("3_7i10j")
@@ -119,43 +149,49 @@ volume_db = 2.0
 pitch_scale = 2.0
 max_distance = 200.0
 max_polyphony = 50
+bus = &"Filter"
 
 [node name="ArmorBreakSound" type="AudioStreamPlayer3D" parent="." unique_id=1269812658]
 stream = ExtResource("4_ju4po")
 volume_db = 2.0
 max_distance = 30.0
 max_polyphony = 50
+bus = &"Filter"
 
 [node name="SqueakSound" type="AudioStreamPlayer3D" parent="." unique_id=385665800]
 stream = ExtResource("5_h2c06")
 volume_db = 2.0
 max_distance = 30.0
 max_polyphony = 50
+bus = &"Filter"
 
 [node name="SpringSound" type="AudioStreamPlayer3D" parent="." unique_id=1715132051]
 stream = ExtResource("6_bpg02")
 volume_db = 3.0
 max_distance = 100.0
 max_polyphony = 50
+bus = &"Filter"
 
-[node name="PursuitSound" type="AudioStreamPlayer3D" parent="." unique_id=2045796670]
-stream = ExtResource("7_8jfyp")
-volume_db = -80.0
-max_distance = 200.0
+[node name="ExplodeSound" type="AudioStreamPlayer3D" parent="." unique_id=1099192924]
+stream = ExtResource("7_ju4po")
+volume_db = 3.0
+max_distance = 100.0
 max_polyphony = 50
-bus = &"ReverbBus"
+bus = &"Filter"
+
+[node name="FuseSound" type="AudioStreamPlayer3D" parent="." unique_id=2045796670]
+stream = ExtResource("7_7i10j")
+volume_db = 2.0
+max_distance = 150.0
+max_polyphony = 50
+bus = &"Filter"
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=16501885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35000002, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40000004, -0.75)
 shape = SubResource("BoxShape3D_ja7ka")
 
 [node name="rat_legged" parent="." unique_id=1336016927 instance=ExtResource("8_7rj3b")]
 transform = Transform3D(-0.3, 0, 4.5298744e-08, 0, 0.3, 0, -4.5298744e-08, 0, -0.3, 0, 0.2, 0.1)
-
-[node name="PlayerDetector" type="RayCast3D" parent="." unique_id=355559157]
-target_position = Vector3(0, 0, 0)
-collision_mask = 3
-hit_from_inside = true
 
 [node name="FireEffect" type="GPUParticles3D" parent="." unique_id=260579237]
 emitting = false
@@ -175,6 +211,23 @@ aabb = AABB(-0.7, -0.6, -1.8000001, 1.4, 1.2, 3.6000001)
 visible = false
 debug_shape_custom_color = Color(0, 1, 1, 1)
 debug_shape_thickness = 5
+
+[node name="NavigationAgent" type="NavigationAgent3D" parent="." unique_id=1214600566]
+path_metadata_flags = 0
+path_search_max_polygons = 1024
+avoidance_enabled = true
+radius = 1.0
+debug_path_custom_color = Color(0.061567023, 0.7676721, 0, 1)
+debug_path_custom_point_size = 2.0
+
+[node name="BloodExplode" type="GPUParticles3D" parent="." unique_id=413011631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.3)
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_mm1bc")
+draw_pass_1 = SubResource("SphereMesh_4kxuq")
 
 [connection signal="screen_entered" from="VisibleNotifier" to="." method="_on_visible_notifier_screen_entered"]
 [connection signal="screen_exited" from="VisibleNotifier" to="." method="_on_visible_notifier_screen_exited"]

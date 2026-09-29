@@ -15,20 +15,28 @@
 [ext_resource type="AudioStream" uid="uid://c110q0m35bhwv" path="res://Sounds/fist swing.ogg" id="12_le1tg"]
 [ext_resource type="AudioStream" uid="uid://2ilelijirniy" path="res://Sounds/Voicelines/smithwack foundtool 1.mp3" id="14_2daya"]
 [ext_resource type="PackedScene" uid="uid://bthhtsej53jpc" path="res://Models/humanoid.glb" id="14_mvyft"]
+[ext_resource type="AudioStream" uid="uid://sdikvi04l42w" path="res://Sounds/tinnitus.ogg" id="16_dm6ib"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vu45j"]
 radius = 0.4
+height = 1.9562501
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu45j"]
 radius = 0.4
+height = 1.4
 
 [node name="Character" type="CharacterBody3D" unique_id=1273595487]
 process_mode = 1
 collision_mask = 2
 input_ray_pickable = false
 script = ExtResource("1_glpr6")
-health = 10000.0
 speed = 50.0
+ammo_counts = {
+".303 Brit": 0,
+&".45 ACP": 0,
+&"12 Gauge": 0,
+&"Fuel": 0
+}
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1361801231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -57,14 +65,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.407553, -0.5)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1143795358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35000002, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42187518, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_vu45j")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1087644899]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35000002, 0)
+[node name="ColliderNormal" type="CollisionShape3D" parent="." unique_id=1087644899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12485355, 0)
 shape = SubResource("CapsuleShape3D_vu45j")
-debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="ColliderKnocked" type="CollisionShape3D" parent="." unique_id=587957933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77500004, 0)
+shape = SubResource("CapsuleShape3D_vu45j")
 
 [node name="Backpack" type="Node3D" parent="." unique_id=921638713]
 visible = false
@@ -89,9 +100,11 @@ gun_type = "Submachine Gun"
 gunscene = ExtResource("4_wbia7")
 damage = 40.0
 damagemin = 20.0
-cam_recoil_power = 30.0
-gun_recoil_power = 0.5
-recoil_frequency = 1.5
+ammo = 50
+cam_recoil_power = 50.0
+gun_recoil_power = 0.15
+recoil_frequency = 1.6
+melee_cooldown = 0.4
 
 [node name="GunNode4" parent="Storage" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
 process_mode = 4
@@ -105,11 +118,33 @@ fullauto = false
 accuracy = 300.0
 velocity = 300.0
 aimspeed = 3.0
+ammo_type = ".303 Brit"
 ammo = 10
 capacity = 10
-cam_recoil_power = 25.0
-gun_recoil_power = 0.7
-recoil_frequency = 1.2
+cam_recoil_power = 30.0
+gun_recoil_power = 0.6
+recoil_frequency = 1.0
+melee_cooldown = 0.4
+
+[node name="GunNode5" parent="Storage" unique_id=1561536770 instance=ExtResource("2_pjt0s")]
+process_mode = 4
+actual_name = "Lewis Gun"
+gun_type = "Machine Gun"
+gunscene = ExtResource("4_wbia7")
+damage = 110.0
+damagemin = 102.0
+firerate = 520.0
+accuracy = 100.0
+velocity = 270.0
+aimspeed = 3.0
+ammo_type = ".303 Brit"
+ammo = 47
+capacity = 47
+cam_recoil_power = 75.0
+gun_recoil_power = 0.3
+aim_recoil = 0.75
+recoil_frequency = 0.9
+melee_cooldown = 0.6
 
 [node name="GunNode2" parent="Storage" unique_id=1408962625 instance=ExtResource("2_pjt0s")]
 process_mode = 4
@@ -118,28 +153,32 @@ gun_type = "Shotgun"
 gunscene = ExtResource("5_kq7hj")
 damage = 180.0
 damagemin = 120.0
-firerate = 165.0
-accuracy = 30.0
+firerate = 160.0
+accuracy = 50.0
 pellets = 8
 velocity = 120.0
 ammo_type = "12 Gauge"
 ammo = 6
 capacity = 6
-cam_recoil_power = 30.0
-gun_recoil_power = 3.0
-aim_recoil = 0.4
-recoil_frequency = 1.4
+cam_recoil_power = 200.0
+gun_recoil_power = 1.5
+aim_recoil = 0.6
+recoil_frequency = 1.1
+melee_cooldown = 0.4
 
 [node name="ThrowSound" type="AudioStreamPlayer3D" parent="." unique_id=1918567076]
 stream = ExtResource("4_wfnr8")
+bus = &"Filter"
 
 [node name="FistSound" type="AudioStreamPlayer3D" parent="." unique_id=1711979287]
 stream = ExtResource("11_l1rcp")
 max_polyphony = 2
+bus = &"Filter"
 
 [node name="FistSwingSound" type="AudioStreamPlayer3D" parent="." unique_id=195019441]
 stream = ExtResource("12_le1tg")
 max_polyphony = 2
+bus = &"Filter"
 
 [node name="UseNode" type="Node3D" parent="." unique_id=1285123673]
 
@@ -148,17 +187,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.90000004, 0)
 stream = ExtResource("6_0qfo5")
 volume_db = -1.0
 pitch_scale = 1.5
+bus = &"Filter"
 
 [node name="JumpSound" type="AudioStreamPlayer3D" parent="." unique_id=1854903284]
 stream = ExtResource("4_wfnr8")
 max_polyphony = 5
+bus = &"Filter"
 
 [node name="Voiceline" type="AudioStreamPlayer3D" parent="." unique_id=225986921]
 stream = ExtResource("14_2daya")
+bus = &"Filter"
 
 [node name="humanoid" parent="." unique_id=1998356064 instance=ExtResource("14_mvyft")]
 transform = Transform3D(-0.275, 0, -4.1523847e-08, 0, 0.275, 0, 4.1523847e-08, 0, -0.275, 0, 0.10000001, 0)
 visible = false
+
+[node name="Tinnitus" type="AudioStreamPlayer" parent="." unique_id=76555447]
+stream = ExtResource("16_dm6ib")
+volume_db = -40.0
+pitch_scale = 0.5
+autoplay = true
+parameters/looping = true
 
 [connection signal="say" from="." to="." method="_on_voiceline_trigger"]
 [connection signal="child_entered_tree" from="Storage" to="." method="_on_storage_child_entered"]

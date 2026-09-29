@@ -2,23 +2,24 @@ extends CanvasLayer
 
 @warning_ignore("unused_signal")
 signal newtool
+@warning_ignore("unused_signal")
 signal attname
 
 var current_tool: Node3D = null
 
-@onready var main = get_tree().root.get_child(0)
+@onready var main:Node = get_tree().root.get_child(0)
 @onready var container: = $Panel/ToolList/VSplitContainer
 @onready var scontainer: = $Panel/StatList/VSplitContainer
 @onready var acontainer: = $Panel/AttList/FlowContainer
 @onready var viewport: SubViewport = $SubViewport
 @onready var attbuttons: = $Panel/AttButtons
 
-var game_ready = false
+var game_ready:bool = false
 
 var lastrot: Vector3 = Vector3(0,0,0)
 
 #add a new stat label
-func add_stat(stat: String):
+func add_stat(stat: String) -> void:
 	var button:Label = scontainer.get_node("ButtonTemp").duplicate()
 	scontainer.add_child(button)
 	button.text = stat.capitalize()
@@ -121,7 +122,6 @@ func _input(event: InputEvent) -> void:
 				#if has_node("SubViewport/Preview/GunAnimate/Gun/GunModel/Attachments"):
 					#var attachs = get_node("SubViewport/Preview/GunAnimate/Gun/GunModel/Attachments")
 					#for attbutton in attbuttons.get_children():
-						#print(attbutton.name)
 						#var attach = attachs.get_node(str(attbutton.name))
 						#if attach != null:
 							#attbutton.position = $SubViewport/Camera3D.unproject_position(attach.position)
