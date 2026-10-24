@@ -2,10 +2,10 @@ extends Node3D
 
 @export var actual_name: String
 
-var lastuse = 0
+var lastuse: float = 0
 
-var process = 0
-var using = false
+var process:float = 0
+var using:bool = false
 
 func _input(event: InputEvent) -> void:
 	if get_parent().name == "Character":

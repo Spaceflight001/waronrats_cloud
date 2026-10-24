@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dufqe087rrxuy"
+path="res://.godot/imported/air raid siren.mp3-1ccf84e175a780a8a53e6d7ce0f9db7f.mp3str"
+
+[deps]
+
+source_file="res://Sounds/air raid siren.mp3"
+dest_files=["res://.godot/imported/air raid siren.mp3-1ccf84e175a780a8a53e6d7ce0f9db7f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

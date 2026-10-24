@@ -1,6 +1,6 @@
 extends Node3D
 
-@onready var main = get_tree().root.get_child(0)
+@onready var main:Node = get_tree().root.get_child(0)
 
 @export var damage: float
 @export var damage_end: float
@@ -41,13 +41,13 @@ func _physics_process(delta: float) -> void:
 		$MeshInstance3D.mesh.material.emission_energy_multiplier = 10
 		#$FireEffect.emitting = false
 	
-	var nextx = origin.x + velocity.x*lifetime + 0.5*accel.x * lifetime**2
-	var nexty = origin.y + velocity.y*lifetime + 0.5*accel.y * lifetime**2
-	var nextz = origin.z + velocity.z*lifetime + 0.5*accel.z * lifetime**2
+	var nextx:float = origin.x + velocity.x*lifetime + 0.5*accel.x * lifetime**2
+	var nexty:float = origin.y + velocity.y*lifetime + 0.5*accel.y * lifetime**2
+	var nextz:float = origin.z + velocity.z*lifetime + 0.5*accel.z * lifetime**2
 	
-	var nextpos = Vector3(nextx,nexty,nextz)
+	var nextpos:Vector3 = Vector3(nextx,nexty,nextz)
 	if stick == false:
-		var dist = position.distance_to(nextpos)
+		var dist:float = position.distance_to(nextpos)
 		disttravel += dist
 		look_at(nextpos, Vector3.UP)
 		rotation += Vector3(deg_to_rad(90),0,0)
@@ -57,7 +57,7 @@ func _physics_process(delta: float) -> void:
 	
 	if $Raycast.is_colliding():
 		if stick == false:
-			var collider = $Raycast.get_collider()
+			var collider:Object = $Raycast.get_collider()
 			if collider.name != "Character":
 				position = $Raycast.get_collision_point()
 				
@@ -84,7 +84,7 @@ func _physics_process(delta: float) -> void:
 			position = nextpos
 	
 	lifetime += delta
-	var reduce = (damage - damage_end)/damage_dist
+	var reduce:float = (damage - damage_end)/damage_dist
 	#if damage > damage_end:
 		#damage -= reduce * dist
 	damage = move_toward(damage, damage_end, reduce)

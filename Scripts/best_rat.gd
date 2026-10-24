@@ -17,6 +17,9 @@ func get_all_descendants(node):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if parent.health < health and parent.health > 0:
+		$BloodSound.play(0.1)
+		get_node("..").add_head_rot.x += (randf()-0.5)*2
+		get_node("..").add_head_rot.y += (randf()-0.5)*2
 		get_node("Armature/Head").material_overlay.albedo_color.a = 0.5
 		get_node("Armature/Tail").material_overlay.albedo_color.a = 0.5
 		get_node("Armature/Skeleton3D/Body").material_overlay.albedo_color.a = 0.5

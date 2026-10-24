@@ -29,10 +29,11 @@ func _on_visibility_changed() -> void:
 					var keyvalue
 					
 					var setting = $ScrollContainer2/VSplitContainer.get_node(key)
-					if setting.has_node("Slider"):
-						keyvalue = setting.get_node("Slider").value
-					if setting.has_node("CheckBox"):
-						keyvalue = setting.get_node("CheckBox").button_pressed
+					if setting:
+						if setting.has_node("Slider"):
+							keyvalue = setting.get_node("Slider").value
+						if setting.has_node("CheckBox"):
+							keyvalue = setting.get_node("CheckBox").button_pressed
 		
 					
 					config.set_value(section, key, keyvalue)
@@ -62,3 +63,6 @@ func _on_button_button_down() -> void:
 func _on_3d_scaling_changed(value: float) -> void:
 	get_tree().root.scaling_3d_scale = value
 	$ScrollContainer2/VSplitContainer/RenderResolution/ValueLabel.text = str(value)
+
+func _on_fog_toggled(toggled_on: bool) -> void:
+	main.get_node("Lighting").environment.fog_enabled = toggled_on

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://csgux2okxyauy"]
+
+[ext_resource type="PackedScene" uid="uid://dppgs4xsslbqb" path="res://Models/fish and chips.glb" id="1_2mvci"]
+[ext_resource type="Script" uid="uid://dfhekfbgdl40h" path="res://Scripts/fish_and_chips.gd" id="1_a52n0"]
+[ext_resource type="AudioStream" uid="uid://bxhwdcxd37vgv" path="res://Sounds/eat crispy.ogg" id="3_j7v3q"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mti6b"]
+height = 0.05
+radius = 0.25
+
+[node name="FishAndChips" type="RigidBody3D" unique_id=117991989]
+collision_layer = 16
+collision_mask = 22
+script = ExtResource("1_a52n0")
+
+[node name="fish and chips" parent="." unique_id=1758748247 instance=ExtResource("1_2mvci")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.099999905, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2029976923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030000025, 0)
+shape = SubResource("CylinderShape3D_mti6b")
+
+[node name="EatSound" type="AudioStreamPlayer3D" parent="." unique_id=1616405172]
+stream = ExtResource("3_j7v3q")
+
+[connection signal="interact" from="." to="." method="_on_interact"]

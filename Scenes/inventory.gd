@@ -114,7 +114,7 @@ func button_click(selfbutton: Button, tool: Node):
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if Input.is_action_pressed("aim"):
-			if has_node("SubViewport/Preview"):
+			if $Panel.visible == true and has_node("SubViewport/Preview"):
 				$SubViewport/Preview.rotation.y += event.relative.x / 200
 				$SubViewport/Preview.rotation.x += event.relative.y / 200
 				

@@ -31,6 +31,11 @@ var coverpos: Vector3 = Vector3.ZERO
 @export var health: float = 0.0
 @export var armor: float = 0.0
 
+@export var add_head_rot: Vector3 = Vector3(0,0,0)
+
+var min_active_dist: float = 10.0
+var max_active_dist: float = 20.0
+
 var deathtime: float = 0.0
 var lastjump: float = 5.0
 var lastcheck: int = 0
@@ -112,8 +117,8 @@ func frag() -> Node3D:
 		raycast.target_position = dir
 		raycast.force_raycast_update()
 		if raycast.is_colliding():
-			if raycast.get_collider().has_node("AmmoCrateCollider"):
-				raycast.add_exception(raycast.get_collider())
+			#if raycast.get_collider().has_node("AmmoCrateCollider"):
+				#raycast.add_exception(raycast.get_collider())
 			return raycast.get_collider()
 		else:
 			return null
@@ -194,37 +199,6 @@ func explode() -> void:
 			character.camshake += 8 * reduc
 		health = 0
 		queue_free()
-	
-	
-
-#throwing direction calculation function
-#func get_3d_launch_angles(start_pos: Vector3, target_pos: Vector3, velocity: float) -> Array:
-	#var g = -ProjectSettings.get_setting("physics/3d/default_gravity")
-	#
-	## Horizontal distance (X/Z distance)
-	#var diff = target_pos - start_pos
-	#var x = Vector2(diff.x, diff.z).length()
-	#
-	## Vertical distance (Height difference)
-	#var y = diff.y
-	#
-	#var v2 = velocity * velocity
-	#var v4 = v2 * v2
-	#
-	## Calculate the value under the square root (discriminant)
-	#var root_val = v4 - g * (g * (x * x) + 2 * y * v2)
-	#
-	#if root_val < 0:
-		#push_warning("Target is out of reach at this velocity.")
-		#return []
-	#
-	#var root = sqrt(root_val)
-	#
-	## Two possible solutions (high arc and low arc)
-	#var angle_low = atan((v2 - root) / (g * x))
-	#var angle_high = atan((v2 + root) / (g * x))
-	#
-	#return [angle_low, angle_high]
 
 #no ai version
 func get_3d_launch_angles(low_angle: bool, start_pos: Vector3, target_pos: Vector3, velocity: float, gravmult: float = 1.0) -> Variant:
@@ -316,6 +290,7 @@ func check_death() -> void:
 	if health <= 0.0 and dead == false:
 		dead = true
 		$RatWalk.stop()
+		$BloodSound.play(0.4)
 		main.feed.emit("KILLED RAT", killcolor, 100)
 		main.get_node("Killmarker").play()
 		main.rats -= 1
@@ -337,8 +312,8 @@ func check_death() -> void:
 		#if rat is a bomber rat
 		if rattype == "Bomber":
 			$FuseSound.stop()
-			$"rat_legged/Armature/Head/Flat Cap/CapLight".light_energy = 0
-			$"rat_legged/Armature/Head/Flat Cap".material_overlay.emission_energy_multiplier = 0
+			$"rat_legged/Armature/BombRig/Light".light_energy = 0
+			$"rat_legged/Armature/BombRig".material_overlay.emission_energy_multiplier = 0
 		
 		var box:Node = boxtemp.instantiate()
 		main.add_child(box)
@@ -354,7 +329,7 @@ func check_death() -> void:
 func get_colliders() -> void:
 	var colliders:Array[Node3D] = get_colliding_bodies()
 	for collider in colliders:
-		#if it hit a barricade
+		
 		if collider.name.begins_with("Plank"):
 			if lastdamage > 1 and stun == 0:
 				lastdamage = 0
@@ -372,13 +347,25 @@ func get_colliders() -> void:
 					plank1.reparent(main)
 					plank2.reparent(main)
 		
+		#if it hit a door
+		if collider.name.begins_with("Door") and lastdamage > 1:
+			lastdamage = 0
+			collider.damage.emit(10)
+			collider.apply_impulse(position, position.direction_to(collider.position)*20)
+			#linear_velocity += position.direction_to(collider.position)*30
+		
 		#if it hit the player
 		if collider.name == "Character" and lastdamage > 1:
 			if collider.health <= 0:
 				queue_free()
 			else:
 				
+				
 				lastdamage = 0.0
+				
+				linear_velocity.x = 0
+				linear_velocity.z = 0
+				
 				collider.health = move_toward(collider.health, 0, 15)
 				main.get_node("Buttons/Sideblack").modulate.a = 1
 				squeaksound.play()
@@ -523,8 +510,8 @@ func _process(delta: float) -> void:
 						$FuseSound.play(0.5)
 						#create_tween().tween_property($"rat_legged/Armature/Head/Flat Cap", "material_overlay/emission_energy_multiplier", 1,5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 					abilitydelay += delta
-					$"rat_legged/Armature/Head/Flat Cap/CapLight".light_energy += delta
-					$"rat_legged/Armature/Head/Flat Cap".material_overlay.emission_energy_multiplier += delta * ((abilitydelay/3)**5)
+					$"rat_legged/Armature/BombRig/Light".light_energy += delta
+					$"rat_legged/Armature/BombRig".material_overlay.emission_energy_multiplier += delta * ((abilitydelay/3)**5)
 				
 				#EXPLODE AFTER 5 SECONDS
 				if abilitydelay > 5:
@@ -545,90 +532,91 @@ func _physics_process(delta: float) -> void:
 		stun = move_toward(stun, 0, delta)
 	
 	if dead == false:
-		playerpos = character.position + character.velocity / 16
-		#var movetarget: Vector3 = playerpos
-		
-		$PlayerDetector.target_position = to_local(character.position)*50
-		if $PlayerDetector.get_collider() != null and $PlayerDetector.get_collider().name == "Character":
-			playersee = true
-			#if position.distance_squared_to(character.position) < 10:
-				#movetarget = pathfind()
-			#else:
-			if chargetime > 1:
-				#print_debug("i got spotted, find cover")
-				find_cover()
-				covertime += delta
-		else:
-			playersee = false
-			#movetarget = pathfind()
-		
-		#print_debug(str(chargetime) + " chartime, and " + str(covertime))
-		if lastcheck > 6:
-			if position.distance_to(character.position) > 15:
-				if chargetime > 10:
-					#print_debug("sneaki sneaki")
+			add_head_rot *= 1-delta*3
+			playerpos = character.position + character.velocity / 16
+			#var movetarget: Vector3 = playerpos
+			
+			$PlayerDetector.target_position = to_local(character.position)*50
+			if $PlayerDetector.get_collider() != null and $PlayerDetector.get_collider().name == "Character":
+				playersee = true
+				#if position.distance_squared_to(character.position) < 10:
+					#movetarget = pathfind()
+				#else:
+				if chargetime > 1:
+					#print_debug("i got spotted, find cover")
 					find_cover()
-					covertime += delta*6
-				elif covertime > 6:
-					#print_debug("im done waiting, full charge")
-					movetarget = pathfind()
-					chargetime += delta*6
-				else:
-					#print_debug("hes far, move closer")
-					movetarget = pathfind()
-					chargetime += delta*6
+					covertime += delta
 			else:
-				#this one is good
-				#print_debug("full charge")
-				movetarget = pathfind()
-				chargetime += delta*6
-		
-		
-		if collray.is_colliding():
-			linear_velocity.y += -9.8 * delta
-		else:
-			linear_velocity.y += -9.8 * 3 * delta
-		
-		
-		if jumpray.get_collider() != null:
-			if lastjump > 2.0:
-				lastjump = 0.0
-				linear_velocity.y += 10
-		
-		change_anim_speed()
-		
-		#state machine
-		#match state:
-			#States.IDLE:
-				#_on_idle()
-		
-		#move the rat forward
-		if lastcheck > 6:
-			move_rat(delta*2)
-		
-		#look at player
-		if lastcheck > 2:
-			print_debug(movetarget)
-			var lookat:Transform3D = global_transform.looking_at(movetarget, Vector3.UP)
-			global_transform = global_transform.interpolate_with(lookat, 12 * delta)
-			if rattype == "Armored":
-				global_transform = global_transform.interpolate_with(lookat, -10 * delta)
-			rotation.x = 0
-			rotation.z = 0
-		
-		#rotate head
-		if playersee == true:
-			var headdir:Vector3 = playerpos-position
-			if -global_basis.z.dot(headdir)>0.25:
-				$rat_legged/Armature/Head.look_at(character.position)
-				$rat_legged/Armature/Head.rotate(Vector3.UP, deg_to_rad(90))
-				$rat_legged/Armature/Head.rotate(Vector3.BACK, deg_to_rad(-3))
-		elif $rat_legged/Armature/Head.rotation_degrees != Vector3(0,-90,-3):
-			$rat_legged/Armature/Head.rotation_degrees = Vector3(0,-90,-3)
+				playersee = false
+				#movetarget = pathfind()
+			
+			#print_debug(str(chargetime) + " chartime, and " + str(covertime))
+			if lastcheck > 6:
+				if position.distance_to(character.position) > 15:
+					if chargetime > 10:
+						#print_debug("sneaki sneaki")
+						find_cover()
+						covertime += delta*6
+					elif covertime > 6:
+						#print_debug("im done waiting, full charge")
+						movetarget = pathfind()
+						chargetime += delta*6
+					else:
+						#print_debug("hes far, move closer")
+						movetarget = pathfind()
+						chargetime += delta*6
+				else:
+					#this one is good
+					#print_debug("full charge")
+					movetarget = pathfind()
+					chargetime += delta*6
+			
+			
+			if collray.is_colliding():
+				linear_velocity.y += -9.8 * delta
+			else:
+				linear_velocity.y += -9.8 * 3 * delta
+			
+			
+			if jumpray.get_collider() != null:
+				if lastjump > 2.0:
+					lastjump = 0.0
+					linear_velocity.y += 10
+			
+			change_anim_speed()
+			
+			#state machine
+			#match state:
+				#States.IDLE:
+					#_on_idle()
+			
+			#move the rat forward
+			if lastcheck > 6:
+				move_rat(delta*2)
+			
+			#look at player
+			if lastcheck > 2:
+				var lookat:Transform3D = global_transform.looking_at(movetarget, Vector3.UP)
+				global_transform = global_transform.interpolate_with(lookat, 12 * delta)
+				if rattype == "Armored":
+					global_transform = global_transform.interpolate_with(lookat, -10 * delta)
+				rotation.x = 0
+				rotation.z = 0
+			
+			#rotate head
+			if playersee == true:
+				var headdir:Vector3 = playerpos-position
+				if -global_basis.z.dot(headdir)>0.25:
+					$rat_legged/Armature/Head.look_at(character.position)
+					$rat_legged/Armature/Head.rotate(Vector3.UP, deg_to_rad(90))
+					$rat_legged/Armature/Head.rotate(Vector3.BACK, deg_to_rad(-3))
+					$rat_legged/Armature/Head.rotation += add_head_rot
+			elif $rat_legged/Armature/Head.rotation_degrees != Vector3(0,-90,-3):
+				$rat_legged/Armature/Head.rotation_degrees = Vector3(0,-90,-3)
 
-		#reset lastcheck
-		if lastcheck > 6:
-			lastcheck = 0
+			#reset lastcheck
+			if lastcheck > 6:
+				lastcheck = 0
 	else:
 		
 		deathtime += delta

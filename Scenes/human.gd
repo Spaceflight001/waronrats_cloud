@@ -127,6 +127,9 @@ func reload() -> void:
 				else:
 					$NPCGunNode/Thompson/AnimationPlayer.play("StartReload")
 
+func _ready() -> void:
+	$humanoid/GasMask.hide()
+
 func _physics_process(delta: float) -> void:
 	
 	lastfire += delta
@@ -137,8 +140,6 @@ func _physics_process(delta: float) -> void:
 	linear_velocity.x *= 0.85
 	linear_velocity.y *= 0.85
 	
-	#var addpos = Vector3(0,0,randf()*9)
-	#addpos.rotated(Vector3.UP, deg_to_rad(randf()*360))
 	var disttoplayer = position.distance_squared_to(character.position)
 	
 	

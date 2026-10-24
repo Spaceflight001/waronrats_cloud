@@ -94,6 +94,96 @@ var swaynoise:FastNoiseLite = FastNoiseLite.new()
 @onready var aimpos:Vector3 = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
 @onready var aimdist:float = unaimpos.distance_to(aimpos)
 
+func melee():
+	
+	var parent:Node = get_parent()
+	if parent.name == "Character":
+		
+		var has_bayonet:bool = false
+		#does it have bayonet?
+		if has_node("GunAnimate/Gun/GunModel/Receiver/Bayonet") and $GunAnimate/Gun/GunModel/Receiver/Bayonet.visible == true:
+			has_bayonet = true
+			#$"../../Camera3D/MeleeRaycast".target_position.z = -4.0
+			#$"../../Camera3D/MeleeRaycast".force_raycast_update()
+		#else:
+			#$"../../Camera3D/MeleeRaycast".target_position.z = -3.0
+			#$"../../Camera3D/MeleeRaycast".force_raycast_update()
+		
+		if lastmelee > melee_cooldown and  $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
+			lastmelee = 0
+			lastfire = -1 + firerate
+			
+			if has_bayonet == false:
+				animplayer.stop()
+				animplayer.play("Melee")
+				parent.camvel += Vector3(0.4,0.6,0)
+				parent.energy -= 0.3
+			else:
+				recoilvelz += 8
+				parent.camvel += Vector3(0.1,0.1,0.3)
+				parent.energy -= 0.2
+			
+			
+			$SwingSound.play(0.1)
+			
+			
+			var parts:Array[Node] = main.get_children(true)
+			for part:Node in parts:
+				
+				#parry projectiles
+				if part.name.begins_with("projectile"):
+					var dist:float = part.position.distance_to(global_position)
+					if dist < 20:
+						$ParrySound.play(0.13)
+						part.linear_velocity += (-parent.get_node("Camera3D").global_basis.z).normalized() * 25
+			
+			#melee rats
+			
+			
+			var dmg:float = melee_damage
+			
+			var ray:RayCast3D = get_node("../Camera3D/MeleeRaycast")
+			var collid:Object = ray.get_collider()
+			if collid != null:
+				
+				
+				#if melee rat
+				if collid.name.begins_with("Rat"):
+					collid.health -= dmg
+					get_node("..").camshake += 1
+					main.feed.emit(str(dmg), Color(1,0.5,0.5))
+					var dir:Vector3 = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
+					collid.linear_velocity += dir + dir * parent.energy * 0.1
+					collid.lastability = 0.0
+					
+					#if rat is lunging, insta death
+					if collid.linear_velocity.length() > 20:
+						if collid.position.direction_to(character.position).dot(collid.linear_velocity.normalized()) > 0.5:
+							collid.health = 0
+					
+					#if collid.rattype == "Armored":
+						##if collid.armor > 0:
+							#collid.get_node("ArmorBreakSound").play()
+						#collid.armor = 0
+						#collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
+						#collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
+						#collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+				
+				#if melee plank barricade
+				elif collid.name.begins_with("Plank"):
+					collid.get_parent().on_zero_health.emit()
+				elif collid.name.begins_with("Glass"):
+					collid.on_zero_health.emit()
+				elif collid.name.begins_with("Door"):
+					if Input.is_action_pressed("sprint"):
+						collid.damage.emit(100)
+					else:
+						collid.damage.emit(10)
+				
+				#if melee buildable
+				if collid.has_node("Buildable"):
+					collid.health -= melee_damage
+
 func _input(event: InputEvent) -> void:
 	
 	var parent:Node = get_parent()
@@ -135,75 +225,7 @@ func _input(event: InputEvent) -> void:
 	
 	#melee logic
 	if event.is_action_pressed("melee"):
-		if parent.name == "Character":
-			
-			if lastmelee > melee_cooldown and  $GunAnimate/Gun/GunModel/AnimationPlayer.current_animation == "":
-				lastmelee = 0
-				lastfire = -1 + firerate
-				animplayer.stop()
-				animplayer.play("Melee")
-				$SwingSound.play(0.1)
-				parent.camvel += Vector3(0.4,0.6,0)
-				
-				var parts:Array[Node] = main.get_children(true)
-				for part:Node in parts:
-					
-					#parry projectiles
-					if part.name.begins_with("projectile"):
-						var dist:float = part.position.distance_to(global_position)
-						if dist < 20:
-							$ParrySound.play(0.13)
-							part.linear_velocity += (-parent.get_node("Camera3D").global_basis.z).normalized() * 25
-				
-				#melee rats
-				
-				
-				var dmg:float = melee_damage
-				
-				var ray:RayCast3D = get_node("../Camera3D/MeleeRaycast")
-				var collid:Object = ray.get_collider()
-				if collid != null:
-					#if melee rat
-					if collid.name.begins_with("Rat"):
-						collid.health -= dmg
-						get_node("..").camshake += 1
-						main.feed.emit(str(dmg), Color(1,0.5,0.5))
-						var dir:Vector3 = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
-						collid.linear_velocity += dir
-						collid.lastability = 0.0
-						
-						#if rat is lunging, insta death
-						if collid.linear_velocity.length() > 20:
-							if collid.position.direction_to(character.position).dot(collid.linear_velocity.normalized()) > 0.5:
-								collid.health = 0
-						
-						#if collid.rattype == "Armored":
-							##if collid.armor > 0:
-								#collid.get_node("ArmorBreakSound").play()
-							#collid.armor = 0
-							#collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
-							#collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
-							#collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
-					
-					#if melee plank barricade
-					if collid.name.begins_with("Plank"):
-						if collid.has_node("../Plank1") and collid.has_node("../Plank2"):
-							var plank1:Node = collid.get_node("../Plank1")
-							var plank2:Node = collid.get_node("../Plank2")
-							plank1.freeze = false
-							plank2.freeze = false
-							collid.get_node("../Plank1/BreakSound").play()
-							collid.get_node("../Plank2/BreakSound").play()
-							plank1.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
-							plank2.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
-							plank1.set_collision_mask_value(1, false)
-							plank2.set_collision_mask_value(1, false)
-							plank1.reparent(main)
-							plank2.reparent(main)
-					
-					#if melee buildable
-					if collid.has_node("Buildable"):
-						collid.health -= melee_damage
+		melee()
 
 func anim_finished(animname:StringName) -> void:
 	if character != null:
@@ -276,15 +298,15 @@ func fire() -> void:
 		bullet.set_physics_process(true)
 	fired += 1
 	
-	#if gunmodel.has_node("CasingSpawn"):
-		##create spent bullet casings
-		#var casing = casingscene.instantiate()
-		#main.add_child(casing)
-		#casing.scale *= 0.5
-		#casing.get_node("Node3D").angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
-		#casing.get_node("Node3D").linear_velocity = parent.velocity - $GunAnimate/Gun/GunModel/CasingSpawn.global_basis.z * 15
-		#casing.get_node("Node3D").rotation = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
-		#casing.position = $GunAnimate/Gun/GunModel/CasingSpawn.global_position
+	if gunmodel.has_node("CasingSpawn"):
+		#create spent bullet casings
+		var casing = casingscene.instantiate()
+		main.add_child(casing)
+		casing.scale *= 0.5
+		casing.get_node("Node3D").angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+		casing.get_node("Node3D").linear_velocity = parent.velocity - $GunAnimate/Gun/GunModel/CasingSpawn.global_basis.z * 15
+		casing.get_node("Node3D").rotation = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+		casing.position = $GunAnimate/Gun/GunModel/CasingSpawn.global_position
 	
 	if fullauto == false:
 		reset = true
@@ -297,13 +319,20 @@ func fire() -> void:
 	#apply recoil to gunmodel and camera
 	var recoilinc:float = 0
 	if Input.is_action_pressed("aim"):
-		recoilvel += (gun_recoil_power + recoilinc) * aim_recoil
-		recoilvelh += randf_range(-400,400)/1600 + recoilinc
-		recoilvelz -= gun_recoil_power*aim_recoil*2
-		rotrecoilvel.x += gun_recoil_power * aim_recoil
-		#gunanimate2.position.z += 0.02
+		
+		if gun_type == "Machine Gun" and character.crouching == true:
+			recoilvel += (gun_recoil_power + recoilinc) * aim_recoil/10
+			recoilvelh += randf_range(-400,400)/1600*aim_recoil/10 + recoilinc
+			recoilvelz -= gun_recoil_power*aim_recoil*2/10
+			parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power)* noise.get_noise_1d(fired)) * aim_recoil / 15
+		else:
+			recoilvel += (gun_recoil_power + recoilinc) * aim_recoil
+			recoilvelh += randf_range(-400,400)/1600 + recoilinc
+			recoilvelz -= gun_recoil_power*aim_recoil*2
+			parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
+		
 		parent.freq = recoil_frequency
-		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
+		parent.camshake += 0.05
 	else:
 		recoilvel += gun_recoil_power + recoilinc
 		recoilvelh += randf_range(-400,400)/800 + recoilinc
@@ -312,6 +341,8 @@ func fire() -> void:
 		#gunanimate2.position.z += 0.04
 		parent.freq = recoil_frequency
 		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
+		parent.camshake += 0.2
+	
 	$GunAnimate/Gun/Smoke.emitting = true
 	if $GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a < 0.7:
 		$GunAnimate/Gun/Smoke.draw_pass_1.material.albedo_color.a += 0.2 * pellets
@@ -379,7 +410,7 @@ func _process(delta: float) -> void:
 	#smoke logic
 	var smoke: GPUParticles3D = $GunAnimate/Gun/Smoke
 	if smoke.draw_pass_1.material.albedo_color.a > 0:
-		smoke.draw_pass_1.material.albedo_color.a -= 0.5*delta*smoke.draw_pass_1.material.albedo_color.a
+		smoke.draw_pass_1.material.albedo_color.a -= 0.1*delta*smoke.draw_pass_1.material.albedo_color.a
 	if smoke.draw_pass_1.material.albedo_color.a <= 0:
 		smoke.emitting = false
 		#smoke.draw_pass_1.material.color.a = clampf(smoke.color.a,0,1)
@@ -394,7 +425,8 @@ func _process(delta: float) -> void:
 		
 		
 		character = parent
-		main.get_node("Character/Camera3D").fov = 75 - unaimpos.distance_to(gunanimate2.position) * zoom
+		position = main.get_node("Character/Camera3D").position
+		main.get_node("Character/Camera3D").fov = 75 - unaimpos.distance_to(gunanimate2.position) * zoom * 40
 		
 		#handle shooting
 		if firing == true and lastfire > (60.0 / firerate):
@@ -485,15 +517,15 @@ func _process(delta: float) -> void:
 	#recoil springs
 	var recoilinc:float = -recoilpos * recoil_frequency
 	recoilvel += recoilinc
-	recoilvel *= 1-delta*7
+	recoilvel *= 1-delta*12
 	
 	var recoilinch:float = -recoilposh * recoil_frequency
 	recoilvelh += recoilinch
-	recoilvelh *= 1-delta*8
+	recoilvelh *= 1-delta*20
 	
-	var recoilincz:float = -recoilposz * recoil_frequency
+	var recoilincz:float = -recoilposz * recoil_frequency * 4
 	recoilvelz += recoilincz
-	recoilvelz *= 1-delta*5
+	recoilvelz *= 1-delta*7
 	
 	var rotrecoilinc:Vector3 = -rotrecoilpos * (recoil_frequency / 2)
 	rotrecoilvel += rotrecoilinc

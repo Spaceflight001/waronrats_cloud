@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://ccvwko4y7wt77" path="res://Scenes/Weapon Models/m1897_shotgun.tscn" id="5_kq7hj"]
 [ext_resource type="AudioStream" uid="uid://brnqf3fyrg3im" path="res://Sounds/footstep concrete.mp3" id="6_0qfo5"]
 [ext_resource type="PackedScene" uid="uid://cre5o4e5ng74h" path="res://Scenes/Weapon Models/lee_enfield.tscn" id="8_mvyft"]
+[ext_resource type="PackedScene" uid="uid://daiid2rjoierl" path="res://Scenes/Weapon Models/lewis_gun.tscn" id="9_w85my"]
+[ext_resource type="PackedScene" uid="uid://buksu2phsv24q" path="res://Scenes/Weapon Models/grenade_cannon.tscn" id="10_q5mnj"]
 [ext_resource type="AudioStream" uid="uid://bdpnyiqimq56d" path="res://Sounds/fist hit.ogg" id="11_l1rcp"]
 [ext_resource type="AudioStream" uid="uid://c110q0m35bhwv" path="res://Sounds/fist swing.ogg" id="12_le1tg"]
 [ext_resource type="AudioStream" uid="uid://2ilelijirniy" path="res://Sounds/Voicelines/smithwack foundtool 1.mp3" id="14_2daya"]
@@ -48,7 +50,7 @@ debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="CenterRaycast" type="RayCast3D" parent="Camera3D" unique_id=1375730767]
 target_position = Vector3(0, 0, -5)
-collision_mask = 3
+collision_mask = 19
 debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Camera3D" unique_id=141478766]
@@ -100,10 +102,12 @@ gun_type = "Submachine Gun"
 gunscene = ExtResource("4_wbia7")
 damage = 40.0
 damagemin = 20.0
+zoom = 1.0
 ammo = 50
 cam_recoil_power = 50.0
 gun_recoil_power = 0.15
 recoil_frequency = 1.6
+melee_damage = 50.0
 melee_cooldown = 0.4
 
 [node name="GunNode4" parent="Storage" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
@@ -118,32 +122,36 @@ fullauto = false
 accuracy = 300.0
 velocity = 300.0
 aimspeed = 3.0
+zoom = 2.0
 ammo_type = ".303 Brit"
 ammo = 10
 capacity = 10
 cam_recoil_power = 30.0
 gun_recoil_power = 0.6
 recoil_frequency = 1.0
+melee_damage = 50.0
 melee_cooldown = 0.4
 
 [node name="GunNode5" parent="Storage" unique_id=1561536770 instance=ExtResource("2_pjt0s")]
 process_mode = 4
 actual_name = "Lewis Gun"
 gun_type = "Machine Gun"
-gunscene = ExtResource("4_wbia7")
+gunscene = ExtResource("9_w85my")
 damage = 110.0
 damagemin = 102.0
-firerate = 520.0
+firerate = 530.0
 accuracy = 100.0
 velocity = 270.0
-aimspeed = 3.0
+aimspeed = 2.0
+zoom = 1.0
 ammo_type = ".303 Brit"
 ammo = 47
 capacity = 47
-cam_recoil_power = 75.0
+cam_recoil_power = 70.0
 gun_recoil_power = 0.3
 aim_recoil = 0.75
-recoil_frequency = 0.9
+recoil_frequency = 1.0
+melee_damage = 50.0
 melee_cooldown = 0.6
 
 [node name="GunNode2" parent="Storage" unique_id=1408962625 instance=ExtResource("2_pjt0s")]
@@ -157,13 +165,38 @@ firerate = 160.0
 accuracy = 50.0
 pellets = 8
 velocity = 120.0
+zoom = 1.0
 ammo_type = "12 Gauge"
 ammo = 6
 capacity = 6
 cam_recoil_power = 200.0
-gun_recoil_power = 1.5
-aim_recoil = 0.6
+gun_recoil_power = 1.2
 recoil_frequency = 1.1
+melee_damage = 50.0
+melee_cooldown = 0.4
+
+[node name="GunNode6" parent="Storage" unique_id=1415402403 instance=ExtResource("2_pjt0s")]
+process_mode = 4
+actual_name = "IGC"
+gun_type = "Special"
+gunscene = ExtResource("10_q5mnj")
+damage = 500.0
+damagemin = 300.0
+firerate = 160.0
+fullauto = false
+accuracy = 20.0
+pellets = 40
+velocity = 50.0
+aimspeed = 2.0
+zoom = 1.0
+ammo_type = "12 Gauge"
+ammo = 1
+capacity = 1
+cam_recoil_power = 300.0
+gun_recoil_power = 5.0
+aim_recoil = 0.7
+recoil_frequency = 0.5
+melee_damage = 50.0
 melee_cooldown = 0.4
 
 [node name="ThrowSound" type="AudioStreamPlayer3D" parent="." unique_id=1918567076]

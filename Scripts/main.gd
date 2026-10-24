@@ -58,6 +58,12 @@ func spawn_specific(type: String, position: Vector3) -> void:
 			resize(ratclone, 0.8)
 			ratclone.health = 85
 		
+		if type == "Soldier":
+			resize(ratclone, 1.5)
+			ratclone.health = 120
+			ratclone.get_node("rat_legged/Armature/Head/Helmet").visible = true
+			ratclone.get_node("rat_legged/Armature/Rig").visible = true
+		
 		if type == "Spring":
 			ratclone.get_node("rat_legged/Armature/Head").material_override = load("res://Textures/rat_skin_white.tres")
 			ratclone.get_node("rat_legged/Armature/Skeleton3D/Body").material_override = load("res://Textures/rat_skin_white.tres")
@@ -75,25 +81,31 @@ func spawn_specific(type: String, position: Vector3) -> void:
 			ratclone.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = true
 		
 		if type == "Bomber":
-			ratclone.get_node("rat_legged/Armature/Head/Flat Cap").show()
+			ratclone.get_node("rat_legged/Armature/BombRig").show()
 
 #spawn rats function
 func spawn_random() -> void:
+	#decide the spawn position
+	var spawn = $NavigationRegion3D2/Environment/RatSpawns.get_children().pick_random()
+	
+	
 	#decide the rat type
 	if RatType.size() > 0:
 		var norm:int = randi_range(1,2)
 		if norm == 1:
 			var type:String = RatType.pick_random()
-			spawn_specific(type, $RatSpawn.position + Vector3(randf_range(-4,4),2, randf_range(-4,4)))
+			spawn_specific(type, spawn.position + Vector3(randf_range(-4,4),2, randf_range(-4,4)))
 	else:
 		spawn_specific("Normal", Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
 
 func spawn_horde(type: String) -> void:
+	var pos: Vector3 = $NavigationRegion3D2/Environment/RatSpawns.get_children().pick_random().position
+	
 	if type == null:
 		type= RatType.pick_random()
 		
 	for i in 20:
-		spawn_specific(type, Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
+		spawn_specific(type, pos + Vector3(randf_range(-4,4),randf_range(0,1), randf_range(-4,4)))
 
 func  _input(event: InputEvent) -> void:
 	#freemouse
@@ -123,7 +135,7 @@ func start_game() -> void:
 		RatType.clear()
 		wave = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		$WaveTimer.start(4)
+		$WaveTimer.start(6)
 		$Character.axis_lock_linear_y = false
 		$Character/Camera3D.rotation = Vector3(0,90,0)
 		$Character.health = 100
@@ -133,6 +145,12 @@ func start_game() -> void:
 		$Character/Camera3D.current = true
 		$Character.velocity = Vector3.ZERO
 		$Buttons/DeathPanel.hide()
+		
+		$NavigationRegion3D2/Environment.free()
+		var newenv = load("res://Scenes/birmingham.tscn").instantiate()
+		$NavigationRegion3D2.add_child(newenv)
+		newenv.name = "Environment"
+		newenv.position.y = -2.0
 		
 		#for i in 2:
 			#spawn_random()

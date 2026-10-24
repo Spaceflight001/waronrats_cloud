@@ -16,6 +16,8 @@ signal say
 
 
 @export var health: float = 100.0
+@export var energy: float = 10.0
+
 @export var speed: float = 10.0
 @export var speedmult: float = 1.0
 @export var progress: float = 0.0
@@ -27,6 +29,7 @@ var lastmelee:float = 0.0
 var tinnitus_level: float = 0.0
 
 @export var knocked: bool = false
+@export var crouching: bool = false
 
 #camera shake variables
 @export var camshake: float = 0.0
@@ -168,6 +171,14 @@ func equip(index: int) -> void:
 				unequip()
 				$".."/Buttons.currenttool = null
 
+func interact() -> void:
+	var collider = $Camera3D/CenterRaycast.get_collider()
+	
+	if collider != null:
+		if collider.has_signal("interact"):
+			collider.interact.emit()
+			#collider.linear_velocity += position.direction_to(collider.position)*10
+
 
 func _input(event: InputEvent) -> void:
 	
@@ -187,12 +198,25 @@ func _input(event: InputEvent) -> void:
 			camera.get_node("SpotLight3D").rotation.x += event.relative.y * 0.0005
 			camera.get_node("SpotLight3D").rotation.y += event.relative.x * 0.0005
 	
-	if event.is_action("aim"):
+	elif event.is_action("aim"):
 		aimtime = 0.0
 		speed = 6.0 * speedmult
 	
+	elif event.is_action_pressed("interact"):
+		interact()
+	
+	elif event.is_action_pressed("crouch"):
+		if crouching == false:
+			crouching = true
+			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12-0.6,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			create_tween().tween_property($Camera3D, "position", Vector3(0,-0.1,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		else:
+			crouching = false
+			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			create_tween().tween_property($Camera3D, "position", Vector3(0,0.5,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	
 	#fist logic
-	if event.is_action_pressed("melee") and has_node("GunNode") == false:
+	elif event.is_action_pressed("melee") and has_node("GunNode") == false:
 		if lastmelee > 0.5:
 			lastmelee = 0
 			camvel += Vector3(0.2,0,0)
@@ -267,7 +291,7 @@ func _input(event: InputEvent) -> void:
 				$FistSwingSound.play()
 	
 	#open inventory logic
-	if event.is_action_pressed("inventory"):
+	elif event.is_action_pressed("inventory"):
 		if axis_lock_linear_y == false:
 			camlookdown = not camlookdown
 			unequip()
@@ -277,7 +301,7 @@ func _input(event: InputEvent) -> void:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	#shut inventory if esc pressed
-	if event.is_action_pressed("escape"):
+	elif event.is_action_pressed("escape"):
 		if camlookdown == true:
 			camlookdown = false
 	
@@ -327,6 +351,9 @@ func _physics_process(delta: float) -> void:
 	lastequip += delta
 	lastjump += delta
 	lastmelee += delta
+	
+	if energy < 0:
+		energy = 0
 	
 	var threat_bonus:float = clampf(1.0 + main.threat_meter/180,1,2)
 	
@@ -428,6 +455,8 @@ func _physics_process(delta: float) -> void:
 	
 	# handle sprinting
 	if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
+		energy -= 1*delta
+		
 		movcamvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.005
 		footsteps.pitch_scale = 1.7*speedmult*threat_bonus
 		if Input.is_action_pressed("fire") == false:
@@ -440,7 +469,12 @@ func _physics_process(delta: float) -> void:
 		if speed > 4*speedmult*threat_bonus:
 			speed -= accel * delta
 		elif speed != 4*speedmult*threat_bonus:
-			speed = 4*speedmult*threat_bonus
+			speed += 4*speedmult*threat_bonus
+	
+	
+	if crouching == true and speed > 2*speedmult*threat_bonus:
+		footsteps.pitch_scale = 0.8*speedmult*threat_bonus
+		speed = 2
 	
 	#handle aiming
 	if Input.is_action_pressed("aim"):
@@ -465,8 +499,6 @@ func _physics_process(delta: float) -> void:
 			var chanvel:Vector3 = velocity
 			velocity.x = (chanvel.normalized() * speed*speedmult).x
 			velocity.z = (chanvel.normalized() * speed*speedmult).z
-			#velocity.x = velocity.x * 0.9
-			#velocity.z = velocity.z * 0.9
 		
 		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.01
 	else:
@@ -480,7 +512,7 @@ func _physics_process(delta: float) -> void:
 	#camera recoil spring logic
 	var caminc:Vector3 = -camoff * freq
 	camvel += caminc
-	camvel *= 1-delta*3
+	camvel *= 1-delta*7
 	
 	var movcaminc:Vector3 = -movcamoff * 0.75
 	movcamvel += movcaminc
@@ -537,7 +569,7 @@ func _physics_process(delta: float) -> void:
 	tinnitus_level *= 0.97
 	tinnitus_level = clampf(tinnitus_level, 0, 8)
 	AudioServer.get_bus_effect(1,1).cutoff_hz = clampf(20500.0 - tinnitus_level * 2000, 20500, 3000)
-	$Tinnitus.volume_db = -70 + tinnitus_level ** 1.7
+	$Tinnitus.volume_db = -80 + tinnitus_level ** 1.9
 	
 
 #say voicelines

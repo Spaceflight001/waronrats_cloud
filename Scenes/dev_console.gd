@@ -38,6 +38,15 @@ func _on_text_submitted(new_text: String) -> void:
 				main.command.emit("!ammo", splits[1])
 				printout("gave ammo to smithwack")
 		
+		if splits[0] == "!countrat":
+			var rats: int = 0
+			
+			for node in main.get_children():
+				if node.name.begins_with("Rat"):
+					rats += 1
+			
+			printout("there are " + str(rats) + " rats")
+		
 		if splits[0] == "!freeus":
 			main.command.emit("!freeus", "")
 			printout("LETS GOOOO")

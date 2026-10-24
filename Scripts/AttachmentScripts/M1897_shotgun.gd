@@ -4,7 +4,7 @@ signal attachment_change
 
 #@export var bayonet: String = "None"
 #@export var barrel: String = "Default"
-var ammo = "Buckshot"
+var ammo:String = "Buckshot"
 
 
 func _on_attachment_change(att: String, change: bool) -> void:

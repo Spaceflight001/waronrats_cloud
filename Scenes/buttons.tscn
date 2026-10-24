@@ -39,8 +39,24 @@ font_size = 50
 font_color = Color(1, 0.26000598, 0.2008352, 1)
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p1pc"]
-bg_color = Color(0, 0.7313913, 0.20906562, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wpf7i"]
+bg_color = Color(0.106126174, 0.106126174, 0.106126174, 0.51900005)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fdne"]
+bg_color = Color(0, 0.725592, 0.19567806, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptglm"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="Gradient" id="Gradient_g606t"]
+colors = PackedColorArray(0.5529556, 0.55295557, 0.55295557, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_imwjq"]
+gradient = SubResource("Gradient_g606t")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1xhbf"]
+texture = SubResource("GradientTexture2D_imwjq")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5sm3h"]
 bg_color = Color(1, 1, 1, 1)
@@ -237,10 +253,31 @@ offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 12
-theme_override_styles/fill = SubResource("StyleBoxFlat_3p1pc")
+theme_override_styles/background = SubResource("StyleBoxFlat_wpf7i")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3fdne")
 value = 50.0
 allow_greater = true
 allow_lesser = true
+
+[node name="EnergyBar" type="ProgressBar" parent="." unique_id=1724412932]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -16.0
+offset_right = 142.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_ptglm")
+theme_override_styles/fill = SubResource("StyleBoxTexture_1xhbf")
+value = 100.0
+allow_greater = true
+allow_lesser = true
+show_percentage = false
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=160871714]
 anchors_preset = 7

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bxhwdcxd37vgv"
+path="res://.godot/imported/eat crispy.ogg-a1584b02592b6b29c0a91d1d1772c9ff.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/eat crispy.ogg"
+dest_files=["res://.godot/imported/eat crispy.ogg-a1584b02592b6b29c0a91d1d1772c9ff.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

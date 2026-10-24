@@ -128,21 +128,12 @@ func _physics_process(delta: float) -> void:
 				destroy = true
 			
 			#if it hit a destructible plank
-			elif collider.name.begins_with("Plank"):
-				if collider.has_node("../Plank1") and collider.has_node("../Plank2"):
-					var plank1:Node3D = collider.get_node("../Plank1")
-					var plank2:Node3D = collider.get_node("../Plank2")
-					plank1.freeze = false
-					plank2.freeze = false
-					collider.get_node("../Plank1/BreakSound").play()
-					collider.get_node("../Plank2/BreakSound").play()
-					plank1.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
-					plank2.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
-					plank1.set_collision_mask_value(1, false)
-					plank2.set_collision_mask_value(1, false)
-					plank1.reparent(main)
-					plank2.reparent(main)
-					position = nextpos
+			if collider.name.begins_with("Plank"):
+				collider.get_node("..").on_zero_health.emit()
+				position = nextpos
+			elif collider.name.begins_with("Glass"):
+				collider.on_zero_health.emit()
+				position = nextpos
 			
 			else:
 				destroy = true 

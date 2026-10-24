@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cii1xr4sh61ae"
+path="res://.godot/imported/wood smash 3.mp3-4b78f084d34eaad18d0cf5da420d1166.mp3str"
+
+[deps]
+
+source_file="res://Sounds/wood smash 3.mp3"
+dest_files=["res://.godot/imported/wood smash 3.mp3-4b78f084d34eaad18d0cf5da420d1166.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

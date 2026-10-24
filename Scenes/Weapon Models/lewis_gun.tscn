@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://daiid2rjoierl"]
+
+[ext_resource type="PackedScene" uid="uid://dqhj37ps8jtmw" path="res://Models/lewis gun.glb" id="1_vmxcs"]
+[ext_resource type="AudioStream" uid="uid://bj8ecywkiqtxh" path="res://Sounds/lee enfield shoot.ogg" id="2_sh1dp"]
+[ext_resource type="Script" uid="uid://4o34dvh2cwhx" path="res://Scenes/Weapon Models/lewis_gun.gd" id="2_vmxcs"]
+
+[node name="lewis gun" unique_id=1431003409 instance=ExtResource("1_vmxcs")]
+script = ExtResource("2_vmxcs")
+
+[node name="Bolt" parent="Receiver" parent_id_path=PackedInt32Array(1751154211) index="4" unique_id=1486484093]
+transform = Transform3D(2.628524e-08, 0.27622026, 0, -0.1469977, 4.9392035e-08, 0, 0, 0, 0.1469977, -2.4912145, 0.6406279, 3.6734935e-08)
+
+[node name="LeftArm" parent="Receiver" parent_id_path=PackedInt32Array(1751154211) index="24" unique_id=570121045]
+transform = Transform3D(-9.8769604e-08, 0.81713617, -0.5764447, -1, -1.6292068e-07, -5.9604645e-08, -1.4261988e-07, 0.5764447, 0.81713617, 2.717789, 0.5002485, -0.26274002)
+
+[node name="Magazine" parent="Receiver" parent_id_path=PackedInt32Array(1751154211) index="25" unique_id=454815727]
+transform = Transform3D(1.1940641, 0, -0.31994858, 0, 0.17784658, 0, 0.31994858, 0, 1.1940641, 0.25512853, 1.4296541, 0)
+
+[node name="RightArm" parent="Receiver" parent_id_path=PackedInt32Array(1751154211) index="26" unique_id=313794295]
+transform = Transform3D(1.1025709e-07, 0.8638558, 0.50373924, -1, 7.54979e-08, 8.940697e-08, 3.9203467e-08, -0.50373924, 0.8638558, -1.7633955, -0.0739357, 0.08918184)
+
+[node name="CasingSpawn" type="Marker3D" parent="." index="1" unique_id=1420618214]
+transform = Transform3D(1.0692, 0, 0, 0, -1.3681537, 0, 0, 0, -0.77411085, -1.5123122, 0.9169924, 0.1386838)
+
+[node name="AimPosition" type="Marker3D" parent="." index="2" unique_id=427113952]
+transform = Transform3D(-4.6736208e-08, -1.0691996, -4.154328e-08, 1.0691997, -4.673619e-08, -4.1543334e-08, 4.6736243e-08, -4.673622e-08, 0.95040005, -5.4185915, 1.7327983, 0.0010837559)
+
+[node name="AimPosition2" type="Marker3D" parent="." index="3" unique_id=1370668260]
+transform = Transform3D(-4.6736208e-08, -1.0691996, -4.154328e-08, 1.0691997, -4.673619e-08, -4.1543334e-08, 4.6736243e-08, -4.673622e-08, 0.95040005, -5.398591, 1.4327984, 0.0010837559)
+
+[node name="Origin" type="Marker3D" parent="." index="4" unique_id=1226808452]
+transform = Transform3D(-4.673622e-08, -1.0692, -4.1543284e-08, 1.0692, -4.673622e-08, -4.154335e-08, 4.6736265e-08, -4.6736265e-08, 0.95040005, 10.357525, 1.0172894, 0.0010836292)
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1955630868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17612791, -0.03836763, 0.0010837559)
+stream = ExtResource("2_sh1dp")
+volume_db = 1.0
+max_polyphony = 100
+
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

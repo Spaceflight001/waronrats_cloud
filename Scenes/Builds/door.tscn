@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://y7pv5466i3vl"]
+
+[ext_resource type="Script" uid="uid://nh5731g4q56u" path="res://Scenes/Builds/door.gd" id="1_6wedj"]
+[ext_resource type="Material" uid="uid://r0mt1cltmssx" path="res://Textures/wooden_plank.tres" id="1_7k7m4"]
+[ext_resource type="Material" uid="uid://dkxohl5jmaqob" path="res://Textures/metal.tres" id="2_h06p0"]
+[ext_resource type="AudioStream" uid="uid://cifihjc1kjtt5" path="res://Sounds/open door.mp3" id="3_h06p0"]
+[ext_resource type="AudioStream" uid="uid://ddced6gpsn28w" path="res://Sounds/close door.mp3" id="5_o8jfo"]
+[ext_resource type="AudioStream" uid="uid://bt1qrt3430et1" path="res://Sounds/door slam.mp3" id="6_o8jfo"]
+[ext_resource type="AudioStream" uid="uid://4sts8q5mf04f" path="res://Sounds/wood smash 2.mp3" id="7_d1661"]
+[ext_resource type="AudioStream" uid="uid://cii1xr4sh61ae" path="res://Sounds/wood smash 3.mp3" id="8_ss2hu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4kxuq"]
+material = ExtResource("1_7k7m4")
+size = Vector3(0.2, 4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2vbjt"]
+material = ExtResource("1_7k7m4")
+size = Vector3(0.7, 0.4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6wedj"]
+material = ExtResource("1_7k7m4")
+size = Vector3(0.7, 1.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o8jfo"]
+size = Vector3(1.95, 3.95, 0.1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4kxuq"]
+material = ExtResource("2_h06p0")
+radius = 0.08
+height = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+
+[node name="Door" type="Node3D" unique_id=918500242]
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=690111471]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 0, 0)
+node_a = NodePath("../Door")
+node_b = NodePath("../DoorHinge")
+params/bias = 0.99
+angular_limit/enable = true
+angular_limit/upper = 0.0
+angular_limit/lower = -0.0017453292
+
+[node name="Door" type="RigidBody3D" parent="." unique_id=990874876]
+rotation_edit_mode = 2
+collision_layer = 2
+collision_mask = 7
+inertia = Vector3(0, 0.1, 0)
+can_sleep = false
+script = ExtResource("1_6wedj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Door" unique_id=1518930927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 7.450581e-09)
+mesh = SubResource("BoxMesh_4kxuq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Door" unique_id=1235538277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0, 7.450581e-09)
+mesh = SubResource("BoxMesh_4kxuq")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Door" unique_id=1920036759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 1.4901161e-08)
+mesh = SubResource("BoxMesh_4kxuq")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Door" unique_id=1967700770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, -1.8000001, 7.450581e-09)
+mesh = SubResource("BoxMesh_2vbjt")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Door" unique_id=1859995748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45000005, -1.8000001, 1.4901161e-08)
+mesh = SubResource("BoxMesh_2vbjt")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Door" unique_id=1525207856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.8000001, 1.4901161e-08)
+mesh = SubResource("BoxMesh_2vbjt")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Door" unique_id=286045421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45000005, 0.90000015, 1.4901161e-08)
+mesh = SubResource("BoxMesh_6wedj")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Door" unique_id=1577217919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.90000015, 1.4901161e-08)
+mesh = SubResource("BoxMesh_6wedj")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Door" unique_id=1368640933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, -0.8999999, 1.4901161e-08)
+mesh = SubResource("BoxMesh_6wedj")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Door" unique_id=964102658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45000005, -0.8999999, 1.4901161e-08)
+mesh = SubResource("BoxMesh_6wedj")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Door" unique_id=2011185926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45000005, 1.8000001, 1.4901161e-08)
+mesh = SubResource("BoxMesh_2vbjt")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Door" unique_id=2103266012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, -1.4901161e-08, 1.1175871e-08)
+mesh = SubResource("BoxMesh_2vbjt")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Door" unique_id=1027791862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45000005, 0, 1.4901161e-08)
+mesh = SubResource("BoxMesh_2vbjt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door" unique_id=804684065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7055225e-08, 1.1920929e-07, 0.050000012)
+shape = SubResource("BoxShape3D_o8jfo")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Door" unique_id=599568222]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.90000004, 0, 0)
+mesh = SubResource("CapsuleMesh_4kxuq")
+
+[node name="OpenDoor" type="AudioStreamPlayer3D" parent="Door" unique_id=337600142]
+stream = ExtResource("3_h06p0")
+
+[node name="CloseDoor" type="AudioStreamPlayer3D" parent="Door" unique_id=1809700062]
+stream = ExtResource("5_o8jfo")
+
+[node name="SlamDoor" type="AudioStreamPlayer3D" parent="Door" unique_id=1646825169]
+stream = ExtResource("6_o8jfo")
+
+[node name="BreakDoor" type="AudioStreamPlayer3D" parent="Door" unique_id=113366269]
+stream = ExtResource("7_d1661")
+
+[node name="BreakDoor2" type="AudioStreamPlayer3D" parent="Door" unique_id=1813325892]
+stream = ExtResource("8_ss2hu")
+
+[node name="DoorHinge" type="StaticBody3D" parent="." unique_id=37628064]
+collision_layer = 0
+collision_mask = 0
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorHinge" unique_id=1547566527]
+shape = SubResource("BoxShape3D_4kxuq")
+disabled = true
+
+[connection signal="damage" from="Door" to="Door" method="_on_damage"]
+[connection signal="interact" from="Door" to="Door" method="_on_interact"]

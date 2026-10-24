@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://3yt4xxm6yfln"]
+
+[ext_resource type="Material" uid="uid://dkxohl5jmaqob" path="res://Textures/metal.tres" id="1_v6oq8"]
+[ext_resource type="Script" uid="uid://c6ry7rqfgv87n" path="res://Scenes/Props/glass.gd" id="2_sc7g1"]
+[ext_resource type="AudioStream" uid="uid://b25j3pfe15ieg" path="res://Sounds/glass break.mp3" id="3_kbhoy"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4kxuq"]
+material = ExtResource("1_v6oq8")
+top_radius = 0.2
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mti6b"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 5.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_4kxuq"]
+material = SubResource("StandardMaterial3D_mti6b")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
+radius = 0.3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dbpwt"]
+emission_shape_scale = Vector3(0.5, 0.5, 0.5)
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -91.399994
+angle_max = 632.7
+inherit_velocity_ratio = 1.0
+spread = 180.0
+initial_velocity_max = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10ujy"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 0.518)
+roughness = 0.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="PrismMesh" id="PrismMesh_vcyxs"]
+material = SubResource("StandardMaterial3D_10ujy")
+left_to_right = 0.1
+size = Vector3(0.5, 0.5, 0.01)
+
+[node name="CeilingLamp" type="Node3D" unique_id=1309543054]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=831489885]
+mesh = SubResource("CylinderMesh_4kxuq")
+
+[node name="Glass" type="StaticBody3D" parent="." unique_id=1840062903]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("2_sc7g1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Glass" unique_id=1071119685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("SphereMesh_4kxuq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Glass" unique_id=1668851169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("SphereShape3D_4kxuq")
+
+[node name="Light" type="OmniLight3D" parent="Glass" unique_id=1898364180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+light_energy = 3.747
+distance_fade_enabled = true
+distance_fade_shadow = 30.0
+omni_range = 20.0
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Glass" unique_id=1781647296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+emitting = false
+amount = 3
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 1000, 1000, 100)
+process_material = SubResource("ParticleProcessMaterial_dbpwt")
+draw_pass_1 = SubResource("PrismMesh_vcyxs")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Glass" unique_id=687204754]
+stream = ExtResource("3_kbhoy")
+pitch_scale = 2.0
+max_distance = 300.0
+
+[connection signal="on_zero_health" from="Glass" to="Glass" method="_on_on_zero_health"]

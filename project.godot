@@ -160,19 +160,24 @@ crouch={
 3d_physics/layer_2="wall"
 3d_physics/layer_3="rats"
 3d_physics/layer_4="pickables"
+3d_physics/layer_5="props"
 
 [physics]
 
 3d/run_on_separate_thread=true
 common/max_physics_steps_per_frame=2
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/joints/world_node=1
+common/physics_interpolation=true
 
 [rendering]
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+driver/threads/thread_model=2
 lights_and_shadows/directional_shadow/size=2048
 environment/ssao/quality=1
 environment/ssil/quality=1
 anti_aliasing/quality/use_debanding=true
+scaling_3d/fsr_sharpness=2.0
 environment/glow/upscale_mode=0

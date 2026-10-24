@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://buksu2phsv24q"]
+
+[ext_resource type="PackedScene" uid="uid://d1iu30kcckq6w" path="res://Models/grenade cannon.glb" id="1_vm2q2"]
+[ext_resource type="AudioStream" uid="uid://dnhv26kkihk6c" path="res://Sounds/cannon.mp3" id="2_vh1i4"]
+[ext_resource type="AudioStream" uid="uid://cxr2km7kx22fq" path="res://Sounds/Reloads/bolt cycle 1.ogg" id="3_njeja"]
+
+[sub_resource type="Animation" id="Animation_f1yxa"]
+resource_name = "Fire"
+length = 0.5416667
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightArm")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -1.7633955, -0.07393566, 0.08918196)
+tracks/1/type = "position_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftArm")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 2.6981502, 0.1268482, -0.036863066, 0.06666667, 1, 2.6981502, 0.1268482, -0.036863066, 0.1, 1, 2.6758668, 0.1268482, -0.036863066, 0.13333334, 1, 2.6101072, 0.1268482, -0.036863066, 0.16666667, 1, 2.4807694, 0.1268482, -0.036863066, 0.2, 1, 2.279321, 0.1268482, -0.036863066, 0.23333333, 1, 2.038579, 0.1268482, -0.036863066, 0.26666668, 1, 1.7709672, 0.1268482, -0.036863066, 0.3, 1, 1.5767922, 0.1268482, -0.036863066, 0.33333334, 1, 1.6442424, 0.1268482, -0.036863066, 0.36666667, 1, 1.8128676, 0.1268482, -0.036863066, 0.4, 1, 2.0194335, 0.1268482, -0.036863066, 0.43333334, 1, 2.2386465, 0.1268482, -0.036863066, 0.46666667, 1, 2.4452121, 0.1268482, -0.036863066, 0.5, 1, 2.6138377, 0.1268482, -0.036863066, 0.5416667, 1, 2.6981502, 0.1268482, -0.036863066)
+
+[sub_resource type="Animation" id="Animation_shw0u"]
+resource_name = "RightArmAction"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightArm")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.824353, -0.07393566, 0.08918196)
+tracks/1/type = "position_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftArm")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 2.6981502, 0.1268482, -0.036863066)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vm2q2"]
+_data = {
+&"Fire": SubResource("Animation_f1yxa"),
+&"RightArmAction": SubResource("Animation_shw0u")
+}
+
+[node name="grenade cannon" unique_id=361275254 instance=ExtResource("1_vm2q2")]
+
+[node name="Cube" parent="." index="0" unique_id=1451302498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.59102863, -0.65439665, 1.6098241, 0)
+visible = false
+
+[node name="RightArm" parent="." index="1" unique_id=1146023799]
+transform = Transform3D(-1.1920929e-07, 0.86385584, 0.50373924, -1, -1.1920929e-07, 0, 2.9802322e-08, -0.5037392, 0.8638558, -1.7633955, -0.07393566, 0.08918196)
+
+[node name="LeftArm" parent="." index="2" unique_id=779066072]
+transform = Transform3D(1.1920929e-07, 0.81713617, -0.5764447, -1, 1.1920929e-07, -5.9604645e-08, 0, 0.5764447, 0.81713617, 2.6981502, 0.1268482, -0.036863066)
+
+[node name="AimPosition" type="Marker3D" parent="." index="10" unique_id=432385360]
+transform = Transform3D(-4.6736208e-08, -1.0691996, -4.154328e-08, 1.0691997, -4.673619e-08, -4.1543334e-08, 4.6736243e-08, -4.673622e-08, 0.95040005, -3.6190004, 1.971, 0.001)
+
+[node name="Origin" type="Marker3D" parent="." index="11" unique_id=776546869]
+transform = Transform3D(-4.673622e-08, -1.0692, -4.1543284e-08, 1.0692, -4.673622e-08, -4.154335e-08, 4.6736265e-08, -4.6736265e-08, 0.95040005, 6.057525, 1.3172894, 0.0010836292)
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="12" unique_id=1696913057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17612791, -0.03836763, 0.0010837559)
+stream = ExtResource("2_vh1i4")
+volume_db = 80.0
+max_db = 6.0
+max_polyphony = 100
+
+[node name="CycleSound" type="AudioStreamPlayer3D" parent="." index="13" unique_id=744385272]
+stream = ExtResource("3_njeja")
+volume_db = -3.0
+max_db = 0.0
+pitch_scale = 0.9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="14" unique_id=1495610656]
+libraries/ = SubResource("AnimationLibrary_vm2q2")

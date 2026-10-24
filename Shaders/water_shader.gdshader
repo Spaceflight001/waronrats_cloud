@@ -23,6 +23,19 @@ uniform float water_transparency : hint_range(0.0, 1.0, 0.01) = 0.05;
 //
 ////refraction
 //uniform float refraction_strength : hint_range(0.0, 8.0, 0.001) = 0.5;
+uniform vec3 _triplanar_pos;
+uniform vec3 triplanar_angle = vec3(0,0,0);
+
+//void vertex()
+//{
+  //// initialize the world space sampling coordinate by
+  //// rotating, scaling and offsetting the vertex position.
+  //_triplanar_pos = rotate(triplanar_angle) * VERTEX;
+  //_triplanar_pos *= triplanar_scale;
+  //_triplanar_pos += triplanar_offset;
+//
+  ////...
+//}
 
 void fragment() {
 	float depth = textureLod(depth_texture, SCREEN_UV, 0.0).r;

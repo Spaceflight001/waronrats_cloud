@@ -1,53 +1,62 @@
-res://Textures/rat_skin.tres::e724cb5dc5678a7fab472d30a11b5730::1790442435::res://.godot/exported/133200997/export-c942391a9079687634c315a3664d073e-rat_skin.res
+res://Textures/rat_skin.tres::e724cb5dc5678a7fab472d30a11b5730::1792760268::res://.godot/exported/133200997/export-c942391a9079687634c315a3664d073e-rat_skin.res
 res://Textures/metal.tres::0a43c3859c0a97c9a37d35ad6a473f5f::1777618968::res://.godot/exported/133200997/export-aa05d35445119753f8ab485b41d4d5e7-metal.res
-res://Textures/grass.tres::4331f89f1633a0b99abccabb920b0ac3::1790442435::res://.godot/exported/133200997/export-065b6ebf4080ec4c93f47e5226b97d4f-grass.res
+res://Textures/grass.tres::4331f89f1633a0b99abccabb920b0ac3::1792760268::res://.godot/exported/133200997/export-065b6ebf4080ec4c93f47e5226b97d4f-grass.res
 res://Textures/damaged.tres::28e0af0fd7446a1d0c5f321f9d45558d::1777994608::res://.godot/exported/133200997/export-b8b0b46ca6b50c069844a36997a4f887-damaged.res
-res://Textures/menu_buttons.tscn::578c558ae9e91e76d8453bb8eb29f923::1785935330::res://.godot/exported/133200997/export-baf2589e1a7a23a8a8d5ef42ea9d60ba-menu_buttons.scn
+res://Textures/menu_buttons.tscn::578c558ae9e91e76d8453bb8eb29f923::1792828204::res://.godot/exported/133200997/export-baf2589e1a7a23a8a8d5ef42ea9d60ba-menu_buttons.scn
 res://rat_skin.tres::a3391d9178a0e5ba00d38186c63cf8dd::1775319185::res://.godot/exported/133200997/export-a6da98bea5aba20bcfab3e597fc6490d-rat_skin.res
-res://Models/best_rat.tscn::8b55498ecd5c22d50448bad23d81d553::1790236459::res://.godot/exported/133200997/export-258eef1d61df2c460dadb9e412cad30f-best_rat.scn
+res://Models/best_rat.tscn::119f58df137a114145a391dc28f7c620::1792807178::res://.godot/exported/133200997/export-258eef1d61df2c460dadb9e412cad30f-best_rat.scn
 res://Textures/blood.tres::9f5dd4d731d2f05cad72b0f7e7c0ea4f::1790160248::res://.godot/exported/133200997/export-66fc23ee8b93aba02537715383114539-blood.res
-res://default_bus_layout.tres::f1e8a358f75d8a4e3d78ebb9e1c4ed48::1790440820::res://.godot/exported/133200997/export-19246414aa9fb561ced4b8dce477acec-default_bus_layout.res
+res://default_bus_layout.tres::f1e8a358f75d8a4e3d78ebb9e1c4ed48::1792760230::res://.godot/exported/133200997/export-19246414aa9fb561ced4b8dce477acec-default_bus_layout.res
 res://Scenes/Builds/wooden_block.tscn::9e2c7e13f0b6dd841d49d153e2582d88::1782990857::res://.godot/exported/133200997/export-ffb1be21029cc51c7f1dd66517c45162-wooden_block.scn
 res://Scenes/Weapon Models/flamethrower.tscn::fb4e6c5a21ab88e56520bb622b8d3013::1786790451::res://.godot/exported/133200997/export-fbeab6eb3732f6b97b84c9782093952a-flamethrower.scn
-res://Scenes/Weapon Models/m1897_shotgun.tscn::34366951d7b51116ac08d7a933b48ac1::1790171435::res://.godot/exported/133200997/export-2e8f1c4538b90407414a5304e23e324a-m1897_shotgun.scn
-res://Scenes/Weapon Models/thompson.tscn::c2ac264fb75a948e882d3508803289a2::1789718413::res://.godot/exported/133200997/export-1eda8521299385ab7a2734105943f611-thompson.scn
-res://Scenes/ammo_crate.tscn::7dc2a39885bed4057d2525162267e1da::1788070981::res://.godot/exported/133200997/export-9965e893cc449c72150ab8b296b89d64-ammo_crate.scn
-res://Scenes/barricade.tscn::3af740109119a327c54161038c6da041::1782982811::res://.godot/exported/133200997/export-ba4758ec0f86f9630ab5e2c4c9a6368c-barricade.scn
+res://Scenes/Weapon Models/m1897_shotgun.tscn::34366951d7b51116ac08d7a933b48ac1::1791543563::res://.godot/exported/133200997/export-2e8f1c4538b90407414a5304e23e324a-m1897_shotgun.scn
+res://Scenes/Weapon Models/thompson.tscn::f8b5aca8540b59bc250cad4c48e19ecd::1792325268::res://.godot/exported/133200997/export-1eda8521299385ab7a2734105943f611-thompson.scn
+res://Scenes/ammo_crate.tscn::35b1a7b0dd37af36847c8b25bffa0fc8::1792759692::res://.godot/exported/133200997/export-9965e893cc449c72150ab8b296b89d64-ammo_crate.scn
+res://Scenes/barricade.tscn::82dc3c5db4e53297ec2ce55e05d62eb7::1790777465::res://.godot/exported/133200997/export-ba4758ec0f86f9630ab5e2c4c9a6368c-barricade.scn
 res://Scenes/bestiary.tscn::3f596246e6ea0bc6229d90e485457f0f::1782577649::res://.godot/exported/133200997/export-d6f357456276d99fb7c7f9ef497a1f06-bestiary.scn
 res://Scenes/build_node.tscn::4cfb11e68b3e918850607fa512d9b8a1::1783090100::res://.godot/exported/133200997/export-b0d398c8b36cf19190b1b4fe79a7e72a-build_node.scn
 res://Scenes/bullet.tscn::d901317570fdb0e3ec05fee0877daef8::1786251654::res://.godot/exported/133200997/export-ebb3521b4f0ab2fc80eef1183e18e924-bullet.scn
-res://Scenes/bullet_hit.tscn::3d92005b74ae9c3cd031bc69dbe0ca29::1789717112::res://.godot/exported/133200997/export-0d4f2efbab3a21e05db5568646de2f3f-bullet_hit.scn
-res://Scenes/buttons.tscn::525218b27528e6a685731da62ede74f5::1790431655::res://.godot/exported/133200997/export-59980b0fce3c84ddff6126867f92589b-buttons.scn
+res://Scenes/bullet_hit.tscn::464eb30bf461ddd95aec7b4ce3cd9487::1792751582::res://.godot/exported/133200997/export-0d4f2efbab3a21e05db5568646de2f3f-bullet_hit.scn
+res://Scenes/buttons.tscn::3b11312bb64c343d3aaca4d8515595f8::1792665773::res://.godot/exported/133200997/export-59980b0fce3c84ddff6126867f92589b-buttons.scn
 res://Scenes/casing.tscn::07c8ad7b9ea0ba750ae13c3e5fc5351c::1781001969::res://.godot/exported/133200997/export-9446854a1254c46edb7d1ea97f8244bc-casing.scn
-res://Scenes/character.tscn::af17af00c6839e204db8f8a4df7c2e65::1789882267::res://.godot/exported/133200997/export-78ec84556dfaaee07f5c3febee60df92-character.scn
+res://Scenes/character.tscn::9f159be945f69ceda481d3ac7d4a9c05::1792423228::res://.godot/exported/133200997/export-78ec84556dfaaee07f5c3febee60df92-character.scn
 res://Scenes/explosion.tscn::d91ceeab3c8f49ca81ff48e875ec1f7b::1788072558::res://.godot/exported/133200997/export-684afae0e3e464ad6cc7c587981433c3-explosion.scn
-res://Scenes/gun_node.tscn::df2eb376b006f41296641c6ac87aa2fd::1790001506::res://.godot/exported/133200997/export-0d502ce85e33a4d9d44c6324772e4d75-gun_node.scn
+res://Scenes/gun_node.tscn::98d5baef5396d8d93e78fddb929733e6::1792322653::res://.godot/exported/133200997/export-0d502ce85e33a4d9d44c6324772e4d75-gun_node.scn
 res://Scenes/inventory.tscn::df5175c84edded92ed430204a3445338::1788618655::res://.godot/exported/133200997/export-8cc4086b57f48da850bce4404ebc4bb3-inventory.scn
-res://Scenes/main.tscn::eb3bae8c9dd8faa6a755231ad9730210::1790465471::res://.godot/exported/133200997/export-2ddd04d543d5858e7f20c9299a8b5096-main.scn
-res://Scenes/projectile.tscn::054f1e8c9cd725681a20a9cfee8da5a5::1787496939::res://.godot/exported/133200997/export-b64c75163c60a8ec2698ba95cd24b201-projectile.scn
-res://Scenes/rat.tscn::6f3ca10defa655fb6a9c522449bf68c3::1790425367::res://.godot/exported/133200997/export-20f2046c8d3a9db2c9219ceebfc10b97-rat.scn
+res://Scenes/main.tscn::e02d37dfd20829333fdf4e03081a6f6e::1792828625::res://.godot/exported/133200997/export-2ddd04d543d5858e7f20c9299a8b5096-main.scn
+res://Scenes/projectile.tscn::3bdc89cd5b2169c30a47ad69be844bf7::1792809686::res://.godot/exported/133200997/export-b64c75163c60a8ec2698ba95cd24b201-projectile.scn
+res://Scenes/rat.tscn::0ad2d01056c04961af253195e6453560::1792812184::res://.godot/exported/133200997/export-20f2046c8d3a9db2c9219ceebfc10b97-rat.scn
 res://Scenes/pickable.tscn::3cf749b4a0fba3f3e63b536e73f015cf::1788608471::res://.godot/exported/133200997/export-520f8814bafc219cf0a21dcfd93c392c-pickable.scn
-res://Scenes/settings.tscn::9d93345bdd2fd655357b0d328d125ddc::1788867206::res://.godot/exported/133200997/export-05ec5d85e038ce378b6af9e5c62e3479-settings.scn
+res://Scenes/settings.tscn::c957c7f4c6e99355da22d2ebace59155::1792827969::res://.godot/exported/133200997/export-05ec5d85e038ce378b6af9e5c62e3479-settings.scn
 res://Scenes/throw_node.tscn::0716b438ba164eefc262fc47ba024bfd::1787386616::res://.godot/exported/133200997/export-ef8e0413aee9c7db41a24f9eac89f29f-throw_node.scn
 res://Scenes/use_node.tscn::2f957a6aa41d5082f6d9661d8f1eb2ed::1783746312::res://.godot/exported/133200997/export-e0adb786ee41f42afad1d02aa67534b8-use_node.scn
 res://Textures/crack.tres::585a4e7b55f242a7c5efbda5e7431164::1782964933::res://.godot/exported/133200997/export-019d90156b43000271330b8b6b5918a6-crack.res
 res://Textures/rat_skin_white.tres::cb0e5eddc9292477b62fa912c763fb23::1782861919::res://.godot/exported/133200997/export-e37662ef60a8276e241c49d3a980bd60-rat_skin_white.res
 res://Textures/red_eye.tres::7bcb49e1b161985810a1eef690d20f3e::1790236459::res://.godot/exported/133200997/export-f4f3a58a2661effbea55d1052a0bea2d-red_eye.res
-res://Textures/wooden_plank.tres::df270cef9414921576c67a40a22e8a6b::1790442435::res://.godot/exported/133200997/export-d5890954050b68f3103839390f1b9912-wooden_plank.res
+res://Textures/wooden_plank.tres::df270cef9414921576c67a40a22e8a6b::1792760268::res://.godot/exported/133200997/export-d5890954050b68f3103839390f1b9912-wooden_plank.res
 res://fire.tscn::754a4815f839220fb4aff4d5520ea5e4::1784455019::res://.godot/exported/133200997/export-26355f6214f638a77b31495271d703a5-fire.scn
 res://Scenes/credits.tscn::d3e47ad820e9ffd1f044b1f66bacd3c0::1783610658::res://.godot/exported/133200997/export-0176a4eac7dcdd588b63ce6086dedc2e-credits.scn
 res://Scenes/dev_console.tscn::9d7bc50bacdbdfd06e50a74d87e103b4::1785038657::res://.godot/exported/133200997/export-b00bb15526f7fa1be4e501d77e983518-dev_console.scn
-res://Scenes/Weapon Models/lee_enfield.tscn::95496af694c0132445cfb59f3ec33280::1788002941::res://.godot/exported/133200997/export-e1a5bfb5148af0037af101e04f2dec12-lee_enfield.scn
-res://Scenes/emplacement.tscn::12727ad924d8cfe829be5ec45b780947::1786436249::res://.godot/exported/133200997/export-987554a3f8a86b8b8c65a408b8d84b90-emplacement.scn
+res://Scenes/Weapon Models/lee_enfield.tscn::fbd38556c8b876f8527a0468e8caf947::1792750856::res://.godot/exported/133200997/export-e1a5bfb5148af0037af101e04f2dec12-lee_enfield.scn
+res://Scenes/emplacement.tscn::39a57d2f734fdf744b4118d764c87f98::1791551497::res://.godot/exported/133200997/export-987554a3f8a86b8b8c65a408b8d84b90-emplacement.scn
 res://Scenes/melee_node.tscn::431e70cff6751c1baca278398908ef85::1786845933::res://.godot/exported/133200997/export-7e8d99762927a55a8b411c75aa42b6ea-melee_node.scn
 res://Scenes/plane_computer.tscn::eede585d0f6a5e30fb72337e85eca3a6::1786445879::res://.godot/exported/133200997/export-c7242c56996f59bfc2a189afb17eb207-plane_computer.scn
 res://prop.tscn::ce818690be8204a2372bd9ddc1d4fc9b::1785655201::res://.godot/exported/133200997/export-c9198cbe96b7f18e1a8c34d3f7ad1bff-prop.scn
-res://Scenes/birmingham.tscn::218e6354071f07dcf5c97b770ee4c1e9::1790465076::res://.godot/exported/133200997/export-4b4b61de251d5c97e2c590189406fa99-birmingham.scn
+res://Scenes/birmingham.tscn::6c1ecfb04673ae9d7eb102970c8e02b2::1792808330::res://.godot/exported/133200997/export-4b4b61de251d5c97e2c590189406fa99-birmingham.scn
 res://throw_test.tscn::20307a93d5fcf8b99b049a8a9762007b::1789459136::res://.godot/exported/133200997/export-fb4138786fa537c3a829727a4009499d-throw_test.scn
 res://Models/best_pigeon.tscn::2f0ca57fc8cfd227810d3a69ebca49c2::1790235336::res://.godot/exported/133200997/export-4f284924005099babaac105a24abdd7e-best_pigeon.scn
-res://Scenes/Props/bush.tscn::133202c2db9fef4313bddb4f415aeef9::1790330797::res://.godot/exported/133200997/export-b13aa3488553273e7d4cca4eb5fb7f4e-bush.scn
-res://Scenes/human.tscn::b75804fc9bfa93e70d40834ec8fda13e::1790235333::res://.godot/exported/133200997/export-f3750e371644ff5683ee5f20641529aa-human.scn
+res://Scenes/Props/bush.tscn::d20e31607a4a09cce3b27e9501b8de45::1792666979::res://.godot/exported/133200997/export-b13aa3488553273e7d4cca4eb5fb7f4e-bush.scn
+res://Scenes/human.tscn::d689e0f505b3d11defa4384bbe454f64::1792759641::res://.godot/exported/133200997/export-f3750e371644ff5683ee5f20641529aa-human.scn
 res://Scenes/pigeon.tscn::c6217a050db0dab9a5c314046744a7bb::1789455239::res://.godot/exported/133200997/export-0219ac8247343c2a9377c5bb1be1186f-pigeon.scn
-res://Textures/brick_1.tres::0465838c4815467cdd2c818dfca09a0f::1790442493::res://.godot/exported/133200997/export-fbb32033cce4f6d3ec4bc30a0e931711-brick_1.res
-res://Textures/brick_2.tres::b710bdddc587c52a7200b90d5c83d00f::1790442511::res://.godot/exported/133200997/export-9d3163ca75371659ae5b51d395922fca-brick_2.res
-res://Textures/brick_3.tres::e57b316cfad4e85214529a3da94e3f2e::1790442520::res://.godot/exported/133200997/export-7fdd1fdc525db4fc3ccc0f729298800c-brick_3.res
+res://Textures/brick_1.tres::0465838c4815467cdd2c818dfca09a0f::1792760268::res://.godot/exported/133200997/export-fbb32033cce4f6d3ec4bc30a0e931711-brick_1.res
+res://Textures/brick_2.tres::b710bdddc587c52a7200b90d5c83d00f::1792760268::res://.godot/exported/133200997/export-9d3163ca75371659ae5b51d395922fca-brick_2.res
+res://Textures/brick_3.tres::e57b316cfad4e85214529a3da94e3f2e::1792760268::res://.godot/exported/133200997/export-7fdd1fdc525db4fc3ccc0f729298800c-brick_3.res
+res://Scenes/Builds/door.tscn::31ac91851b6f26665f2e704db3831a9c::1791698022::res://.godot/exported/133200997/export-88297fc2adfb0c999e558ea8ce37d44e-door.scn
+res://Scenes/Props/ceiling_lamp.tscn::2939658efdf21333d1af02edb1beb214::1791088960::res://.godot/exported/133200997/export-3fc18dac9e53d88241eb131874ee194b-ceiling_lamp.scn
+res://Scenes/Props/glass.tscn::6c97691dd5c4378cf511622869aed729::1792809056::res://.godot/exported/133200997/export-4d5a29f6e726af9bbe7139e10038d3ca-glass.scn
+res://Scenes/Weapon Models/grenade_cannon.tscn::793b4f8793f5007dd4bce80a175beb71::1791802434::res://.godot/exported/133200997/export-b88f03d84301f9ddbb0f14b79bd146ff-grenade_cannon.scn
+res://Scenes/Weapon Models/lewis_gun.tscn::c07991a343660ac57cbfd9e29a14f387::1792414740::res://.godot/exported/133200997/export-bf38ce3add50835d26c290b4ad09bf3f-lewis_gun.scn
+res://Scenes/fish_and_chips.tscn::f051ec2d9fdd6a62a235ee254b218e22::1792494402::res://.godot/exported/133200997/export-cebb6232e031e882ad0f026b6d6e38b2-fish_and_chips.scn
+res://Shaders/scope.tres::f80bd916d63e682ad7f96edbf9883515::1792760268::res://.godot/exported/133200997/export-97375a0a876edcdf56a8433f4ee7a1af-scope.res
+res://Textures/glass.tres::fda9443a744a835d40367c36d4f35d12::1790776499::res://.godot/exported/133200997/export-bb4831589fa4d6410f041c5578862eaa-glass.res
+res://Textures/wooden_white.tres::9f6087074b6ce88e4c4906e271d56965::1792760268::res://.godot/exported/133200997/export-9710dfbcdafa3d5b64e22010f1689508-wooden_white.res

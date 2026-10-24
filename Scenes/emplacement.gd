@@ -78,6 +78,7 @@ func _process(delta: float) -> void:
 			camshake += 2
 			var projectile: Node3D = bullet_scene.instantiate()
 			main.add_child(projectile, true)
+			projectile.fuse_type = "Impact"
 			projectile.explode_damage = 200
 			projectile.maxdist = 24.0
 			projectile.scale *= 0.8

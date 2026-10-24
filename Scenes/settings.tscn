@@ -172,24 +172,22 @@ offset_right = 889.0
 offset_bottom = 23.0
 text = "1"
 
-[node name="Shadows" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1456582980]
+[node name="Fog" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1456582980]
 layout_mode = 2
 mouse_filter = 0
 
-[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/Shadows" unique_id=8358581]
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/Fog" unique_id=8358581]
 layout_mode = 0
 offset_left = 11.0
 offset_right = 246.0
 offset_bottom = 23.0
-text = "MUZZLE SMOKE"
+text = "FOG"
 
-[node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/Shadows" unique_id=624095236]
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/Fog" unique_id=624095236]
 layout_mode = 0
 offset_left = 619.0
 offset_right = 643.0
 offset_bottom = 24.0
-disabled = true
-button_pressed = true
 
 [node name="Panel" type="Panel" parent="." unique_id=274536324]
 offset_left = 213.0
@@ -214,4 +212,5 @@ text = "<"
 [connection signal="value_changed" from="ScrollContainer2/VSplitContainer/Sensitivity/Slider" to="." method="_on_sensitivity_changed"]
 [connection signal="value_changed" from="ScrollContainer2/VSplitContainer/AimSensMult/Slider" to="." method="_on_aim_sens_mult_changed"]
 [connection signal="value_changed" from="ScrollContainer2/VSplitContainer/RenderResolution/Slider" to="." method="_on_3d_scaling_changed"]
+[connection signal="toggled" from="ScrollContainer2/VSplitContainer/Fog/CheckBox" to="." method="_on_fog_toggled"]
 [connection signal="button_down" from="Panel/Button" to="." method="_on_button_button_down"]

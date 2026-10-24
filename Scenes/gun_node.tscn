@@ -25,12 +25,12 @@ curve = SubResource("Curve_ytnxk")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y3vy8"]
 direction = Vector3(0, 1, 0)
 spread = 7.0
-initial_velocity_min = 2.0
-initial_velocity_max = 2.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.5
 angular_velocity_max = 10.0
-gravity = Vector3(0, 0.2, 0)
-damping_min = 2.0
-damping_max = 3.0000002
+gravity = Vector3(0, 1, 0)
+damping_min = 1.0
+damping_max = 2.0
 scale_min = 0.6
 scale_max = 0.6
 scale_curve = SubResource("CurveTexture_pdtgn")
@@ -197,6 +197,8 @@ hit_from_inside = true
 [node name="Smoke" type="GPUParticles3D" parent="GunAnimate/Gun" unique_id=963165572]
 transform = Transform3D(1, 0, 0, 0, 1, -1.7763568e-14, 0, 0, 1, 0, 0.73, -0.07000002)
 emitting = false
+amount = 10
+lifetime = 0.9
 speed_scale = 1.2
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_y3vy8")

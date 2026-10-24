@@ -80,6 +80,7 @@ func _process(delta: float) -> void:
 	#display health
 	if character:
 		$HealthBar.value = character.health
+		$EnergyBar.value = character.energy
 		
 		#does player have any tools?
 		if currenttool:

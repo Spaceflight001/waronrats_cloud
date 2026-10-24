@@ -49,6 +49,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h86g4")
 
 [node name="AmmoCrate" type="RigidBody3D" unique_id=783977564]
+process_mode = 1
 collision_layer = 8
 collision_mask = 3
 contact_monitor = true

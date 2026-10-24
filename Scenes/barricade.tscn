@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cjfubcspsbmg1"]
 
 [ext_resource type="AudioStream" uid="uid://cednm1v0d55mj" path="res://Sounds/wood_break.mp3" id="1_1qjqc"]
+[ext_resource type="Script" uid="uid://ca8ueaq310wco" path="res://Scenes/barricade.gd" id="1_68tai"]
 [ext_resource type="Material" uid="uid://r0mt1cltmssx" path="res://Textures/wooden_plank.tres" id="1_kt4dc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rm72c"]
@@ -81,6 +82,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jrtgp")
 
 [node name="Barricade" type="Node3D" unique_id=1444198596]
+script = ExtResource("1_68tai")
 
 [node name="Plank1" type="RigidBody3D" parent="." unique_id=2065964063]
 collision_layer = 3
@@ -119,3 +121,5 @@ shape = SubResource("BoxShape3D_5p1jm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 stream = ExtResource("1_1qjqc")
 max_polyphony = 5
+
+[connection signal="on_zero_health" from="." to="." method="_on_on_zero_health"]

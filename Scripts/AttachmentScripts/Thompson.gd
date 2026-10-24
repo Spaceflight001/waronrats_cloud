@@ -4,7 +4,7 @@ signal attachment_change
 
 #@export var bayonet: String = "None"
 #@export var barrel: String = "Default"
-var bolt = "Heavy"
+var bolt: String = "Heavy"
 
 
 func _on_attachment_change(att: String, change: bool) -> void:
@@ -45,3 +45,13 @@ func _on_attachment_change(att: String, change: bool) -> void:
 			inv.attname.emit(att, "Stock")
 		if att == "Bolt":
 			inv.attname.emit(att, "Heavy")
+
+
+func _on_animation_player_animation_started(anim_name: StringName) -> void:
+	if anim_name == "Reload":
+		await create_tween().tween_interval(0.7).finished
+		$MagRelease.play()
+		await create_tween().tween_interval(2.2).finished
+		$MagRelease.play()
+		await create_tween().tween_interval(0.3).finished
+		$MagInsert.play()
