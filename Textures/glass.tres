@@ -2,5 +2,6 @@
 
 [resource]
 transparency = 1
+depth_draw_mode = 2
 albedo_color = Color(0, 0, 0, 0.518)
 roughness = 0.0

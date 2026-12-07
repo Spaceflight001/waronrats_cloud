@@ -46,13 +46,12 @@ func _physics_process(delta: float) -> void:
 					lastfire = 0.0
 					$ShootSound.play()
 					
-					var spread_amount = deg_to_rad(15)
-					var random_roll = randf() * TAU
-					var random_pitch = randf() * spread_amount
+					var spread: float = atan(1)
 					
-					var spread_rot = Basis().rotated(Vector3.UP, random_roll) * Basis().rotated(Vector3.RIGHT, random_pitch)
+					var rand_roll: float = randf()*TAU
+					var rand_pitch: float = randf() 
 					
-					var spreaded = global_basis * spread_rot
+					var spreaded: Basis = $GunAnimate/Gun.global_basis.orthonormalized().rotated(Vector3.UP, deg_to_rad(rand_roll)).rotated(Vector3.FORWARD, deg_to_rad(rand_pitch))
 					
 					var bullet = bullet_scene.instantiate()
 					main.add_child(bullet)

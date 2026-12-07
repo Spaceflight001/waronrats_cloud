@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://danytgtp6n0j5"]
+
+[ext_resource type="Script" uid="uid://d25qcjqfakd8n" path="res://Scripts/escape_area.gd" id="1_y80qv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+size = Vector3(10, 10, 10)
+
+[node name="EscapeArea" type="Area3D" unique_id=1350891848]
+collision_layer = 0
+input_ray_pickable = false
+script = ExtResource("1_y80qv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1527561027]
+shape = SubResource("BoxShape3D_4kxuq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

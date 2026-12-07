@@ -13,6 +13,7 @@ var killcolor:Color = Color(0.8,0,0)
 @export var explode_damage: float
 @export var maxdist: float
 @export var fusetime: float
+@export var deletetime: float = 10
 
 var positionseq: Array[Vector3] = [
 	Vector3(0,0,0),
@@ -173,6 +174,8 @@ func _physics_process(delta: float) -> void:
 		freeze = true
 		hide()
 		lifetime = 0.0
+	if lifetime > deletetime:
+		queue_free()
 
 	if destroy == true and lifetime > 5:
 		queue_free()

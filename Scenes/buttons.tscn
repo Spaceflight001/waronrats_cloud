@@ -99,6 +99,10 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_g606t"]
 font_size = 50
 
+[sub_resource type="LabelSettings" id="LabelSettings_mm1bc"]
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
 [node name="Buttons" type="CanvasLayer" unique_id=1004121363]
 script = ExtResource("1_pg40h")
 
@@ -134,6 +138,7 @@ label_settings = SubResource("LabelSettings_pg40h")
 horizontal_alignment = 2
 
 [node name="ToolLabel" type="Label" parent="." unique_id=1268146433]
+visible = false
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -298,6 +303,7 @@ allow_lesser = true
 show_percentage = false
 
 [node name="ThreatBox" type="Panel" parent="." unique_id=961546408]
+visible = false
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
@@ -334,6 +340,7 @@ offset_bottom = 38.0
 text = "Threat Level:"
 
 [node name="Crosshair" type="Panel" parent="." unique_id=1940948086]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -454,6 +461,79 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
 text = "MAIN MENU"
 
+[node name="EscapePanel" type="Panel" parent="." unique_id=1882174921]
+visible = false
+self_modulate = Color(2, 2, 2, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.5
+offset_top = -327.0
+offset_right = 577.5
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dc2ao")
+
+[node name="Label" type="Label" parent="EscapePanel" unique_id=1660902201]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -77.0
+offset_right = 180.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ESCAPED
+"
+label_settings = SubResource("LabelSettings_3p1pc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathMessage" type="Label" parent="EscapePanel" unique_id=108446694]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -36.0
+offset_right = 180.5
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_m6m5g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu2" type="Button" parent="EscapePanel" unique_id=106111051]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 154.0
+offset_right = 125.0
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Return back to the main menu"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ixhct")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
+text = "MAIN MENU"
+
 [node name="PausePanel" type="Panel" parent="." unique_id=688667395]
 visible = false
 anchors_preset = 8
@@ -549,7 +629,61 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ndr1n")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ixhct")
 text = "MAIN MENU"
 
+[node name="ToolNames" type="VBoxContainer" parent="." unique_id=1616633441]
+custom_minimum_size = Vector2(0, 100)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -203.0
+offset_top = -138.0
+offset_bottom = 119.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Tool1" type="Label" parent="ToolNames" unique_id=765676176]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool2" type="Label" parent="ToolNames" unique_id=947600019]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool3" type="Label" parent="ToolNames" unique_id=1773054189]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool4" type="Label" parent="ToolNames" unique_id=148848326]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool5" type="Label" parent="ToolNames" unique_id=1860024503]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool6" type="Label" parent="ToolNames" unique_id=1986435928]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool7" type="Label" parent="ToolNames" unique_id=1813368714]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
+[node name="Tool8" type="Label" parent="ToolNames" unique_id=2102195920]
+layout_mode = 2
+text = "NAME HERE"
+label_settings = SubResource("LabelSettings_mm1bc")
+
 [connection signal="button_down" from="DeathPanel/MainMenu2" to="." method="_on_main_menu_button_down"]
+[connection signal="button_down" from="EscapePanel/MainMenu2" to="." method="_on_main_menu_button_down"]
 [connection signal="button_down" from="PausePanel/Resume" to="." method="_on_resume_button_down"]
 [connection signal="button_down" from="PausePanel/Settings" to="." method="_on_settings_button_down"]
 [connection signal="button_down" from="PausePanel/MainMenu2" to="." method="_on_main_menu_button_down"]

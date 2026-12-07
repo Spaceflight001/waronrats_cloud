@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cjfubcspsbmg1"]
 
 [ext_resource type="AudioStream" uid="uid://cednm1v0d55mj" path="res://Sounds/wood_break.mp3" id="1_1qjqc"]
-[ext_resource type="Script" uid="uid://ca8ueaq310wco" path="res://Scenes/barricade.gd" id="1_68tai"]
+[ext_resource type="Script" uid="uid://ca8ueaq310wco" path="res://Scripts/barricade.gd" id="1_68tai"]
 [ext_resource type="Material" uid="uid://r0mt1cltmssx" path="res://Textures/wooden_plank.tres" id="1_kt4dc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rm72c"]

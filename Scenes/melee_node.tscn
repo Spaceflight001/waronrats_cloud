@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cso58vid3wjfs"]
 
-[ext_resource type="Script" uid="uid://btadb8jktfs7q" path="res://Scenes/melee_node.gd" id="1_84mfq"]
+[ext_resource type="Script" uid="uid://btadb8jktfs7q" path="res://Scripts/melee_node.gd" id="1_84mfq"]
 [ext_resource type="PackedScene" uid="uid://c1krpgt1ucnkn" path="res://Scenes/bullet_hit.tscn" id="2_5wpsk"]
 [ext_resource type="PackedScene" uid="uid://386r0i855j3v" path="res://Models/sledgehammer.glb" id="2_30krf"]
 [ext_resource type="AudioStream" uid="uid://cvylitpkxn4gm" path="res://Sounds/weapon_swing.mp3" id="3_30krf"]
@@ -24,4 +24,5 @@ max_polyphony = 50
 
 [node name="MeleeRaycast" type="RayCast3D" parent="." unique_id=1238610982]
 target_position = Vector3(0, 0, -5)
-collision_mask = 14
+collision_mask = 30
+collide_with_areas = true

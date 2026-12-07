@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://wxpof08jtjek"]
 
-[ext_resource type="Script" uid="uid://c352fjewhjl63" path="res://Scenes/dev_console.gd" id="1_4kj63"]
+[ext_resource type="Script" uid="uid://c352fjewhjl63" path="res://Scripts/dev_console.gd" id="1_4kj63"]
 
 [node name="DevConsole" type="CanvasLayer" unique_id=2058044292]
 process_mode = 3

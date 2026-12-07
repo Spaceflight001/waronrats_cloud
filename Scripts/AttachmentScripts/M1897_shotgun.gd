@@ -71,6 +71,8 @@ func _on_attachment_change(att: String, change: bool) -> void:
 
 
 func _on_animation_started(anim_name: StringName) -> void:
+	if anim_name == "Fire":
+		$CycleSound.play()
 	if anim_name == "MidReload":
 		await create_tween().tween_interval(0.2).finished
 		$LoadSound.play()

@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dksqbhj5k884n"]
 
-[ext_resource type="Texture2D" uid="uid://nf5cidei36d" path="res://Texture Images/brick.png" id="1_gykhn"]
+[ext_resource type="Texture2D" uid="uid://wcq3pd0or6cj" path="res://Texture Images/brick.png" id="1_gykhn"]
 
 [sub_resource type="Gradient" id="Gradient_gv5m4"]
 interpolation_color_space = 1

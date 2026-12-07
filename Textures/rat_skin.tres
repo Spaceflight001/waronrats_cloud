@@ -17,6 +17,7 @@ seamless = true
 seamless_blend_skirt = 1.0
 
 [resource]
+shading_mode = 2
 albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
 albedo_texture = SubResource("NoiseTexture2D_wv8j2")
 uv1_triplanar = true

@@ -1,14 +1,16 @@
-[gd_scene format=3 uid="uid://bwsdqutcfvdut"]
+[gd_scene format=4 uid="uid://bwsdqutcfvdut"]
 
 [ext_resource type="Script" uid="uid://bcl31lg18cp5p" path="res://Scripts/character.gd" id="1_glpr6"]
 [ext_resource type="PackedScene" uid="uid://uwj76hutrdn1" path="res://Scenes/gun_node.tscn" id="2_pjt0s"]
 [ext_resource type="PackedScene" uid="uid://cq7ao52bqyox2" path="res://fire.tscn" id="2_reotu"]
 [ext_resource type="PackedScene" uid="uid://c8c1e5dejkpb7" path="res://Scenes/throw_node.tscn" id="3_wa5vi"]
+[ext_resource type="PackedScene" uid="uid://u34dlcp85mnj" path="res://Scenes/Projectile Models/mills_bomb.tscn" id="4_hgna0"]
 [ext_resource type="PackedScene" uid="uid://bhv2spbju6tmq" path="res://Scenes/use_node.tscn" id="4_px5sl"]
 [ext_resource type="PackedScene" uid="uid://cjddc6sgp6rad" path="res://Scenes/Weapon Models/thompson.tscn" id="4_wbia7"]
 [ext_resource type="AudioStream" uid="uid://bvs7navwhaipf" path="res://Sounds/whoosh.mp3" id="4_wfnr8"]
 [ext_resource type="PackedScene" uid="uid://cso58vid3wjfs" path="res://Scenes/melee_node.tscn" id="5_2daya"]
 [ext_resource type="PackedScene" uid="uid://ccvwko4y7wt77" path="res://Scenes/Weapon Models/m1897_shotgun.tscn" id="5_kq7hj"]
+[ext_resource type="PackedScene" uid="uid://hbgph7286yto" path="res://Scenes/Projectile Models/remote_charge.tscn" id="5_s7tkn"]
 [ext_resource type="AudioStream" uid="uid://brnqf3fyrg3im" path="res://Sounds/footstep concrete.mp3" id="6_0qfo5"]
 [ext_resource type="PackedScene" uid="uid://cre5o4e5ng74h" path="res://Scenes/Weapon Models/lee_enfield.tscn" id="8_mvyft"]
 [ext_resource type="PackedScene" uid="uid://daiid2rjoierl" path="res://Scenes/Weapon Models/lewis_gun.tscn" id="9_w85my"]
@@ -16,16 +18,63 @@
 [ext_resource type="AudioStream" uid="uid://bdpnyiqimq56d" path="res://Sounds/fist hit.ogg" id="11_l1rcp"]
 [ext_resource type="AudioStream" uid="uid://c110q0m35bhwv" path="res://Sounds/fist swing.ogg" id="12_le1tg"]
 [ext_resource type="AudioStream" uid="uid://2ilelijirniy" path="res://Sounds/Voicelines/smithwack foundtool 1.mp3" id="14_2daya"]
-[ext_resource type="PackedScene" uid="uid://bthhtsej53jpc" path="res://Models/humanoid.glb" id="14_mvyft"]
+[ext_resource type="PackedScene" uid="uid://bahxl45a8yn70" path="res://Models/humanoid.glb" id="14_mvyft"]
 [ext_resource type="AudioStream" uid="uid://sdikvi04l42w" path="res://Sounds/tinnitus.ogg" id="16_dm6ib"]
+[ext_resource type="AudioStream" uid="uid://dukyop6kenmog" path="res://Sounds/armor walk.ogg" id="18_s7tkn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4qnh"]
+resource_name = "Metal.001"
+cull_mode = 2
+albedo_color = Color(0.5893482, 0.58904654, 0.65999365, 1)
+metallic = 1.0
+roughness = 0.35507247
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_twoqv"]
+_surfaces = [{
+"aabb": AABB(-1.0095171, -0.8744378, -0.38439965, 2.0190341, 2.0331984, 1.2631059),
+"format": 34359742465,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUABgADAAAABgAAAAcABwAAAAQACAADAAYABwAEAAkACAAKAAMACgALAAMACgAMAAsADQAKAAgABAAOAA8ABAAPABAACQAEABAACQAQABEAEQASAA0AEQAQABIADQASAAoAEwASABAAFAAKABIAEwAUABIAFAAVAAoAFgAUABMAFwAVABQAFgAXABQAFwAYABUAFwAZABgAFwAaABkAFgAaABcAFgAbABoA"),
+"name": "Metal.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("AACgMS8BDT8ydEA/TjpIvzLVfT/PMBo/AACgMUNSlD/TETQ/lv9VvwAg8T6MyyQ/lv9VPwAg8T6MyyQ/TjpIPzLVfT/PMBo/EF4yv/TmqD70ekg/AACgMdCGsj4oFGA/sZszv4Jvkj6770k/EF4yP/TmqD70ekg/GxNfv1jlAj7VyCs/Ln9YvwAg8T4I0MS+061hv1jlAj521ba+AACgMdlxlz7j8mA/Ln9YPwAg8T4I0MS+061hP1jlAj521ba+GxNfP1jlAj7VyCs/sZszP4Nvkj6770k/AACgMayxGT7KnUg/GQVSP78Cpb6D+CQ/AAAAAI7Tn76HHUA/GQVSv78Cpb6D+CQ/0bRuPwzoRb8WskE/AAAAAAzoRb9CjGA/0bRuvwzoRb8WskE/2zeBvyjbX794ThY/AAAAACjbX792tTc/2zeBPyjbX794ThY/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s7tkn"]
+resource_name = "humanoid_Cube_012"
+_surfaces = [{
+"aabb": AABB(-1.0095171, -0.8744378, -0.38439965, 2.0190341, 2.0331984, 1.2631059),
+"attribute_data": PackedByteArray("bwQPPwAAAD4AACA/AAAAAAAAID8AAAA+bwQPPwAAAABwBA8/AACAPgAAID8AAAA+AAAgPwAAgD5vBA8/AAAAPvTS4z4AAIA+89IDPwAAAD700gM//P9/PvPS4z4AAAA+89LjPgAAAD7z0gM/AAAAAPPSAz8AAAA+8tLjPgAAAACxHQo/WNJoPvTSAz/8/38+TbYIP4ztaD5wBA8/AACAPk22CD+M7Wg+89IDPwAAAD5rHwg/KPP/PfTSAz/8/38+ax8IPyjz/z3z0gM/AAAAAEy2CD/Ak7g889IDPwAAAD5Mtgg/wJO4PG8EDz8AAAAAsB0KP4BtuTzz0gM/AAAAAFK0Cj+kDQA+cAQPPwAAgD6xHQo/WNJoPm8EDz8AAAA+sB0KP4BtuTxvBA8/AAAAPlK0Cj+kDQA+bwQPPwAAAAAAAMA+AAAAPgAAwD4AAAAAAADAPgAAAAAAAMA+AAAAPgAAwD4AAIA+AADAPgAAAD4AAMA+AAAAPgAAwD4AAIA+89IDPwAAAABvBA8/AAAAAG8EDz8AAAAA89IDPwAAAABwBA8/AACAPvTSAz/8/38+9NIDP/z/fz5wBA8/AACAPgAAwD4AAAA+8tLjPgAAAADz0uM+AAAAPgAAwD4AAAAAAADAPgAAgD7z0uM+AAAAPvTS4z4AAIA+AADAPgAAAD4="),
+"format": 34359742487,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0A"),
+"material": SubResource("StandardMaterial3D_a4qnh"),
+"name": "Metal.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 64,
+"vertex_data": PackedByteArray("AACgMS8BDT8ydEA/TjpIvzLVfT/PMBo/AACgMUNSlD/TETQ/lv9VvwAg8T6MyyQ/lv9VPwAg8T6MyyQ/AACgMUNSlD/TETQ/TjpIPzLVfT/PMBo/AACgMS8BDT8ydEA/GQVSP78Cpb6D+CQ/AACgMayxGT7KnUg/GxNfP1jlAj7VyCs/AAAAAI7Tn76HHUA/AAAAAI7Tn76HHUA/GxNfv1jlAj7VyCs/AACgMayxGT7KnUg/GQVSv78Cpb6D+CQ/EF4yP/TmqD70ekg/GxNfP1jlAj7VyCs/sZszP4Nvkj6770k/lv9VPwAg8T6MyyQ/sZszP4Nvkj6770k/AACgMayxGT7KnUg/AACgMdlxlz7j8mA/GxNfP1jlAj7VyCs/AACgMdlxlz7j8mA/GxNfv1jlAj7VyCs/sZszv4Jvkj6770k/AACgMayxGT7KnUg/sZszv4Jvkj6770k/lv9VvwAg8T6MyyQ/EF4yv/TmqD70ekg/GxNfv1jlAj7VyCs/AACgMdCGsj4oFGA/lv9VPwAg8T6MyyQ/EF4yP/TmqD70ekg/AACgMS8BDT8ydEA/EF4yv/TmqD70ekg/AACgMS8BDT8ydEA/AACgMdCGsj4oFGA/lv9VvwAg8T6MyyQ/AAAAAAzoRb9CjGA/2zeBvyjbX794ThY/0bRuvwzoRb8WskE/AAAAACjbX792tTc/0bRuPwzoRb8WskE/AAAAACjbX792tTc/AAAAAAzoRb9CjGA/2zeBPyjbX794ThY/GxNfv1jlAj7VyCs/Ln9YvwAg8T4I0MS+lv9VvwAg8T6MyyQ/061hv1jlAj521ba+lv9VPwAg8T6MyyQ/061hP1jlAj521ba+GxNfP1jlAj7VyCs/Ln9YPwAg8T4I0MS+AAAAAAzoRb9CjGA/GQVSv78Cpb6D+CQ/AAAAAI7Tn76HHUA/0bRuvwzoRb8WskE/0bRuPwzoRb8WskE/AAAAAI7Tn76HHUA/GQVSP78Cpb6D+CQ/AAAAAAzoRb9CjGA/KXH+iJSN1v0pcf6Ix49y/Clx/ohCivD/KXH+iPeSbfrVjv6InXCy/NWO/oiKcur91Y7+iAdtbfrVjv6IvHXw/6GNPnjSiBL4oY0+eDKE8/mhjT54XYyh9qGNPngCgKf7XXI+eAt8Dfpdcj54fHcy+F1yPnj8f6f7XXI+eKFzofZ7tfuKxmv6+nu1+4qoa4r6e7X7ih5sQPx7tfuKlWtE+nWIilGGekHldYiKUQN/yeZ1iIpR+38e53WIilHseQ3liXeKUTCBt+aJd4pRioU75Yl3ilE4h6jkiXeKUTGADueDSvuKOZT2+oNK+4pXlIf6g0r7iuWTLvyDSvuKaZRE+v+Lj6/VSkz//4uPr11Jyf3/i4+vpEgL/f+Lj681S6///3OPr4q24f3/c4+vQbUz//9zj6/rtIz//3OPr8+2mv3geXk1////P+B5eTX///8/4Hl5Nf///z/geXk1////Px6GeTX///8/HoZ5Nf///z8ehnk1////Px6GeTX///8/Iw0GjP///z8jDQaM////PyMNBoz///8/Iw0GjP///z/b8gaM////P9vyBoz///8/2/IGjP///z/b8gaM////Pxx0Q5kSoSj8HHRDmYGmKfgcdEOZ4Jv6/xx0Q5lNql714otDmUtawfjii0OZfV+S/OKLQ5mxVV714otDmR5k+v8=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_twoqv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptglm"]
+cull_mode = 1
+depth_draw_mode = 2
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vu45j"]
-radius = 0.4
-height = 1.9562501
+radius = 0.35
+height = 1.7
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu45j"]
-radius = 0.4
-height = 1.4
+radius = 0.35
+height = 1.1
 
 [node name="Character" type="CharacterBody3D" unique_id=1273595487]
 process_mode = 1
@@ -41,16 +90,18 @@ ammo_counts = {
 }
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1361801231]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999982, 0)
 
 [node name="MeleeRaycast" type="RayCast3D" parent="Camera3D" unique_id=1411867498]
 target_position = Vector3(0, 0, -3)
-collision_mask = 15
+collision_mask = 31
+collide_with_areas = true
 debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="CenterRaycast" type="RayCast3D" parent="Camera3D" unique_id=1375730767]
 target_position = Vector3(0, 0, -5)
 collision_mask = 19
+collide_with_areas = true
 debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Camera3D" unique_id=141478766]
@@ -63,20 +114,28 @@ spot_angle = 40.0
 spot_angle_attenuation = 3.0
 
 [node name="Fire" parent="Camera3D" unique_id=1008430725 instance=ExtResource("2_reotu")]
+process_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.407553, -0.5)
 visible = false
 
+[node name="KnightHelmetVisor" type="MeshInstance3D" parent="Camera3D" unique_id=1480992409]
+transform = Transform3D(-0.62957233, 0, -6.8799835e-08, 0, 1.5875138, 0, 5.5038967e-08, 0, -0.7869785, 0, -0.50924575, 0.4)
+visible = false
+sorting_offset = 10.0
+mesh = SubResource("ArrayMesh_s7tkn")
+surface_material_override/0 = SubResource("StandardMaterial3D_ptglm")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1143795358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42187518, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62187517, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_vu45j")
 
 [node name="ColliderNormal" type="CollisionShape3D" parent="." unique_id=1087644899]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12485355, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32485354, 0)
 shape = SubResource("CapsuleShape3D_vu45j")
 
 [node name="ColliderKnocked" type="CollisionShape3D" parent="." unique_id=587957933]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77500004, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9250001, 0)
 shape = SubResource("CapsuleShape3D_vu45j")
 
 [node name="Backpack" type="Node3D" parent="." unique_id=921638713]
@@ -85,7 +144,22 @@ visible = false
 [node name="None" type="Node3D" parent="Backpack" unique_id=249275967]
 
 [node name="ThrowNode" parent="Backpack" unique_id=1301492122 instance=ExtResource("3_wa5vi")]
+projectilescene = ExtResource("4_hgna0")
 actual_name = "Mills Bomb"
+throw_speed = 20.0
+explode_damage = 150.0
+maxdist = 25.0
+fusetime = 5.0
+
+[node name="ThrowNode2" parent="Backpack" unique_id=1458927992 instance=ExtResource("3_wa5vi")]
+projectilescene = ExtResource("5_s7tkn")
+actual_name = "Remote Charge"
+fuse_type = "Manual"
+throw_speed = 15.0
+explode_damage = 200.0
+maxdist = 15.0
+fusetime = 1000.0
+deletetime = 600.0
 
 [node name="UseNode" parent="Backpack" unique_id=784520067 instance=ExtResource("4_px5sl")]
 actual_name = "Medical Kit"
@@ -100,35 +174,58 @@ process_mode = 4
 actual_name = "M1928 Thompson"
 gun_type = "Submachine Gun"
 gunscene = ExtResource("4_wbia7")
-damage = 40.0
-damagemin = 20.0
+damage = 30.0
+damagemin = 15.0
+velocity = 285.0
 zoom = 1.0
 ammo = 50
-cam_recoil_power = 50.0
+cam_recoil_power = 80.0
 gun_recoil_power = 0.15
+aim_recoil = 0.3
 recoil_frequency = 1.6
 melee_damage = 50.0
 melee_cooldown = 0.4
 
-[node name="GunNode4" parent="Storage" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
+[node name="GunNode7" parent="Storage" unique_id=1868586264 instance=ExtResource("2_pjt0s")]
+process_mode = 4
+actual_name = "Super Thompson"
+gun_type = "Submachine Gun"
+gunscene = ExtResource("4_wbia7")
+damage = 10.0
+damagemin = 8.0
+firerate = 1000.0
+pellets = 8
+velocity = 285.0
+zoom = 1.0
+ammo = 250
+capacity = 250
+cam_recoil_power = 40.0
+gun_recoil_power = 0.15
+aim_recoil = 0.3
+recoil_frequency = 1.6
+melee_damage = 50.0
+melee_cooldown = 0.4
+
+[node name="GunNode4" parent="Storage" unique_id=1004764347 instance=ExtResource("2_pjt0s")]
 process_mode = 4
 actual_name = "Lee-Enfield"
 gun_type = "Rifle"
 gunscene = ExtResource("8_mvyft")
-damage = 110.0
-damagemin = 102.0
+damage = 70.0
+damagemin = 55.0
 firerate = 42.0
 fullauto = false
 accuracy = 300.0
-velocity = 300.0
+velocity = 750.0
 aimspeed = 3.0
-zoom = 2.0
+zoom = 1.0
 ammo_type = ".303 Brit"
 ammo = 10
 capacity = 10
-cam_recoil_power = 30.0
-gun_recoil_power = 0.6
-recoil_frequency = 1.0
+cam_recoil_power = 60.0
+gun_recoil_power = 0.8
+aim_recoil = 0.4
+recoil_frequency = 2.0
 melee_damage = 50.0
 melee_cooldown = 0.4
 
@@ -137,19 +234,19 @@ process_mode = 4
 actual_name = "Lewis Gun"
 gun_type = "Machine Gun"
 gunscene = ExtResource("9_w85my")
-damage = 110.0
-damagemin = 102.0
+damage = 70.0
+damagemin = 55.0
 firerate = 530.0
 accuracy = 100.0
-velocity = 270.0
+velocity = 744.0
 aimspeed = 2.0
 zoom = 1.0
 ammo_type = ".303 Brit"
 ammo = 47
 capacity = 47
-cam_recoil_power = 70.0
-gun_recoil_power = 0.3
-aim_recoil = 0.75
+cam_recoil_power = 100.0
+gun_recoil_power = 0.4
+aim_recoil = 0.6
 recoil_frequency = 1.0
 melee_damage = 50.0
 melee_cooldown = 0.6
@@ -159,19 +256,20 @@ process_mode = 4
 actual_name = "M1897"
 gun_type = "Shotgun"
 gunscene = ExtResource("5_kq7hj")
-damage = 180.0
+damage = 160.0
 damagemin = 120.0
 firerate = 160.0
 accuracy = 50.0
 pellets = 8
-velocity = 120.0
+velocity = 180.0
+aimspeed = 5.0
 zoom = 1.0
 ammo_type = "12 Gauge"
 ammo = 6
 capacity = 6
-cam_recoil_power = 200.0
-gun_recoil_power = 1.2
-recoil_frequency = 1.1
+cam_recoil_power = 140.0
+gun_recoil_power = 1.0
+recoil_frequency = 2.2
 melee_damage = 50.0
 melee_cooldown = 0.4
 
@@ -182,12 +280,11 @@ gun_type = "Special"
 gunscene = ExtResource("10_q5mnj")
 damage = 500.0
 damagemin = 300.0
-firerate = 160.0
+firerate = 6000.0
 fullauto = false
-accuracy = 20.0
-pellets = 40
-velocity = 50.0
-aimspeed = 2.0
+accuracy = 150.0
+velocity = 100.0
+aimspeed = 3.0
 zoom = 1.0
 ammo_type = "12 Gauge"
 ammo = 1
@@ -195,7 +292,7 @@ capacity = 1
 cam_recoil_power = 300.0
 gun_recoil_power = 5.0
 aim_recoil = 0.7
-recoil_frequency = 0.5
+recoil_frequency = 1.2
 melee_damage = 50.0
 melee_cooldown = 0.4
 
@@ -219,7 +316,13 @@ bus = &"Filter"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.90000004, 0)
 stream = ExtResource("6_0qfo5")
 volume_db = -1.0
-pitch_scale = 1.5
+pitch_scale = 1.3
+bus = &"Filter"
+
+[node name="Footsteps2" type="AudioStreamPlayer3D" parent="." unique_id=1840631859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.90000004, 0)
+stream = ExtResource("18_s7tkn")
+volume_db = -1.0
 bus = &"Filter"
 
 [node name="JumpSound" type="AudioStreamPlayer3D" parent="." unique_id=1854903284]

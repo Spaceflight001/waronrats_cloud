@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b4y17an4l88ri"]
+
+[ext_resource type="Script" uid="uid://x8ugoaqrrkn4" path="res://Scenes/Props/football.gd" id="1_ylcg6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
+radius = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_4kxuq"]
+radius = 0.25
+height = 0.5
+
+[node name="Football" type="RigidBody3D" unique_id=1089327636]
+collision_mask = 31
+input_ray_pickable = false
+script = ExtResource("1_ylcg6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=731194485]
+shape = SubResource("SphereShape3D_4kxuq")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1234600399]
+mesh = SubResource("SphereMesh_4kxuq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

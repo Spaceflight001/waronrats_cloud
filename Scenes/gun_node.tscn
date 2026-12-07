@@ -6,7 +6,6 @@
 [ext_resource type="AudioStream" uid="uid://cvylitpkxn4gm" path="res://Sounds/weapon_swing.mp3" id="4_jen24"]
 [ext_resource type="AudioStream" uid="uid://b45n6ttqnpm65" path="res://Sounds/parry_1.mp3" id="4_l8111"]
 [ext_resource type="PackedScene" uid="uid://ccvwko4y7wt77" path="res://Scenes/Weapon Models/m1897_shotgun.tscn" id="7_pdtgn"]
-[ext_resource type="PackedScene" uid="uid://dboo18dshvaj5" path="res://Scenes/Weapon Models/flamethrower.tscn" id="7_vgt3j"]
 
 [sub_resource type="Gradient" id="Gradient_jen24"]
 offsets = PackedFloat32Array(0, 0.3482143, 1)
@@ -72,6 +71,12 @@ use_hdr = true
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.9, 0.9)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4kxuq"]
+top_radius = 0.0
+bottom_radius = 0.05
+height = 3.0
+cap_top = false
 
 [sub_resource type="Animation" id="Animation_l8111"]
 resource_name = "Melee"
@@ -181,10 +186,10 @@ max_polyphony = 100
 bus = &"Filter"
 
 [node name="GunAnimate" type="Node3D" parent="." unique_id=1295335352]
-transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 
 [node name="Gun" type="Node3D" parent="GunAnimate" unique_id=795990506]
-transform = Transform3D(1, 0, 0, 0, -4.371142e-08, 1, 0, -1, -4.371139e-08, 0.4, -0.20000014, -1)
+transform = Transform3D(0.9999998, 0, 0, 0, -4.371138e-08, 0.9999998, 0, -0.9999998, -4.371138e-08, 0.39999995, -0.2000001, -1.3333331)
 
 [node name="CasingSpawn" type="Marker3D" parent="GunAnimate/Gun" unique_id=1130602736]
 transform = Transform3D(1, 0, 0, 0, 1, -2.4868996e-14, 0, 0, 1, 0.03999999, -0.51, -0.049999893)
@@ -196,6 +201,7 @@ hit_from_inside = true
 
 [node name="Smoke" type="GPUParticles3D" parent="GunAnimate/Gun" unique_id=963165572]
 transform = Transform3D(1, 0, 0, 0, 1, -1.7763568e-14, 0, 0, 1, 0, 0.73, -0.07000002)
+visible = false
 emitting = false
 amount = 10
 lifetime = 0.9
@@ -209,7 +215,7 @@ transform = Transform3D(-4.3711378e-08, -0.99999964, -4.371136e-08, 0.99999976, 
 visible = false
 
 [node name="Origin" type="Marker3D" parent="GunAnimate/Gun" unique_id=1877810124]
-transform = Transform3D(-4.371139e-08, -1, -4.3711367e-08, 1, -4.3711385e-08, -4.3711502e-08, 4.3711502e-08, -4.3711502e-08, 1, 0, 0.73, -0.07500005)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, -0.07500005)
 
 [node name="FlashLight" type="OmniLight3D" parent="GunAnimate/Gun" unique_id=163806940]
 transform = Transform3D(-4.371139e-08, -1, -4.3711424e-08, 1, -4.3711385e-08, -4.371143e-08, 4.3711438e-08, -4.3711438e-08, 1.0000002, 0.0025001764, 0.73249996, -0.07000008)
@@ -217,10 +223,6 @@ light_color = Color(0.9455041, 0.9234665, 0.6446268, 1)
 light_energy = 0.0
 shadow_bias = 0.5
 omni_range = 12.0
-
-[node name="flamethrower" parent="GunAnimate/Gun" unique_id=376870570 instance=ExtResource("7_vgt3j")]
-transform = Transform3D(3.6303022e-16, 8.305164e-09, 0.19, 0.19, -8.305164e-09, 0, 8.305164e-09, 0.19, -8.305164e-09, 0, -0.39999998, -0.2000001)
-visible = false
 
 [node name="m1897_shotgun" parent="GunAnimate/Gun" unique_id=394567207 instance=ExtResource("7_pdtgn")]
 transform = Transform3D(3.6303022e-16, 8.305164e-09, 0.19, 0.19, -8.305164e-09, 0, 8.305164e-09, 0.19, -8.305164e-09, 0, -0.4, -0.2)
@@ -231,6 +233,10 @@ modulate = Color(1, 1, 1, 0)
 billboard = 1
 double_sided = false
 texture = SubResource("GradientTexture2D_mti6b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GunAnimate/Gun" unique_id=699366471]
+visible = false
+mesh = SubResource("CylinderMesh_4kxuq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1477568653]
 libraries/ = SubResource("AnimationLibrary_jen24")

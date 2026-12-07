@@ -9,5 +9,6 @@ extends Node3D
 func _ready() -> void:
 	#$Shards.draw_pass_1.set_material(material)
 	await create_tween().tween_interval(2).finished
-	set_process(false)
+	hide()
 	effpool.append(self)
+	set_process(false)

@@ -1,7 +1,15 @@
 extends Node3D
 
+@export var projectilescene: PackedScene
+
 @export var actual_name: String
 @export var fuse_type: String = "Time"
+
+@export var throw_speed: float
+@export var explode_damage: float
+@export var maxdist: float
+@export var fusetime: float
+@export var deletetime: float = 10
 
 @onready var main: Node = get_tree().root.get_child(0)
 var lastthrow: float = 3.0
@@ -14,9 +22,17 @@ var gravity: float = 9.8
 var num_points: int = 50
 var arc_color: Color = Color(1, 1, 1, 1) # White
 
+var thrown_projectiles: Array[RigidBody3D] = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	if has_node("ProjectileModel") == false:
+		var pscene:Node3D = projectilescene.instantiate()
+		add_child(pscene, true)
+		pscene.name = "ProjectileModel"
+		pscene.position = Vector3(0.3,-0.6,-0.4)
+		pscene.rotation = Vector3(0,deg_to_rad(90),0)
+		#gunmodel = gscene
 
 func _input(event: InputEvent) -> void:
 	if get_parent().name == "Character":
@@ -33,11 +49,26 @@ func _input(event: InputEvent) -> void:
 			var cam:Camera3D = get_parent().get_node("Camera3D")
 			var projectile:RigidBody3D = load("res://Scenes/projectile.tscn").instantiate()
 			main.add_child(projectile, true)
+			var model_dup = get_node("ProjectileModel").duplicate()
+			model_dup.scale = Vector3.ONE
+			model_dup.position = Vector3.ZERO
+			projectile.add_child(model_dup)
 			projectile.position = cam.global_position + -cam.global_basis.z
-			projectile.linear_velocity = -cam.global_basis.z * 20
+			projectile.linear_velocity = -cam.global_basis.z * throw_speed
 			projectile.angular_velocity = Vector3(randf(),randf(),randf()) * 30 - Vector3.ONE * 15
 			
 			projectile.fuse_type = fuse_type
+			
+			projectile.explode_damage = explode_damage
+			projectile.maxdist = maxdist
+			projectile.fusetime = fusetime
+			projectile.deletetime = deletetime
+
+			thrown_projectiles.append(projectile)
+		
+		elif fuse_type == "Manual" and event.is_action("aim"):
+			for projectile in thrown_projectiles:
+				projectile.fusetime = 0.0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

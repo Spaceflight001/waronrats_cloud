@@ -90,11 +90,10 @@ func _on_attachment_change(att: String, change: bool) -> void:
 
 func _on_animation_started(anim_name: StringName) -> void:
 	if anim_name == "Fire":
-		await create_tween().tween_interval(0.5).finished
 		$CycleSound.play()
-	if anim_name == "MidReload":
-		await create_tween().tween_interval(0.2).finished
-		$LoadSound.play()
-	if anim_name == "FinishReload":
-		await create_tween().tween_interval(0.5).finished
+	if anim_name == "Reload":
+		await create_tween().tween_interval(2).finished
 		$CycleSound.play()
+	#if anim_name == "FinishReload":
+		#await create_tween().tween_interval(0.5).finished
+		#$CycleSound.play()

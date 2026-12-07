@@ -12,9 +12,6 @@ bg_color = Color(0.22, 0.22, 0.22, 1)
 font_size = 22
 outline_size = 1
 
-[sub_resource type="LabelSettings" id="LabelSettings_nkug2"]
-font_size = 15
-
 [sub_resource type="Theme" id="Theme_x2hje"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkug2"]
@@ -50,7 +47,7 @@ scroll_hint_mode = 1
 [node name="VSplitContainer" type="VSplitContainer" parent="ScrollContainer2" unique_id=781176329]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
-split_offsets = PackedInt32Array(23, 58, 93, 128, 163)
+split_offsets = PackedInt32Array(23, 58, 93, 128, 163, 198)
 split_offset = 23
 
 [node name="BigLabel" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=759158034]
@@ -118,7 +115,6 @@ offset_left = 12.0
 offset_right = 247.0
 offset_bottom = 23.0
 text = "AIM MULT"
-label_settings = SubResource("LabelSettings_nkug2")
 
 [node name="ValueLabel" type="Label" parent="ScrollContainer2/VSplitContainer/AimSensMult" unique_id=834568151]
 layout_mode = 0
@@ -162,8 +158,7 @@ layout_mode = 0
 offset_left = 12.0
 offset_right = 247.0
 offset_bottom = 23.0
-text = "3D SCALING"
-label_settings = SubResource("LabelSettings_nkug2")
+text = "RENDER RESOLUTION"
 
 [node name="ValueLabel" type="Label" parent="ScrollContainer2/VSplitContainer/RenderResolution" unique_id=985455744]
 layout_mode = 0
@@ -184,6 +179,23 @@ offset_bottom = 23.0
 text = "FOG"
 
 [node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/Fog" unique_id=624095236]
+layout_mode = 0
+offset_left = 619.0
+offset_right = 643.0
+offset_bottom = 24.0
+
+[node name="Shadow" type="Label" parent="ScrollContainer2/VSplitContainer" unique_id=1089253309]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="Label" type="Label" parent="ScrollContainer2/VSplitContainer/Shadow" unique_id=1256741540]
+layout_mode = 0
+offset_left = 11.0
+offset_right = 246.0
+offset_bottom = 23.0
+text = "SHADOW"
+
+[node name="CheckBox" type="CheckBox" parent="ScrollContainer2/VSplitContainer/Shadow" unique_id=707208521]
 layout_mode = 0
 offset_left = 619.0
 offset_right = 643.0
@@ -213,4 +225,5 @@ text = "<"
 [connection signal="value_changed" from="ScrollContainer2/VSplitContainer/AimSensMult/Slider" to="." method="_on_aim_sens_mult_changed"]
 [connection signal="value_changed" from="ScrollContainer2/VSplitContainer/RenderResolution/Slider" to="." method="_on_3d_scaling_changed"]
 [connection signal="toggled" from="ScrollContainer2/VSplitContainer/Fog/CheckBox" to="." method="_on_fog_toggled"]
+[connection signal="toggled" from="ScrollContainer2/VSplitContainer/Shadow/CheckBox" to="." method="_on_shadow_toggled"]
 [connection signal="button_down" from="Panel/Button" to="." method="_on_button_button_down"]

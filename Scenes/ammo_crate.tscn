@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://iqk2r665l7n4"]
 
-[ext_resource type="Script" uid="uid://cy3gvch16jfm5" path="res://Scenes/ammo_crate.gd" id="1_rvn11"]
+[ext_resource type="Script" uid="uid://cy3gvch16jfm5" path="res://Scripts/ammo_crate.gd" id="1_rvn11"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rvn11"]
 size = Vector3(2, 1.2, 3)

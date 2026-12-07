@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnjooxecxo7vm"]
 
-[ext_resource type="Script" uid="uid://wf52nkc1rej0" path="res://Scenes/pigeon.gd" id="1_hvo37"]
+[ext_resource type="Script" uid="uid://wf52nkc1rej0" path="res://Scripts/pigeon.gd" id="1_hvo37"]
 [ext_resource type="PackedScene" uid="uid://brl75uc5kwg3u" path="res://Models/best_pigeon.tscn" id="2_xiqv3"]
 [ext_resource type="AudioStream" uid="uid://pdwgxiauw3jj" path="res://Sounds/pigeon.ogg" id="3_tttfo"]
 

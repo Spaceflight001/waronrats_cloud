@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3yt4xxm6yfln"]
 
 [ext_resource type="Material" uid="uid://dkxohl5jmaqob" path="res://Textures/metal.tres" id="1_v6oq8"]
-[ext_resource type="Script" uid="uid://c6ry7rqfgv87n" path="res://Scenes/Props/glass.gd" id="2_sc7g1"]
+[ext_resource type="Script" uid="uid://c6ry7rqfgv87n" path="res://Scenes/Props/windows.gd" id="2_sc7g1"]
 [ext_resource type="AudioStream" uid="uid://b25j3pfe15ieg" path="res://Sounds/glass break.mp3" id="3_kbhoy"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4kxuq"]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6q3j4yio3psc"]
+
+[ext_resource type="Script" uid="uid://chviqpx2n3myc" path="res://fake_plane.gd" id="1_jd4ux"]
+[ext_resource type="AudioStream" uid="uid://ba5kslodscgev" path="res://Sounds/plane engine.mp3" id="2_xipor"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4kxuq"]
+
+[node name="fake_plane" type="Node3D" unique_id=179663218]
+process_mode = 1
+script = ExtResource("1_jd4ux")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=916518714]
+mesh = SubResource("BoxMesh_4kxuq")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=588413388]
+stream = ExtResource("2_xipor")
+unit_size = 30.0
+autoplay = true

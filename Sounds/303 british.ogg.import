@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bjhpseeio4a2l"
+path="res://.godot/imported/303 british.ogg-3fdd081b8813cd5e46d42e612a8cc93b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/303 british.ogg"
+dest_files=["res://.godot/imported/303 british.ogg-3fdd081b8813cd5e46d42e612a8cc93b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

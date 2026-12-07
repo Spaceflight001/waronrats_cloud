@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3fu6btlyegtt"]
 
 [ext_resource type="Script" uid="uid://do20pl4skygoh" path="res://Scripts/rat.gd" id="1_qb8n1"]
+[ext_resource type="PackedScene" uid="uid://bfld3bxx0xrcb" path="res://Scenes/bullet.tscn" id="2_7rj3b"]
 [ext_resource type="AudioStream" uid="uid://b45n6ttqnpm65" path="res://Sounds/parry_1.mp3" id="2_bvcoi"]
 [ext_resource type="AudioStream" uid="uid://codjp2kmuvqvt" path="res://Sounds/rat_bite.mp3" id="3_7i10j"]
 [ext_resource type="AudioStream" uid="uid://h0pvcolqeb1m" path="res://Sounds/armor_break.wav" id="4_ju4po"]
@@ -9,13 +10,13 @@
 [ext_resource type="AudioStream" uid="uid://26yvw4v55742" path="res://Sounds/fuse.ogg" id="7_7i10j"]
 [ext_resource type="AudioStream" uid="uid://rkgg1rle0qsf" path="res://Sounds/freesound_community-hq-explosion-6288.mp3" id="7_ju4po"]
 [ext_resource type="PackedScene" uid="uid://32k2nnwkik5m" path="res://Models/best_rat.tscn" id="8_7rj3b"]
+[ext_resource type="AudioStream" uid="uid://bj8ecywkiqtxh" path="res://Sounds/lee enfield shoot.ogg" id="8_55txs"]
 [ext_resource type="AudioStream" uid="uid://cc8yhfgjcrive" path="res://Sounds/flesh hit 2.mp3" id="9_bpg02"]
-[ext_resource type="Script" uid="uid://e2m8c7mafkdm" path="res://Scenes/fire_effect.gd" id="9_bvcoi"]
+[ext_resource type="Script" uid="uid://e2m8c7mafkdm" path="res://Scripts/fire_effect.gd" id="9_bvcoi"]
 [ext_resource type="AudioStream" uid="uid://c1nkho3x68dr2" path="res://Sounds/rat walk.ogg" id="10_7i10j"]
 [ext_resource type="Material" uid="uid://cmwbpnntrhbgc" path="res://Textures/blood.tres" id="12_h2c06"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pmwci"]
-resource_local_to_scene = true
 friction = 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pmwci"]
@@ -100,8 +101,10 @@ process_thread_group = 1
 process_thread_group_order = 1
 process_thread_messages = 0
 collision_layer = 4
-collision_mask = 7
+collision_mask = 19
 input_ray_pickable = false
+axis_lock_angular_x = true
+axis_lock_angular_z = true
 physics_material_override = SubResource("PhysicsMaterial_pmwci")
 gravity_scale = 0.0
 can_sleep = false
@@ -110,6 +113,7 @@ max_contacts_reported = 3
 linear_damp = 1.0
 angular_damp = 10.0
 script = ExtResource("1_qb8n1")
+bullet_scene = ExtResource("2_7rj3b")
 explode_damage = 150.0
 maxdist = 20.0
 
@@ -127,7 +131,7 @@ debug_shape_custom_color = Color(0.8092441, 0, 0.17448154, 1)
 [node name="JumpRaycast" type="RayCast3D" parent="." unique_id=201819909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 target_position = Vector3(0, 0, -3)
-collision_mask = 6
+collision_mask = 18
 hit_from_inside = true
 
 [node name="PlayerDetector" type="RayCast3D" parent="." unique_id=355559157]
@@ -170,7 +174,7 @@ bus = &"Filter"
 
 [node name="SqueakSound" type="AudioStreamPlayer3D" parent="." unique_id=385665800]
 stream = ExtResource("5_h2c06")
-volume_db = 2.0
+volume_db = 3.0
 max_distance = 30.0
 max_polyphony = 50
 bus = &"Filter"
@@ -178,6 +182,14 @@ bus = &"Filter"
 [node name="SpringSound" type="AudioStreamPlayer3D" parent="." unique_id=1715132051]
 stream = ExtResource("6_bpg02")
 volume_db = 3.0
+max_distance = 100.0
+max_polyphony = 50
+bus = &"Filter"
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=1822713617]
+stream = ExtResource("8_55txs")
+volume_db = 3.0
+unit_size = 100.0
 max_distance = 100.0
 max_polyphony = 50
 bus = &"Filter"
@@ -217,6 +229,7 @@ script = ExtResource("9_bvcoi")
 
 [node name="RatWalk" type="AudioStreamPlayer3D" parent="." unique_id=945480642]
 stream = ExtResource("10_7i10j")
+pitch_scale = 1.5
 max_distance = 30.0
 
 [node name="VisibleNotifier" type="VisibleOnScreenNotifier3D" parent="." unique_id=1959639714]

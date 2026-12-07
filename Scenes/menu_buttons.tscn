@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://fqabtpvpm8g4"]
+
+[ext_resource type="Script" uid="uid://fefowrjln71s" path="res://Scripts/menu_buttons.gd" id="1_g3llb"]
+[ext_resource type="Texture2D" uid="uid://0ghifqk1p5md" path="res://war on rats.webp" id="1_og8xv"]
+[ext_resource type="AudioStream" uid="uid://dv1ofkwh3ejep" path="res://Sounds/click.ogg" id="3_k0lhs"]
+[ext_resource type="PackedScene" uid="uid://dbnvg2ctspfg0" path="res://Scenes/credits.tscn" id="4_j2bl1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0lhs"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_v6gpt"]
+font_size = 30
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3llb"]
+content_margin_left = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2bl1"]
+content_margin_left = 10.0
+bg_color = Color(1, 1, 1, 1)
+
+[node name="MenuButtons" type="CanvasLayer" unique_id=561609479]
+script = ExtResource("1_g3llb")
+
+[node name="BlackScreen" type="Panel" parent="." unique_id=1216626492]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0lhs")
+
+[node name="Label" type="Label" parent="." unique_id=1915763691]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -499.0
+offset_top = -118.0
+offset_right = -8.0
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(0.5, 0.5)
+text = "NEW GAME - SPACE"
+label_settings = SubResource("LabelSettings_v6gpt")
+vertical_alignment = 1
+
+[node name="Title" type="TextureRect" parent="." unique_id=886597801]
+offset_left = 27.000002
+offset_top = -82.0
+offset_right = 596.0
+offset_bottom = 487.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_og8xv")
+
+[node name="NewGame" type="Button" parent="." unique_id=1427285678]
+offset_left = 63.0
+offset_top = 300.0
+offset_right = 313.0
+offset_bottom = 339.0
+tooltip_text = "Start the game"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3llb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j2bl1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_g3llb")
+text = "NEW GAME"
+alignment = 0
+
+[node name="Settings" type="Button" parent="." unique_id=533609830]
+offset_left = 63.0
+offset_top = 340.0
+offset_right = 313.0
+offset_bottom = 379.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3llb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j2bl1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_g3llb")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_g3llb")
+text = "SETTINGS"
+alignment = 0
+
+[node name="Credits" type="Button" parent="." unique_id=1646475376]
+offset_left = 63.0
+offset_top = 380.0
+offset_right = 313.0
+offset_bottom = 419.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3llb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j2bl1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_g3llb")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_g3llb")
+text = "CREDITS"
+alignment = 0
+
+[node name="Exit" type="Button" parent="." unique_id=426107218]
+offset_left = 63.0
+offset_top = 420.0
+offset_right = 313.0
+offset_bottom = 459.0
+tooltip_text = "see you <3"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3llb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j2bl1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_g3llb")
+text = "EXIT"
+alignment = 0
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1677582949]
+stream = ExtResource("3_k0lhs")
+
+[node name="CreditScreen" parent="." unique_id=1593502091 instance=ExtResource("4_j2bl1")]
+visible = false
+
+[connection signal="button_down" from="NewGame" to="." method="_on_new_game_button_down"]
+[connection signal="button_down" from="Settings" to="." method="_on_settings_button_down"]
+[connection signal="button_down" from="Credits" to="." method="_on_credits_button_down"]
+[connection signal="button_down" from="Exit" to="." method="_on_exit_button_down"]

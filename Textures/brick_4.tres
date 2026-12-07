@@ -1,0 +1,30 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://pn72bjpf3g04"]
+
+[ext_resource type="Texture2D" uid="uid://wcq3pd0or6cj" path="res://Texture Images/brick.png" id="1_r56t6"]
+
+[sub_resource type="Gradient" id="Gradient_gv5m4"]
+interpolation_color_space = 1
+colors = PackedColorArray(1, 1, 1, 1, 0.5609549, 0.5609549, 0.5609549, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ycdy4"]
+noise_type = 0
+frequency = 0.1136
+domain_warp_enabled = true
+domain_warp_amplitude = 18.165
+domain_warp_frequency = -0.015
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fj7yv"]
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_ycdy4")
+color_ramp = SubResource("Gradient_gv5m4")
+seamless = true
+
+[resource]
+albedo_color = Color(0.5185233, 0.50269884, 0.48686016, 1)
+albedo_texture = ExtResource("1_r56t6")
+normal_scale = -1.0
+normal_texture = SubResource("NoiseTexture2D_fj7yv")
+uv1_scale = Vector3(2, 2, 2)
+uv1_offset = Vector3(0.1, 0, 0)
+uv1_triplanar = true
+uv1_world_triplanar = true

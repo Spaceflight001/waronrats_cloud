@@ -94,7 +94,7 @@ var swaynoise:FastNoiseLite = FastNoiseLite.new()
 @onready var aimpos:Vector3 = -Vector3(aimposnode.position.x,aimposnode.position.z,-aimposnode.position.y)
 @onready var aimdist:float = unaimpos.distance_to(aimpos)
 
-func melee():
+func melee() -> void:
 	
 	var parent:Node = get_parent()
 	if parent.name == "Character":
@@ -148,18 +148,22 @@ func melee():
 				
 				
 				#if melee rat
-				if collid.name.begins_with("Rat"):
-					collid.health -= dmg
+				var rat:Object = collid.get_parent()
+				if rat.name.begins_with("Rat"):
+					rat.health -= dmg
+					rat.last_action = 0
+					rat.add_head_rot += Vector3(randf()-0.5,randf()-0.5,0)*4
+					#collid.stun = 1
 					get_node("..").camshake += 1
 					main.feed.emit(str(dmg), Color(1,0.5,0.5))
-					var dir:Vector3 = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
-					collid.linear_velocity += dir + dir * parent.energy * 0.1
-					collid.lastability = 0.0
+					#var dir:Vector3 = (collid.position - get_node("../Camera3D").global_position).normalized() * 8
+					#rat.linear_velocity += dir + dir * parent.energy * 0.1
+					#rat.last_ability = 0.0
 					
 					#if rat is lunging, insta death
-					if collid.linear_velocity.length() > 20:
-						if collid.position.direction_to(character.position).dot(collid.linear_velocity.normalized()) > 0.5:
-							collid.health = 0
+					#if collid.linear_velocity.length() > 20:
+						#if collid.position.direction_to(character.position).dot(collid.linear_velocity.normalized()) > 0.5:
+							#collid.health = 0
 					
 					#if collid.rattype == "Armored":
 						##if collid.armor > 0:
@@ -209,7 +213,7 @@ func _input(event: InputEvent) -> void:
 					else:
 						$GunAnimate/Gun/GunModel/AnimationPlayer.play("StartReload")
 	
-	if event.is_action_pressed("fire"):
+	elif event.is_action_pressed("fire"):
 		reload_cancel = true
 		firing = true
 		if gunmodel.has_node("StartSound") and parent.name == "Character":
@@ -226,6 +230,8 @@ func _input(event: InputEvent) -> void:
 	#melee logic
 	if event.is_action_pressed("melee"):
 		melee()
+	elif event.is_action_pressed("crouch"):
+		recoilvel += 1
 
 func anim_finished(animname:StringName) -> void:
 	if character != null:
@@ -261,36 +267,34 @@ func fire() -> void:
 	
 	var parent:Node = get_parent()
 	
+	print_debug(objpool)
+	
 	#pellets
 	for pellet in pellets:
 		var bullet: Node3D
-		var findbullet:int = objpool.find(bullet_mesh.instantiate())
+		var findbullet:int = objpool.size()
 		
-		if findbullet == -1:
+		if findbullet == 0:
 			bullet = bullet_mesh.instantiate()
 			main.add_child(bullet)
 		else:
-			bullet = objpool[findbullet]
-			objpool.remove_at(findbullet)
+			bullet = objpool[findbullet-1]
+			objpool.remove_at(findbullet-1)
 			#bullet = objpool
 		
-		# 1. Calculate the spread (adjust to change max spread angle)
-		var spread_amount:float = deg_to_rad(trueacc)
-		var random_roll:float = randf() * TAU
-		var random_pitch:float = randf() * spread_amount
+		var spread: float = atan(1.0/accuracy)
 		
-		# 2. Create the spread rotation
-		var spread_rot:Basis = Basis().rotated(Vector3.UP, random_roll) * Basis().rotated(Vector3.RIGHT, random_pitch)
+		var rand_roll: float = randf()*TAU
+		var rand_pitch: float = randf()*spread
 		
-		# 3. Apply it to the gun's current global_basis
-		var spreaded:Basis = gunanimate2.global_basis.orthonormalized() * spread_rot
+		var spreaded: Basis = Basis().rotated(Vector3.UP, rand_roll) * Basis().rotated(Vector3.FORWARD, rand_pitch)
 		
-		# 4. Assign to bullet
 		bullet.get_node("Raycast").add_exception(parent)
-		bullet.global_basis = spreaded
+		bullet.global_basis = $GunAnimate/Gun.global_basis
+		bullet.own = character
 		bullet.global_position = $GunAnimate/Gun/Origin.global_position
 		bullet.origin = $GunAnimate/Gun/Origin.global_position
-		bullet.velocity = spreaded.y * velocity + parent.velocity
+		bullet.velocity = $GunAnimate/Gun.global_basis * spreaded.y * velocity + parent.velocity
 		bullet.damage = damage / pellets
 		bullet.damage_end = damagemin / pellets
 		bullet.show()
@@ -300,14 +304,16 @@ func fire() -> void:
 	
 	if gunmodel.has_node("CasingSpawn"):
 		#create spent bullet casings
-		var casing = casingscene.instantiate()
+		var casing:Node3D = casingscene.instantiate()
 		main.add_child(casing)
 		casing.scale *= 0.5
-		casing.get_node("Node3D").angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
-		casing.get_node("Node3D").linear_velocity = parent.velocity - $GunAnimate/Gun/GunModel/CasingSpawn.global_basis.z * 15
-		casing.get_node("Node3D").rotation = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+		casing.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
+		casing.linear_velocity = parent.velocity - $GunAnimate/Gun/GunModel/CasingSpawn.global_basis.z * 15
+		casing.rotation = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5))*10
 		casing.position = $GunAnimate/Gun/GunModel/CasingSpawn.global_position
-	
+		#casing.bounced = false
+		#casing.process_mode = Node.PROCESS_MODE_PAUSABLE
+		
 	if fullauto == false:
 		reset = true
 	
@@ -320,27 +326,27 @@ func fire() -> void:
 	var recoilinc:float = 0
 	if Input.is_action_pressed("aim"):
 		
-		if gun_type == "Machine Gun" and character.crouching == true:
+		if gun_type == "Machine Gun" and character.get_last_motion() == Vector3.ZERO and character.crouching == true:
 			recoilvel += (gun_recoil_power + recoilinc) * aim_recoil/10
-			recoilvelh += randf_range(-400,400)/1600*aim_recoil/10 + recoilinc
-			recoilvelz -= gun_recoil_power*aim_recoil*2/10
+			recoilvelh += randf_range(-400,400)/1200*aim_recoil/10 + recoilinc
+			recoilvelz -= gun_recoil_power*aim_recoil
 			parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power)* noise.get_noise_1d(fired)) * aim_recoil / 15
 		else:
 			recoilvel += (gun_recoil_power + recoilinc) * aim_recoil
-			recoilvelh += randf_range(-400,400)/1600 + recoilinc
-			recoilvelz -= gun_recoil_power*aim_recoil*2
+			recoilvelh += randf_range(-400,400)/600*aim_recoil + recoilinc
+			recoilvelz -= gun_recoil_power*aim_recoil
 			parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
 		
 		parent.freq = recoil_frequency
 		parent.camshake += 0.05
 	else:
 		recoilvel += gun_recoil_power + recoilinc
-		recoilvelh += randf_range(-400,400)/800 + recoilinc
-		recoilvelz -= gun_recoil_power*2
+		recoilvelh += randf_range(-400,400)/600 + recoilinc
+		recoilvelz -= gun_recoil_power
 		rotrecoilvel.x += gun_recoil_power
 		#gunanimate2.position.z += 0.04
 		parent.freq = recoil_frequency
-		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
+		parent.camvel += Vector3(deg_to_rad(cam_recoil_power),deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)/6,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired))
 		parent.camshake += 0.2
 	
 	$GunAnimate/Gun/Smoke.emitting = true
@@ -386,6 +392,16 @@ func _process(delta: float) -> void:
 	#if find_child("GunAnimate/Gun/GunModel"):
 	var parent:Node = get_parent()
 	
+	var spread: float = 5
+	
+	var rand_roll: float = randf()*TAU
+	var rand_pitch: float = randf()*spread
+	
+	#var spreaded: Basis = Basis().rotated(Vector3.BACK, deg_to_rad(rand_roll)) * Basis().rotated(Vector3.RIGHT, deg_to_rad(rand_pitch))
+	var spreaded: Basis = Basis().rotated(Vector3.UP, rand_roll) * Basis().rotated(Vector3.FORWARD, deg_to_rad(rand_pitch))
+	
+	$GunAnimate/Gun/MeshInstance3D.basis = spreaded
+	
 	lastfire += delta
 	lastmelee += delta
 	recoilpos += recoilvel * delta
@@ -418,9 +434,9 @@ func _process(delta: float) -> void:
 	#release aim logic
 	if Input.is_action_pressed("aim") == false or parent.name != "Character" or $AnimationPlayer.current_animation != "":
 		var dist:float = gunanimate2.position.distance_to(unaimpos)
-		gunanimate2.position = gunanimate2.position.move_toward(unaimpos, aimspeed * delta * dist)
+		gunanimate2.position = gunanimate2.position.move_toward(unaimpos, aimspeed * 1.5 * delta * dist)
 	
-	$GunAnimate/Gun/Flash.modulate.a -= 18*delta
+	$GunAnimate/Gun/Flash.modulate.a -= 25*delta
 	if parent.name == "Character":
 		
 		
@@ -436,8 +452,8 @@ func _process(delta: float) -> void:
 					if gunmodel.has_node("ShootSound"):
 						gunmodel.get_node("ShootSound").pitch_scale = 0.96 + randf()*0.08
 						gunmodel.get_node("ShootSound").play(0.1)
-					if gunmodel.has_node("CycleSound"):
-						$GunAnimate/Gun/GunModel/CycleSound.play()
+					#if gunmodel.has_node("CycleSound"):
+						#$GunAnimate/Gun/GunModel/CycleSound.play()
 					if gunmodel.has_node("StreamSound"):
 						if $GunAnimate/Gun/GunModel/StreamSound.playing == false:
 							$GunAnimate/Gun/GunModel/StreamSound.playing = true
@@ -497,18 +513,21 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
 			sprintoff *= 1-delta*6
 			var dist:float = gunanimate2.position.distance_to(aimpos)
-			gunanimate2.position = gunanimate2.position.move_toward(aimpos, aimspeed * delta * dist)
+			gunanimate2.position = gunanimate2.position.move_toward(aimpos, aimspeed * 1.5 * delta * dist)
+			
+			recoilvel *= 1-delta*4
+			recoilvelh *= 1-delta*6
 		else:
 			
 			#make gun sway when not aiming
 			recoilvel += (swaynoise.get_noise_1d(0)-0.5)*0.1
 			recoilvelh += (swaynoise.get_noise_1d(20)-0.5)*0.1
 		
-		charvely += clampf(parent.velocity.y * delta * 0.1, -30, 20)
-		charvely *= 1-delta*3
+		charvely += clampf(parent.velocity.y * delta * 0.1, -3, 2)
+		charvely *= 1-delta*10
 		
 		#make the gun sway
-		var horvel:Vector3 = Vector3(parent.velocity.x,0,parent.velocity.z) / 3.3
+		var horvel:Vector3 = Vector3(parent.velocity.x,0,parent.velocity.z) / 2
 		swayosc = swayosc.rotated(deg_to_rad(delta* 2 + 360.0 * delta * horvel.length()))
 		gunoff.y = swayosc.x * walksway
 	else:
@@ -517,15 +536,15 @@ func _process(delta: float) -> void:
 	#recoil springs
 	var recoilinc:float = -recoilpos * recoil_frequency
 	recoilvel += recoilinc
-	recoilvel *= 1-delta*12
+	recoilvel *= 1-delta*9
 	
 	var recoilinch:float = -recoilposh * recoil_frequency
 	recoilvelh += recoilinch
-	recoilvelh *= 1-delta*20
+	recoilvelh *= 1-delta*10
 	
-	var recoilincz:float = -recoilposz * recoil_frequency * 4
+	var recoilincz:float = -recoilposz * recoil_frequency
 	recoilvelz += recoilincz
-	recoilvelz *= 1-delta*7
+	recoilvelz *= 1-delta*8
 	
 	var rotrecoilinc:Vector3 = -rotrecoilpos * (recoil_frequency / 2)
 	rotrecoilvel += rotrecoilinc

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://btkt0cm5i1i3m"
+path="res://.godot/imported/amor walk.ogg-433feafd736ab6407faa0931f1953578.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/amor walk.ogg"
+dest_files=["res://.godot/imported/amor walk.ogg-433feafd736ab6407faa0931f1953578.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

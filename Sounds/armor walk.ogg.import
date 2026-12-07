@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dukyop6kenmog"
+path="res://.godot/imported/armor walk.ogg-00ee583702eb66702f1b8212b26daa7f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/armor walk.ogg"
+dest_files=["res://.godot/imported/armor walk.ogg-00ee583702eb66702f1b8212b26daa7f.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

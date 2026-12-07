@@ -12,6 +12,7 @@ signal command
 @onready var character: CharacterBody3D = $Character
 
 @export var Settings: Dictionary = {
+	"Fog": false,
 	"RenderResolution": 1.0,
 	"Shadows": false,
 	
@@ -24,6 +25,8 @@ signal command
 @export var rats: int = 0
 @export var objpool: Array = []
 @export var effpool: Array = []
+
+@export var active_entities: Array[Node] = []
 
 @export var threat_meter: float = 0.0
 
@@ -76,7 +79,7 @@ func spawn_specific(type: String, position: Vector3) -> void:
 		if type == "Armored":
 			resize(ratclone, 2.0)
 			ratclone.armor = 0.8
-			ratclone.health = 250
+			ratclone.health = 500
 			ratclone.get_node("rat_legged/Armature/Head/HeadArmor").visible = true
 			ratclone.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = true
 		
@@ -135,16 +138,20 @@ func start_game() -> void:
 		RatType.clear()
 		wave = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		$WaveTimer.start(6)
+		$WaveTimer.start(15)
 		$Character.axis_lock_linear_y = false
 		$Character/Camera3D.rotation = Vector3(0,90,0)
 		$Character.health = 100
-		$Character.position = Vector3.ZERO
+		$Character.position = Vector3(-24,4,1.5)
 		$MenuButtons.visible = false
 		$Buttons.visible = true
 		$Character/Camera3D.current = true
 		$Character.velocity = Vector3.ZERO
 		$Buttons/DeathPanel.hide()
+		
+		#reset te intro scene
+		$Buttons/IntroScreen/Label.visible_characters = 0
+		$Buttons/IntroScreen.modulate.a = 1
 		
 		$NavigationRegion3D2/Environment.free()
 		var newenv = load("res://Scenes/birmingham.tscn").instantiate()
@@ -152,8 +159,8 @@ func start_game() -> void:
 		newenv.name = "Environment"
 		newenv.position.y = -2.0
 		
-		#for i in 2:
-			#spawn_random()
+		for i in 1:
+			spawn_specific("Normal", Vector3(0,-10000,0))
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -161,6 +168,14 @@ func _ready() -> void:
 	var err:Error = config.load("res://settings.cfg")
 	if err != OK:
 		return
+	
+	$MainMenu.call_deferred("play")
+	# Make a Callable and bind the arguments to the node's rotate() call.
+	#var callable: Callable = $MainMenu.play
+	# Connect the callable to the process_frame signal, so it gets called in the next process frame.
+	# CONNECT_ONE_SHOT makes sure it only gets called once instead of every frame.
+	#get_tree().process_frame.connect($MainMenu.play(), CONNECT_ONE_SHOT)
+
 	
 	for section in config.get_sections():
 		for key in config.get_section_keys(section):
@@ -177,21 +192,23 @@ func _on_wave_timer_timeout() -> void:
 	#$WaveTimer.start(15.0 / (1 + (threat_meter * 0.1)))
 	
 	#add new rats
+	if wave == 2:
+		RatType.append("Spring")
+	if wave == 3:
+		RatType.append("Bomber")
 	if wave == 4:
 		RatType.append("Pursuit")
-	if wave == 3:
-		RatType.append("Armored")
 	if wave == 5:
 		RatType.append("Tennis")
 	if wave == 6:
-		pass
-	if wave == 2:
-		RatType.append("Spring")
-		RatType.append("Bomber")
+		RatType.append("Soldier")
+	if wave == 10:
+		RatType.append("Armored")
 	
 	#spawn random rats
-	for i:int in 4:
-		spawn_random()
+	for i:int in 5:
+		pass
+		#spawn_random()
 	
 
 
@@ -214,10 +231,11 @@ func _on_buttons_start_2(msg: String) -> void:
 		get_node("Buttons/DeathPanel").visible = true
 		
 		for object in get_tree().root.get_node("Main").get_children():
-			if object.name.begins_with("Rat"):
-				object.queue_free()
-			if object.name.begins_with("AmmoCrate"):
-				object.queue_free()
+			if object.name != "RatManager":
+				if object.name.begins_with("Rat"):
+					object.queue_free()
+				if object.name.begins_with("AmmoCrate"):
+					object.queue_free()
 		
 		
 		character.axis_lock_linear_y = true

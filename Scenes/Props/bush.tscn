@@ -1,97 +1,69 @@
 [gd_scene format=3 uid="uid://dv4eox6tns2o3"]
 
-[ext_resource type="Texture2D" uid="uid://t0h52e5p8bgl" path="res://Texture Images/bush.png" id="1_qscn8"]
+[ext_resource type="Texture2D" uid="uid://yamx503xu38j" path="res://Texture Images/bush.png" id="1_qscn8"]
 [ext_resource type="Script" uid="uid://ccwj251lmqrt4" path="res://Scenes/Props/bush.gd" id="1_s8tcd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
 radius = 1.3000001
 
 [node name="Bush" type="Area3D" unique_id=2028632135]
-collision_layer = 2
+collision_layer = 0
 monitoring = false
 monitorable = false
 script = ExtResource("1_s8tcd")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=695697103]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.7, 0)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1114014025]
 transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0.7, -0.2)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D3" type="Sprite3D" parent="." unique_id=365865326]
 transform = Transform3D(-2.1855696e-08, 2.1855694e-08, 0.5, -2.1855694e-08, 0.5, -2.1855696e-08, -0.5, -2.1855696e-08, -2.1855694e-08, 0, 0.57370204, 0)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1742013451]
 transform = Transform3D(0.5, 0, 0, 0, 0.35355338, -0.35355338, 0, 0.35355338, 0.35355338, 0, 0.29590255, 0)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D5" type="Sprite3D" parent="." unique_id=1253898895]
 transform = Transform3D(0.5, 0, 0, 0, -0.35355338, -0.35355338, 0, 0.35355338, -0.35355338, 0, 0.7, -0.6)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D6" type="Sprite3D" parent="." unique_id=921882278]
-transform = Transform3D(-0.25, 0.24999997, 0.35355338, 0.35355335, 0.3535534, -1.3576232e-29, -0.25, 0.24999997, -0.35355338, 0, 0.7, 0.3)
+transform = Transform3D(-0.25, 0.24999997, 0.35355338, 0.35355335, 0.3535534, -1.3576232e-29, -0.25, 0.24999997, -0.35355338, 0, 0.7, -0.6)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D7" type="Sprite3D" parent="." unique_id=1278108085]
 transform = Transform3D(0.25, -0.24999999, 0.35355338, 0.35355338, 0.3535534, -1.0536709e-08, -0.25, 0.24999999, 0.35355338, -0.5327806, 0.7, -0.21579525)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")
 
 [node name="Sprite3D8" type="Sprite3D" parent="." unique_id=1452337684]
-transform = Transform3D(-1.4901161e-08, 0.3535534, -0.35355338, -0.4330127, 0.17677669, 0.17677672, 0.25, 0.3061862, 0.3061862, 0.11081946, 0.7264819, -0.03499271)
-shaded = true
-alpha_cut = 1
-texture = ExtResource("1_qscn8")
-
-[node name="Sprite3D9" type="Sprite3D" parent="." unique_id=1315389445]
-transform = Transform3D(-4.4703484e-08, -0.3535534, -0.35355332, -0.43301272, 0.17677669, -0.17677669, 0.25, 0.30618614, -0.3061863, 0.37163174, 0.65577126, -0.15746714)
-shaded = true
-alpha_cut = 1
-texture = ExtResource("1_qscn8")
-
-[node name="Sprite3D10" type="Sprite3D" parent="." unique_id=2058045836]
-transform = Transform3D(0.35355338, 0.3535534, -1.9925768e-08, -0.1767767, 0.17677666, -0.43301272, -0.30618626, 0.30618623, 0.24999999, 0.21503201, 0.7264819, -0.13499272)
-shaded = true
-alpha_cut = 1
-texture = ExtResource("1_qscn8")
-
-[node name="Sprite3D11" type="Sprite3D" parent="." unique_id=1079710415]
-transform = Transform3D(-2.985543e-08, -7.999746e-09, -0.5, -0.43301275, 0.24999994, 2.185569e-08, 0.24999994, 0.43301275, -2.1855694e-08, -0.72402143, 0.59805906, 0.2711935)
-shaded = true
-alpha_cut = 1
-texture = ExtResource("1_qscn8")
-
-[node name="Sprite3D12" type="Sprite3D" parent="." unique_id=342119260]
-transform = Transform3D(-7.5497894e-08, -0.5, 6.5383105e-08, -0.43301272, 3.2691553e-08, -0.24999999, 0.24999999, -9.4372375e-08, -0.43301272, 0.1416533, 0.5143498, -0.4024162)
-shaded = true
-alpha_cut = 1
-texture = ExtResource("1_qscn8")
-
-[node name="Sprite3D13" type="Sprite3D" parent="." unique_id=460785404]
-transform = Transform3D(0.42677668, 0.07322334, 0.24999996, 0.25311798, -0.0031180494, -0.43118623, -0.061586764, 0.49459946, -0.039729703, 0.2986874, 0.83254796, 0.14871901)
-shaded = true
-alpha_cut = 1
-texture = ExtResource("1_qscn8")
-
-[node name="Sprite3D14" type="Sprite3D" parent="." unique_id=1699168416]
-transform = Transform3D(0.42677665, 0.07322333, -0.25000003, -0.17989473, 0.4298947, -0.18118618, 0.18841326, 0.24459945, 0.39328304, 0.42797676, 0.79145885, 0.10995624)
+transform = Transform3D(-1.4901161e-08, 0.3535534, -0.35355338, -0.4330127, 0.17677669, 0.17677672, 0.25, 0.3061862, 0.3061862, 0.11081946, 0.7264819, -0.13499272)
+lod_bias = 0.001
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_qscn8")

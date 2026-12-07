@@ -8,6 +8,7 @@ signal start2
 @onready var main = get_tree().root.get_child(0)
 
 @onready var character = main.get_node("Character")
+@onready var backpack: Node3D = main.get_node("Backpack")
 
 @onready var crosshair = $Crosshair
 @onready var threat_label: Label = $ThreatBox/ThreatLabel
@@ -19,13 +20,19 @@ var armorhitcolor:Color = Color(1,0.8,0.5)
 
 var threatcolor: Gradient = Gradient.new()
 
+func update_tools() -> void:
+	for text in $ToolNames.get_children():
+		text.position.x = 0
+	$ToolNames.get_child(character.currtoolindex).position.x = -50
+	#for tool in backpack.get_children():
+		#
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	threatcolor.colors = [Color(1,1,1)]
 	threatcolor.add_point(0.0, Color(1,1,1))
 	threatcolor.add_point(1.0, Color(1,1,0.2))
 	threatcolor.add_point(2.0, Color(1,0.2,0.2))
-
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -37,7 +44,7 @@ func _process(delta: float) -> void:
 		death_panel.self_modulate.r -= delta * 3.5
 		death_panel.self_modulate.g -= delta * 4
 		death_panel.self_modulate.b -= delta * 4
-		death_panel.get_node("Label").modulate.a += move_toward(death_panel.get_node("Label").modulate.a, 1, delta * 0.5)
+		death_panel.get_node("Label").modulate.a = move_toward(death_panel.get_node("Label").modulate.a, 1, delta * 1)
 	
 	#display crosshair or not
 	#if Input.is_action_pressed("aim"):
@@ -54,9 +61,9 @@ func _process(delta: float) -> void:
 			$IntroScreen/Label.visible_characters += 1
 		else:
 			$IntroScreen.modulate.a = move_toward($IntroScreen.modulate.a, 0,delta/4)
-	else:
-		$IntroScreen/Label.visible_characters = 0
-		$IntroScreen.modulate.a = 1
+	#else:
+		#$IntroScreen/Label.visible_characters = 0
+		#$IntroScreen.modulate.a = 1
 	
 	$ProgressBar.value = character.progress
 	if character.progress <= 0:
@@ -128,10 +135,7 @@ func _on_main_feed(message: String, color: Color = Color(1,1,1), _score: float =
 				button.queue_free()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("aim"):
-		$Crosshair.visible = false
-	elif event.is_action_released("aim"):
-		$Crosshair.visible = true
+	update_tools()
 
 
 func _on_resume_button_down() -> void:

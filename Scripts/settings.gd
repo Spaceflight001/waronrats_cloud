@@ -61,8 +61,18 @@ func _on_button_button_down() -> void:
 	visible = false
 
 func _on_3d_scaling_changed(value: float) -> void:
+	main.Settings["RenderResolution"] = value
 	get_tree().root.scaling_3d_scale = value
 	$ScrollContainer2/VSplitContainer/RenderResolution/ValueLabel.text = str(value)
 
 func _on_fog_toggled(toggled_on: bool) -> void:
-	main.get_node("Lighting").environment.fog_enabled = toggled_on
+	main.Settings["Fog"] = toggled_on
+	main.get_node("Environment").environment.fog_enabled = toggled_on
+
+
+func _on_shadow_toggled(toggled_on: bool) -> void:
+	main.Settings["Shadows"] = toggled_on
+	for light in main.find_children("*"):
+		if light.is_class("Light3D"):
+			print_debug("true is lifht 3d " + light.name)
+			light.set_shadow(toggled_on)

@@ -5,13 +5,14 @@
 [ext_resource type="AudioStream" uid="uid://bdndda5r6aqho" path="res://Sounds/flesh hit.mp3" id="3_eqlck"]
 [ext_resource type="Material" uid="uid://c7fvwyw2v30gu" path="res://Textures/rat_skin.tres" id="3_yf74u"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sicb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eqlck"]
+resource_local_to_scene = true
 albedo_color = Color(0.5678699, 0.20539546, 0.21659279, 1)
 emission_enabled = true
 emission = Color(0.6999736, 0.26121435, 0.24702686, 1)
 emission_energy_multiplier = 0.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eqlck"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdlu1"]
 resource_local_to_scene = true
 transparency = 1
 albedo_color = Color(1, 0, 0, 0)
@@ -24,7 +25,7 @@ rim_tint = 1.0
 clearcoat_enabled = true
 clearcoat_roughness = 0.15
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdlu1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35elk"]
 resource_local_to_scene = true
 albedo_color = Color(0.28617325, 0.23737216, 0.14311144, 1)
 emission_enabled = true
@@ -83,7 +84,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9605895, 0.2779704, 0, -0.2779704, 0.96058
 
 [node name="BombRig" parent="Armature" index="0" unique_id=83315316]
 visible = false
-material_overlay = SubResource("StandardMaterial3D_7sicb")
+material_overlay = SubResource("StandardMaterial3D_eqlck")
 
 [node name="Light" type="OmniLight3D" parent="Armature/BombRig" index="0" unique_id=626483005]
 transform = Transform3D(1, -1.4310656e-07, 1.8264456e-07, 1.6057609e-07, 0.9950337, -0.099538915, -1.674928e-07, 0.099538915, 0.9950337, 1.2066761e-08, 0.88386875, 2.3578725)
@@ -101,7 +102,7 @@ visible = false
 
 [node name="Head" parent="Armature" index="3" unique_id=943553983]
 transform = Transform3D(-4.3651482e-08, -2.2876774e-09, -0.3209989, -0.05233596, 0.9986295, 0, 0.9986295, 0.05233596, -1.4031308e-08, 0, 0.45085654, 2.5594485)
-material_overlay = SubResource("StandardMaterial3D_eqlck")
+material_overlay = SubResource("StandardMaterial3D_pdlu1")
 surface_material_override/0 = ExtResource("3_yf74u")
 
 [node name="DeadEyes" parent="Armature/Head" index="0" unique_id=827804425]
@@ -112,7 +113,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_yf74u")
 
 [node name="Flat Cap" parent="Armature/Head" index="2" unique_id=106056802]
 visible = false
-material_overlay = SubResource("StandardMaterial3D_pdlu1")
+material_overlay = SubResource("StandardMaterial3D_35elk")
 
 [node name="HeadArmor" parent="Armature/Head" index="4" unique_id=2047050087]
 visible = false
@@ -137,7 +138,7 @@ visible = false
 visible = false
 
 [node name="Tail" parent="Armature" index="7" unique_id=1303846896]
-material_overlay = SubResource("StandardMaterial3D_eqlck")
+material_overlay = SubResource("StandardMaterial3D_pdlu1")
 
 [node name="Skeleton3D" parent="Armature" index="8" unique_id=479301636]
 bones/3/rotation = Quaternion(0.75627404, 0.029331427, -0.025097156, 0.6531152)
@@ -149,7 +150,7 @@ visible = false
 visible = false
 
 [node name="Body" parent="Armature/Skeleton3D" index="2" unique_id=251371184]
-material_overlay = SubResource("StandardMaterial3D_eqlck")
+material_overlay = SubResource("StandardMaterial3D_pdlu1")
 surface_material_override/0 = ExtResource("3_yf74u")
 
 [node name="Plane" parent="." index="2" unique_id=1918644916]

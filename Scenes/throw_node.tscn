@@ -14,4 +14,5 @@ visible = false
 mesh = SubResource("ImmediateMesh_luwgx")
 
 [node name="mills bomb" parent="." unique_id=926837086 instance=ExtResource("2_luwgx")]
-transform = Transform3D(-3.496911e-09, 0, 0.08, 0, 0.08, 0, -0.08, 0, -3.496911e-09, 0.3, -0.1, -0.4)
+transform = Transform3D(-1.7484555e-09, 0, 0.04, 0, 0.04, 0, -0.04, 0, -1.7484555e-09, 0.3, -0.1, -0.4)
+visible = false

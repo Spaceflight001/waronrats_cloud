@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bnj7cfhdufyxu"]
 
-[ext_resource type="Script" uid="uid://rcgoltxuyhw6" path="res://Scenes/emplacement.gd" id="1_pcknl"]
+[ext_resource type="Script" uid="uid://rcgoltxuyhw6" path="res://Scripts/emplacement.gd" id="1_pcknl"]
 [ext_resource type="PackedScene" uid="uid://bgdfy4j5bt44y" path="res://Scenes/projectile.tscn" id="2_8yygj"]
 [ext_resource type="AudioStream" uid="uid://dnhv26kkihk6c" path="res://Sounds/cannon.mp3" id="3_lvuut"]
 [ext_resource type="AudioStream" uid="uid://cacutrw88ifgs" path="res://Sounds/turret crank.ogg" id="4_vjfsu"]

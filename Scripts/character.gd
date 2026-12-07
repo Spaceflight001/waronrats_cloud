@@ -67,8 +67,8 @@ var lastinair: bool = false
 	"Fuel" = 0,
 }
 
-var currtoolname: String = ""
-var currtoolindex: int = 0
+@export var currtoolname: String = ""
+@export var currtoolindex: int = 0
 
 const jump_vel: float = 8.5
 var accel: float = 60.0
@@ -179,12 +179,11 @@ func interact() -> void:
 			collider.interact.emit()
 			#collider.linear_velocity += position.direction_to(collider.position)*10
 
-
 func _input(event: InputEvent) -> void:
 	
 	#move camera logic
 	if event is InputEventMouseMotion:
-		if camlookdown == false:
+		if camlookdown == false and axis_lock_linear_y == false:
 			if Input.is_action_pressed("aim"):
 				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
 				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
@@ -208,12 +207,12 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("crouch"):
 		if crouching == false:
 			crouching = true
-			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12-0.6,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			create_tween().tween_property($Camera3D, "position", Vector3(0,-0.1,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.32-0.2,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			create_tween().tween_property($Camera3D, "position", Vector3(0,-0.15,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		else:
 			crouching = false
-			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			create_tween().tween_property($Camera3D, "position", Vector3(0,0.5,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.32,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			create_tween().tween_property($Camera3D, "position", Vector3(0,0.05,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	
 	#fist logic
 	elif event.is_action_pressed("melee") and has_node("GunNode") == false:
@@ -268,20 +267,12 @@ func _input(event: InputEvent) -> void:
 						collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
 				
 				#if melee plank barricade
-				if collid.name.begins_with("Plank"):
-					if collid.has_node("../Plank1") and collid.has_node("../Plank2"):
-						var plank1:Node = collid.get_node("../Plank1")
-						var plank2:Node = collid.get_node("../Plank2")
-						plank1.freeze = false
-						plank2.freeze = false
-						collid.get_node("../Plank1/BreakSound").play()
-						collid.get_node("../Plank2/BreakSound").play()
-						plank1.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
-						plank2.angular_velocity = (Vector3(randf(),randf(),randf()) - Vector3(0.5,0.5,0.5)) * 10
-						plank1.set_collision_mask_value(1, false)
-						plank2.set_collision_mask_value(1, false)
-						plank1.reparent(main)
-						plank2.reparent(main)
+				elif collid.name.begins_with("Plank"):
+					collid.get_parent().on_zero_health.emit()
+				elif collid.name.begins_with("Glass"):
+					collid.on_zero_health.emit()
+				elif collid.name.begins_with("Door"):
+					collid.damage.emit(60)
 				
 				#if melee buildable
 				if collid.has_node("Buildable"):
@@ -299,6 +290,9 @@ func _input(event: InputEvent) -> void:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			else:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				#crouching = true
+				#create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12-0.6,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				#create_tween().tween_property($Camera3D, "position", Vector3(0,-0.1,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	
 	#shut inventory if esc pressed
 	elif event.is_action_pressed("escape"):
@@ -306,30 +300,41 @@ func _input(event: InputEvent) -> void:
 			camlookdown = false
 	
 	#equip logic
-	if lastequip > 0.2:
+	if lastequip > 0.1:
 		if Input.is_action_pressed("equip_1"):
 			lastequip = 0
 			equip(0)
 		
-		if Input.is_action_pressed("equip_2"):
+		elif Input.is_action_pressed("equip_2"):
 			lastequip = 0
 			equip(1)
 		
-		if Input.is_action_pressed("equip_3"):
+		elif Input.is_action_pressed("equip_3"):
 			lastequip = 0
 			equip(2)
 		
-		if Input.is_action_pressed("equip_4"):
+		elif Input.is_action_pressed("equip_4"):
 			lastequip = 0
 			equip(3)
 		
-		if Input.is_action_pressed("equip_5"):
+		elif Input.is_action_pressed("equip_5"):
 			lastequip = 0
 			equip(4)
 		
-		if Input.is_action_pressed("equip_6"):
+		elif Input.is_action_pressed("equip_6"):
 			lastequip = 0
 			equip(5)
+		
+		elif event.is_action("scroll_up"):
+			lastequip = 0
+			if currtoolindex > 0:
+				equip(currtoolindex - 1)
+		
+		elif event.is_action("scroll_down"):
+			lastequip = 0
+			if currtoolindex < 3:
+				equip(currtoolindex + 1)
+		
 	
 	#flash logic
 	if Input.is_action_pressed("flash"):
@@ -337,6 +342,8 @@ func _input(event: InputEvent) -> void:
 			$Camera3D/SpotLight3D.light_energy = 6
 		else:
 			$Camera3D/SpotLight3D.light_energy = 0
+	
+	
 
 
 func _ready() -> void:
@@ -354,6 +361,8 @@ func _physics_process(delta: float) -> void:
 	
 	if energy < 0:
 		energy = 0
+	elif energy < 50:
+		energy = move_toward(energy, 50, delta)
 	
 	var threat_bonus:float = clampf(1.0 + main.threat_meter/180,1,2)
 	
@@ -455,26 +464,26 @@ func _physics_process(delta: float) -> void:
 	
 	# handle sprinting
 	if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
-		energy -= 1*delta
+		energy -= 2*delta
 		
 		movcamvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.005
-		footsteps.pitch_scale = 1.7*speedmult*threat_bonus
+		footsteps.pitch_scale = 1.7*speedmult
 		if Input.is_action_pressed("fire") == false:
-			if speed < 8 * speedmult * threat_bonus:
+			if speed < 6 * speedmult:
 				speed += accel * delta
-			elif speed != 8 * speedmult * threat_bonus:
-				speed = 8*speedmult * threat_bonus
+			elif speed != 6 * speedmult:
+				speed = 6*speedmult
 	else:
-		footsteps.pitch_scale = 1.3*speedmult*threat_bonus
-		if speed > 4*speedmult*threat_bonus:
+		footsteps.pitch_scale = 1.3*speedmult
+		if speed > 3*speedmult:
 			speed -= accel * delta
-		elif speed != 4*speedmult*threat_bonus:
-			speed += 4*speedmult*threat_bonus
+		elif speed != 3*speedmult:
+			speed += 3*speedmult
 	
 	
-	if crouching == true and speed > 2*speedmult*threat_bonus:
+	if crouching == true and speed > 1*speedmult*threat_bonus:
 		footsteps.pitch_scale = 0.8*speedmult*threat_bonus
-		speed = 2
+		speed = 1
 	
 	#handle aiming
 	if Input.is_action_pressed("aim"):
@@ -493,14 +502,23 @@ func _physics_process(delta: float) -> void:
 			footsteps.playing = true
 		velocity.x += direction.x * accel * delta * speedmult
 		velocity.z += direction.z * accel * delta * speedmult
-		if Vector3(velocity.x,0,velocity.z).length_squared() / 5 > speed*speedmult:
+		if Vector3(velocity.x,0,velocity.z).length() > speed*speedmult:
 			#velocity.x -= velocity.x * 5 * delta * speedmult
 			#velocity.z -= velocity.z * 5 * delta * speedmult
 			var chanvel:Vector3 = velocity
-			velocity.x = (chanvel.normalized() * speed*speedmult).x
-			velocity.z = (chanvel.normalized() * speed*speedmult).z
+			velocity.x = (chanvel.normalized() * speed).x*speedmult
+			velocity.z = (chanvel.normalized() * speed).z*speedmult
 		
-		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.01
+		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.02
+		
+		for i in get_slide_collision_count():
+			var collision = get_slide_collision(i)
+			var collider = collision.get_collider()
+			if collider is RigidBody3D:
+				var dir = position.direction_to(collision.get_position())
+				#collider.apply_impulse(dir/collider.mass, -dir)
+				#collider.apply_central_impulse(collision.get_normal()*20)
+				#position -= dir
 	else:
 		footsteps.playing = false
 		velocity.x -= velocity.x * (delta * accel * 0.25) * speedmult

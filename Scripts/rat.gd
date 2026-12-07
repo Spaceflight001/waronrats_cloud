@@ -6,6 +6,10 @@ extends RigidBody3D
 @onready var squeaksound:AudioStreamPlayer3D = $SqueakSound
 @onready var character: CharacterBody3D = main.find_child("Character")
 @onready var camera: Camera3D = character.find_child("Camera3D")
+@onready var player_detector: RayCast3D = $PlayerDetector
+@onready var rat_legged: Node3D = $rat_legged
+@onready var navigation_agent: NavigationAgent3D = $NavigationAgent
+
 var expeff:Node3D = preload("res://Scenes/explosion.tscn").instantiate()
 
 
@@ -31,6 +35,8 @@ var coverpos: Vector3 = Vector3.ZERO
 @export var health: float = 0.0
 @export var armor: float = 0.0
 
+@export var bullet_scene: PackedScene
+
 @export var add_head_rot: Vector3 = Vector3(0,0,0)
 
 var min_active_dist: float = 10.0
@@ -44,6 +50,9 @@ var lastdamage: float = 0.0
 var covertime: float = 0.0
 var chargetime: float = 100.0
 
+var targeted: Node = null
+
+var chardir:Vector3
 var movetarget: Vector3
 var playerpos:Vector3
 
@@ -97,7 +106,7 @@ func get_parts_in_bounds(radius: float, pos: Vector3) -> Variant:
 	params.shape = sphere
 	params.transform = Transform3D(Basis(), pos)
 	
-	var result:Array[Dictionary] = dss.intersect_shape(params)
+	var result:Array[Dictionary] = dss.intersect_shape(params, 1000)
 	return result
 	
 
@@ -200,7 +209,6 @@ func explode() -> void:
 		health = 0
 		queue_free()
 
-#no ai version
 func get_3d_launch_angles(low_angle: bool, start_pos: Vector3, target_pos: Vector3, velocity: float, gravmult: float = 1.0) -> Variant:
 	#theta = arctan {\left({\frac {v^{2}\pm {\sqrt {v^{4}-g(gx^{2}+2yv^{2})}}}{gx}}\right)}}
 	var diff:Vector3 = target_pos - start_pos
@@ -222,6 +230,20 @@ func get_3d_launch_angles(low_angle: bool, start_pos: Vector3, target_pos: Vecto
 		angle = atan((velocity**2 + root)/(grav * length))
 	
 	return angle
+
+func look_for_target() -> void:
+	var target_candidates = main.active_entities
+	
+	var closest = null
+	
+	for targ_can in target_candidates:
+		if targ_can.name == "Character" or targ_can.name.begins_with("Human"):
+			if closest == null:
+				closest = targ_can
+			elif targ_can.position.distance_to(position) < closest.position.distance_to(position):
+				closest = targ_can
+	
+	targeted = closest
 
 func change_anim_speed() -> void:
 	var flatspeed:Vector3 = linear_velocity
@@ -348,58 +370,81 @@ func get_colliders() -> void:
 					plank2.reparent(main)
 		
 		#if it hit a door
-		if collider.name.begins_with("Door") and lastdamage > 1:
+		elif collider.name.begins_with("Door") and lastdamage > 1:
 			lastdamage = 0
 			collider.damage.emit(10)
 			collider.apply_impulse(position, position.direction_to(collider.position)*20)
 			#linear_velocity += position.direction_to(collider.position)*30
 		
 		#if it hit the player
-		if collider.name == "Character" and lastdamage > 1:
-			if collider.health <= 0:
-				queue_free()
-			else:
-				
-				
+		if lastdamage > 1:
+			if collider.name == "Character":
+				if collider.health <= 0:
+					queue_free()
+				else:
+					
+					
+					lastdamage = 0.0
+					
+					linear_velocity.x = 0
+					linear_velocity.z = 0
+					
+					collider.health = move_toward(collider.health, 0, 15)
+					main.get_node("Buttons/Sideblack").modulate.a = 1
+					squeaksound.play()
+					$BiteSound.play(0.35)
+					var dir:Vector3 = (collider.position - position).normalized()
+					dir.y = 0
+					collider.velocity += dir * 40
+					
+					
+					if rattype == "Spring" and collray.get_collider() == null:
+						collider.knocked = true
+						collider.linear_velocity += dir * 20 * $Sizer.scale.x
+						collider.camshake = 0.5
+						collider.camvel += Vector3(1,0,0)
+					
+					#if player is hurt while aiming, is worse
+					#if seenbyplayer == false
+					if Input.is_action_pressed("aim"):
+						
+						#collider.health = 0
+						collider.knocked = true
+						collider.linear_velocity += dir * 20 * $Sizer.scale.x
+						collider.camshake = 0.5
+						collider.camvel += Vector3(1,0,0)
+					
+					var choose:int = randi_range(1,2)
+					if choose == 1:
+						collider.say.emit("Hurt 1")
+					elif choose == 2:
+						collider.say.emit("Hurt 2")
+					
+					#knockback abilty
+					if rattype == "Armored":
+						collider.velocity += dir * 40
+					
+					main.get_node("Character").camvel += Vector3((randf() - randf()),(randf() - randf()),0)
+					main.get_node("Character").camshake += 5
+					#main.get_node("Character/GunNode").recoilvel += randf() - randf()
+					#main.get_node("Character/GunNode").recoilvelh += randf() - randf()
+			
+			elif collider.name.begins_with("Human"):
 				lastdamage = 0.0
-				
+					
 				linear_velocity.x = 0
 				linear_velocity.z = 0
 				
 				collider.health = move_toward(collider.health, 0, 15)
-				main.get_node("Buttons/Sideblack").modulate.a = 1
+				
 				squeaksound.play()
 				$BiteSound.play(0.35)
 				var dir:Vector3 = (collider.position - position).normalized()
 				dir.y = 0
-				collider.velocity += dir * 40
-				
-				#if player is hurt while aiming, is worse
-				#if seenbyplayer == false
-				if Input.is_action_pressed("aim"):
-					
-					#collider.health = 0
-					collider.knocked = true
-					collider.linear_velocity += dir * 20 * $Sizer.scale.x
-					collider.camshake = 0.5
-					collider.camvel += Vector3(1,0,0)
-				
-				var choose:int = randi_range(1,2)
-				if choose == 1:
-					collider.say.emit("Hurt 1")
-				elif choose == 2:
-					collider.say.emit("Hurt 2")
-				
-				#knockback abilty
-				if rattype == "Armored":
-					collider.velocity += dir * 40
-				
-				main.get_node("Character").camvel += Vector3((randf() - randf()),(randf() - randf()),0)
-				main.get_node("Character").camshake += 5
-				#main.get_node("Character/GunNode").recoilvel += randf() - randf()
-				#main.get_node("Character/GunNode").recoilvelh += randf() - randf()
+				collider.linear_velocity += dir * 40
 		
-		if collray.is_colliding() and lastcheck > 5:
+		
+		if lastcheck > 5 and collray.is_colliding():
 			var target_basis:Basis = Basis()
 			target_basis.y = collray.get_collision_normal()
 			target_basis.x = target_basis.y.cross(global_transform.basis.z).normalized()
@@ -408,12 +453,17 @@ func get_colliders() -> void:
 			global_transform.basis = target_basis.scaled(scale)
 
 func pathfind() -> Vector3:
-	covertime = 0.0
-	coverpos = Vector3.ZERO
-	#var playerpos:Vector3 = character.position + character.velocity / 16
-	$NavigationAgent.target_position = playerpos
-	var target: Vector3 = $NavigationAgent.get_next_path_position()
-	return target
+	#covertime = 0.0
+	#coverpos = Vector3.ZERO
+	##var playerpos:Vector3 = character.position + character.velocity / 16
+	#navigation_agent.target_position = playerpos
+	#var target: Vector3 = navigation_agent.get_next_path_position()
+	#return target
+	return playerpos
+
+func change_anim(animation: StringName) -> void:
+	if $rat_legged/AnimationPlayer.current_animation != animation:
+		$rat_legged/AnimationPlayer.play(animation)
 
 func _process(delta: float) -> void:
 	if dead == false:
@@ -432,90 +482,131 @@ func _process(delta: float) -> void:
 		#deal damage if player touches rat
 		get_colliders()
 		
-		match rattype:
-		
-			#IF RAT IS A TENNIS RAT, PARRY PROJECTILES
-			"Tennis":
-				#abilty
-				var parts:Array[Node] = main.get_children(true)
-				for part:Node in parts:
-					if part.name.begins_with("projectile") and part.freeze == false:
-						var dist:float = part.position.distance_to(position)
-						if dist < 7 and lastability > 5 and part.linear_velocity.length_squared() < 40:
-							lastability = 0
-							get_node("rat_legged/AnimationPlayer").stop()
-							get_node("rat_legged/AnimationPlayer").speed_scale = 1
-							get_node("rat_legged/AnimationPlayer").play("Parry")
-							get_node("rat_legged/Armature/Skeleton3D/LowerArm_R/Racket").show()
-							$ParrySound.play(0.1)
-							part.linear_velocity = (playerpos - position).normalized() * 20
-			
-			#IF RAT IS A THROWER RAT, THROW THINGS
-			"Thrower":
-				#scan for player
-				$PlayerDetector.target_position = to_local(playerpos)
+		if lastcheck > 5:
+			match rattype:
 				
-				#
-				if lastability > 10:
-					lastability = 0
-					var dir:Vector3 = position.direction_to(camera.global_position)
-					#dir.y = 0.0
-					var angle:float = get_3d_launch_angles(true, position + dir.normalized() * 3, camera.global_position, 40, 1.0)
-					if angle != null:
-						var projectile:RigidBody3D = load("res://Scenes/projectile.tscn").instantiate()
-						main.add_child(projectile, true)
-						projectile.position = position + dir.normalized() * 3
-						
-						var yangle:float = Vector3(0,0,-1).signed_angle_to(dir, Vector3.UP)
-						
-						var launch_velocity:Vector3 = Vector3(0,0,-40).rotated(Vector3.RIGHT, angle).rotated(Vector3.UP, yangle)
-						
-						projectile.linear_velocity = launch_velocity
-						$ThrowPreview.target_position = to_local(launch_velocity)
+				#IF RAT IS A SOLDIER RAT, SHOOT MACHINE GUN
+				"Soldier":
+					if playersee == true:
+						abilitydelay = move_toward(abilitydelay, 2, delta)
+						change_anim("Sit")
+					else:
+						abilitydelay = move_toward(abilitydelay, 0, delta)
+						change_anim("Run")
+					
+					if abilitydelay > 1:
+						chardir = global_position.direction_to(playerpos)
+					
+						if lastability > 0.1 and chardir.dot(-global_basis.z) > 0.7:
+							lastability = 0.0
+							
+							$ShootSound.play()
+							
+							#var spread: float = atan(2)
+							#
+							#var rand_roll: float = randf()*TAU
+							#var rand_pitch: float = randf() 
+							#
+							#var spreaded: Basis = $GunAnimate/Gun.global_basis.orthonormalized().rotated(Vector3.UP, deg_to_rad(rand_roll)).rotated(Vector3.FORWARD, deg_to_rad(rand_pitch))
+							
+							var bullet:Node3D = bullet_scene.instantiate()
+							main.add_child(bullet)
+							bullet.global_position = global_position
+							bullet.origin = global_position
+							bullet.velocity = -global_basis.z * 250
+							bullet.damage = 6
+							bullet.damage_end = 3
+							bullet.show()
+							bullet.set_process(true)
+							bullet.set_physics_process(true)
+							bullet.get_node("Raycast").add_exception(self)
+							bullet.get_node("Raycast").set_collision_mask_value(1, true)
+							#bullet.global_basis = spreaded
+							bullet.scale *= 2
 			
-			#IF RAT IS A SPRING RAT, LUNGE TOWARDS PLAYER
-			"Spring":
+				#IF RAT IS A TENNIS RAT, PARRY PROJECTILES
+				"Tennis":
+					#abilty
+					var parts:Array[Node] = main.get_children(true)
+					for part:Node in parts:
+						if part.name.begins_with("projectile") and part.freeze == false:
+							var dist:float = part.position.distance_to(position)
+							if dist < 7 and lastability > 5 and part.linear_velocity.length_squared() < 40:
+								lastability = 0
+								get_node("rat_legged/AnimationPlayer").stop()
+								get_node("rat_legged/AnimationPlayer").speed_scale = 1
+								get_node("rat_legged/AnimationPlayer").play("Parry")
+								get_node("rat_legged/Armature/Skeleton3D/LowerArm_R/Racket").show()
+								$ParrySound.play(0.1)
+								part.linear_velocity = (playerpos - position).normalized() * 20
 				
-				#scan for player
-				if playersee == true:
-					if lastability > 5:
+				#IF RAT IS A THROWER RAT, THROW THINGS
+				"Thrower":
+					#scan for player
+					$PlayerDetector.target_position = to_local(playerpos)
+					
+					#
+					if lastability > 10:
+						lastability = 0
+						var dir:Vector3 = position.direction_to(camera.global_position)
+						#dir.y = 0.0
+						var angle:float = get_3d_launch_angles(true, position + dir.normalized() * 3, camera.global_position, 40, 1.0)
+						if angle != null:
+							var projectile:RigidBody3D = load("res://Scenes/projectile.tscn").instantiate()
+							main.add_child(projectile, true)
+							projectile.position = position + dir.normalized() * 3
+							
+							var yangle:float = Vector3(0,0,-1).signed_angle_to(dir, Vector3.UP)
+							
+							var launch_velocity:Vector3 = Vector3(0,0,-40).rotated(Vector3.RIGHT, angle).rotated(Vector3.UP, yangle)
+							
+							projectile.linear_velocity = launch_velocity
+							$ThrowPreview.target_position = to_local(launch_velocity)
+				
+				#IF RAT IS A SPRING RAT, LUNGE TOWARDS PLAYER
+				"Spring":
+					
+					#scan for player
+					if playersee == true:
+						if lastability > 5:
+							abilitydelay += delta
+						elif lastability > 0:
+							abilitydelay = 0
+					else:
+						if abilitydelay > 0:
+							abilitydelay = 0
+					
+					if abilitydelay > 0.5 and lastability > 5 and playersee == true:
+						var dir:Vector3 = position.direction_to(camera.global_position)
+						#var dot = dir.dot(-global_basis.z)
+						#if dot > 0.8:
+						lastability = 0
+						var angle:float = get_3d_launch_angles(true, position + dir.normalized() * 3, playerpos + Vector3(0,1.2,0), 100, 3.0)
+						if angle != null:
+							#var axis = Vector3.UP.cross(dir).normalized()
+							#var launch_velocity = dir.rotated(axis, angle) * 150
+							#linear_velocity = launch_velocity
+							#var axis = Vector3.UP.cross(dir).normalized()
+							var yangle:float = Vector3(0,0,-1).signed_angle_to(dir, Vector3.UP)
+							
+							var launch_velocity:Vector3 = Vector3(0,0,-100).rotated(Vector3.RIGHT, angle).rotated(Vector3.UP, yangle)
+							linear_velocity = launch_velocity
+							$SpringSound.play(0.1)
+				
+				"Bomber":
+					$PlayerDetector.target_position = to_local(playerpos)
+					if playersee == true and position.distance_squared_to(camera.global_position) < 15 or abilitydelay > 0:
+						if abilitydelay == 0:
+							$FuseSound.play(0.5)
+							#create_tween().tween_property($"rat_legged/Armature/Head/Flat Cap", "material_overlay/emission_energy_multiplier", 1,5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 						abilitydelay += delta
-					elif lastability > 0:
-						abilitydelay = 0
-				else:
-					if abilitydelay > 0:
-						abilitydelay = 0
-				
-				if abilitydelay > 1.0 and lastability > 5 and playersee == true:
-					var dir:Vector3 = position.direction_to(camera.global_position)
-					#var dot = dir.dot(-global_basis.z)
-					#if dot > 0.8:
-					lastability = 0
-					var angle:float = get_3d_launch_angles(true, position + dir.normalized() * 3, playerpos + Vector3(0,1.2,0), 100, 3.0)
-					if angle != null:
-						#var axis = Vector3.UP.cross(dir).normalized()
-						#var launch_velocity = dir.rotated(axis, angle) * 150
-						#linear_velocity = launch_velocity
-						#var axis = Vector3.UP.cross(dir).normalized()
-						var yangle:float = Vector3(0,0,-1).signed_angle_to(dir, Vector3.UP)
-						
-						var launch_velocity:Vector3 = Vector3(0,0,-100).rotated(Vector3.RIGHT, angle).rotated(Vector3.UP, yangle)
-						linear_velocity = launch_velocity
-						$SpringSound.play(0.1)
+						$"rat_legged/Armature/BombRig/Light".light_energy += delta
+						$"rat_legged/Armature/BombRig".material_overlay.emission_energy_multiplier += delta * ((abilitydelay/3)**5)
+					
+					#EXPLODE AFTER 5 SECONDS
+					if abilitydelay > 5:
+						explode()
 			
-			"Bomber":
-				$PlayerDetector.target_position = to_local(playerpos)
-				if playersee == true and position.distance_squared_to(camera.global_position) < 15 or abilitydelay > 0:
-					if abilitydelay == 0:
-						$FuseSound.play(0.5)
-						#create_tween().tween_property($"rat_legged/Armature/Head/Flat Cap", "material_overlay/emission_energy_multiplier", 1,5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-					abilitydelay += delta
-					$"rat_legged/Armature/BombRig/Light".light_energy += delta
-					$"rat_legged/Armature/BombRig".material_overlay.emission_energy_multiplier += delta * ((abilitydelay/3)**5)
-				
-				#EXPLODE AFTER 5 SECONDS
-				if abilitydelay > 5:
-					explode()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -524,20 +615,26 @@ func _physics_process(delta: float) -> void:
 		lastjump += delta
 		lastdamage += delta
 		lastability += delta
+		change_anim("Run")
 	
 	#var threat_bonus:float = 1 + main.threat_meter/200
 	
 	#reset stun meter
-	if stun > 0:
+	elif stun > 0:
+		change_anim("Sit")
 		stun = move_toward(stun, 0, delta)
 	
 	if dead == false:
+		if lastcheck > 5:
 			add_head_rot *= 1-delta*3
-			playerpos = character.position + character.velocity / 16
+			if targeted:
+				playerpos = targeted.position
+			else:
+				playerpos = character.position
 			#var movetarget: Vector3 = playerpos
 			
-			$PlayerDetector.target_position = to_local(character.position)*50
-			if $PlayerDetector.get_collider() != null and $PlayerDetector.get_collider().name == "Character":
+			player_detector.target_position = to_local(character.position)*50
+			if player_detector.get_collider() != null and player_detector.get_collider().name == "Character":
 				playersee = true
 				#if position.distance_squared_to(character.position) < 10:
 					#movetarget = pathfind()
@@ -552,22 +649,24 @@ func _physics_process(delta: float) -> void:
 			
 			#print_debug(str(chargetime) + " chartime, and " + str(covertime))
 			if lastcheck > 6:
-				if position.distance_to(character.position) > 15:
-					if chargetime > 10:
-						#print_debug("sneaki sneaki")
+				look_for_target()
+				
+				if position.distance_to(character.position) > 20:
+					if chargetime > 5:
+						print_debug("sneaki sneaki")
 						find_cover()
 						covertime += delta*6
 					elif covertime > 6:
-						#print_debug("im done waiting, full charge")
+						print_debug("im done waiting, full charge")
 						movetarget = pathfind()
 						chargetime += delta*6
 					else:
-						#print_debug("hes far, move closer")
+						print_debug("hes far, move closer")
 						movetarget = pathfind()
 						chargetime += delta*6
 				else:
 					#this one is good
-					#print_debug("full charge")
+					print_debug("full charge")
 					movetarget = pathfind()
 					chargetime += delta*6
 			
@@ -595,24 +694,18 @@ func _physics_process(delta: float) -> void:
 				move_rat(delta*2)
 			
 			#look at player
-			if lastcheck > 2:
-				var lookat:Transform3D = global_transform.looking_at(movetarget, Vector3.UP)
-				global_transform = global_transform.interpolate_with(lookat, 12 * delta)
-				if rattype == "Armored":
-					global_transform = global_transform.interpolate_with(lookat, -10 * delta)
-				rotation.x = 0
-				rotation.z = 0
+			
 			
 			#rotate head
-			if playersee == true:
-				var headdir:Vector3 = playerpos-position
-				if -global_basis.z.dot(headdir)>0.25:
-					$rat_legged/Armature/Head.look_at(character.position)
-					$rat_legged/Armature/Head.rotate(Vector3.UP, deg_to_rad(90))
-					$rat_legged/Armature/Head.rotate(Vector3.BACK, deg_to_rad(-3))
-					$rat_legged/Armature/Head.rotation += add_head_rot
-			elif $rat_legged/Armature/Head.rotation_degrees != Vector3(0,-90,-3):
-				$rat_legged/Armature/Head.rotation_degrees = Vector3(0,-90,-3)
+			#if playersee == true:
+				#var headdir:Vector3 = playerpos-position
+				#if -global_basis.z.dot(headdir)>0.25:
+					#$rat_legged/Armature/Head.look_at(character.position)
+					#$rat_legged/Armature/Head.rotate(Vector3.UP, deg_to_rad(90))
+					#$rat_legged/Armature/Head.rotate(Vector3.BACK, deg_to_rad(-3))
+					#$rat_legged/Armature/Head.rotation += add_head_rot
+			#elif $rat_legged/Armature/Head.rotation_degrees != Vector3(0,-90,-3):
+				#$rat_legged/Armature/Head.rotation_degrees = Vector3(0,-90,-3)
 
 			#reset lastcheck
 			if lastcheck > 6:

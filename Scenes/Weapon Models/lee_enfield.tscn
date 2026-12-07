@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cre5o4e5ng74h"]
 
 [ext_resource type="PackedScene" uid="uid://bpqsm87mkdlnh" path="res://Models/lee enfield.glb" id="1_ff1j8"]
-[ext_resource type="AudioStream" uid="uid://bj8ecywkiqtxh" path="res://Sounds/lee enfield shoot.ogg" id="2_ff1j8"]
 [ext_resource type="Script" uid="uid://didclbi60vfxh" path="res://Scenes/Weapon Models/lee_enfield.gd" id="2_mvqio"]
 [ext_resource type="Material" uid="uid://dgfi8w3w22l7r" path="res://Shaders/scope.material" id="3_k3q55"]
 [ext_resource type="AudioStream" uid="uid://cxr2km7kx22fq" path="res://Sounds/Reloads/bolt cycle 1.ogg" id="4_2jcu8"]
-[ext_resource type="Texture2D" uid="uid://bktd7ix0o53j0" path="res://Texture Images/reticle 1.png" id="4_j046v"]
+[ext_resource type="Texture2D" uid="uid://cuqijqq17uv2k" path="res://Texture Images/reticle 1.png" id="4_j046v"]
+[ext_resource type="AudioStream" uid="uid://bjhpseeio4a2l" path="res://Sounds/303 british.ogg" id="5_deuu0"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_4kxuq"]
 
@@ -40,13 +40,16 @@ transform = Transform3D(0.72072434, 0, 0, 0, 0.72072434, 0, 0, 0, 0.8042908, 42.
 visible = false
 
 [node name="Bolt" parent="Receiver" parent_id_path=PackedInt32Array(95567204) index="4" unique_id=928378970]
-transform = Transform3D(1.699754e-07, 0.60604835, 0, -0.54146695, 1.9024856e-07, 0, 0, 0, 0.6042489, -11.089832, -0.17794275, 0.028560856)
+transform = Transform3D(1.699754e-07, 0.60604835, 1.9129842e-11, -0.54146695, 1.9024856e-07, 5.241024e-18, -6.847532e-19, -1.918681e-11, 0.6042489, -11.089833, -0.17794201, 0.02856085)
 
 [node name="BoltBack" parent="Receiver" parent_id_path=PackedInt32Array(95567204) index="5" unique_id=1643880288]
-transform = Transform3D(7.984571e-08, 0.44652954, 0, -0.44652954, 7.984571e-08, 0, 0, 0, 0.49830365, -11.98743, -0.17782664, 0.028560856)
+transform = Transform3D(7.984571e-08, 0.44652954, 0, -0.44652954, 7.984571e-08, 0, 0, 0, 0.49830365, -11.987431, -0.17782637, 0.028560854)
+
+[node name="Magazine" parent="Receiver" parent_id_path=PackedInt32Array(95567204) index="12" unique_id=1665624225]
+transform = Transform3D(0.71072894, -3.7252903e-09, 0, 3.7252903e-09, 0.71072894, 0, 0, 0, 0.65098464, -6.3589764, -3.6932988, -3.7252903e-09)
 
 [node name="RightArm" parent="Receiver" parent_id_path=PackedInt32Array(95567204) index="15" unique_id=1703597758]
-transform = Transform3D(0.1819864, 4.851335, 3.2118838, -5.3920794, 1.0667696, -1.4297295, -1.6949737, -2.8727462, 4.893134, -10.906017, -4.1875114, 0.3990801)
+transform = Transform3D(0.18198642, 4.851335, 3.2118838, -5.39208, 1.0667696, -1.4297295, -1.6949738, -2.8727462, 4.893134, -10.906017, -4.1875114, 0.3990801)
 
 [node name="Scope" type="MeshInstance3D" parent="Receiver" parent_id_path=PackedInt32Array(95567204) index="19" unique_id=482091261]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2.232, -1.1356225, 2.7891, 0.028560856)
@@ -112,12 +115,12 @@ transform = Transform3D(-4.6736208e-08, -1.0691996, -4.154328e-08, 1.0691997, -4
 transform = Transform3D(-4.6736208e-08, -1.0691996, -4.154328e-08, 1.0691997, -4.673619e-08, -4.1543334e-08, 4.6736243e-08, -4.673622e-08, 0.95040005, -5.398591, 1.4327984, 0.0010837559)
 
 [node name="Origin" type="Marker3D" parent="." index="8" unique_id=436492773]
-transform = Transform3D(-4.673622e-08, -1.0692, -4.1543284e-08, 1.0692, -4.673622e-08, -4.154335e-08, 4.6736265e-08, -4.6736265e-08, 0.95040005, 13.257525, 1.0172894, 0.0010836292)
+transform = Transform3D(-4.3711392e-08, -1, -4.3711424e-08, 1, -4.371139e-08, -4.3711434e-08, 4.371143e-08, -4.3711427e-08, 1, 13.257525, 1.0172894, 0.0010836292)
 
 [node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="9" unique_id=1841451138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17612791, -0.03836763, 0.0010837559)
-stream = ExtResource("2_ff1j8")
-volume_db = 1.0
+stream = ExtResource("5_deuu0")
+volume_db = 1.1
 max_polyphony = 100
 
 [node name="CycleSound" type="AudioStreamPlayer3D" parent="." index="10" unique_id=1200942974]
@@ -127,3 +130,4 @@ max_db = 0.0
 pitch_scale = 0.9
 
 [connection signal="attachment_change" from="." to="." method="_on_attachment_change"]
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_started"]
