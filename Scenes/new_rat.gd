@@ -11,15 +11,18 @@ extends Node3D
 #stats
 @export var health: float = 100.0
 @export var armor: float = 0.0
+@export var rat_type: String = "Thrower"
 
 @export var kill_credit: Node
 @export var add_head_rot: Vector3 = Vector3(0,0,0)
 @export var velocity: Vector3 = Vector3.ZERO
 
+@export var target: Node3D = null
 @export var target_position: Vector3 = Vector3(0,0,0)
 @export var add_target_position: Vector3 = Vector3(0,0,0)
 
 @export var last_action: float = 0.0
+@export var see_target: bool = false
 
 const head_og_rot = Vector3(0,deg_to_rad(-90),0)
 
@@ -29,11 +32,14 @@ const head_og_rot = Vector3(0,deg_to_rad(-90),0)
 	#rotation.z = 0
 	
 	#position += -global_basis.z*5*delta + velocity
+
 #
 func _ready() -> void:
 	#squeak_cooldown = 5 + randf()*175
-	#$RatModel/AnimationPlayer.play("Run")
-	#$RatModel/AnimationPlayer.speed_scale = 3
+	$RatModel/AnimationPlayer.play("Run")
+	$RatModel/AnimationPlayer.speed_scale = 3
+	$RatCollider/PlayerDetector.add_exception($RatHead)
+	$RatCollider/PlayerDetector.add_exception($RatCollider)
 	add_target_position = Vector3(0,0,randf()*20).rotated(Vector3.UP, randf()*TAU)
 #
 func _physics_process(delta: float) -> void:

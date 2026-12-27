@@ -5,13 +5,16 @@ signal start2
 @onready var death_panel: Panel = $DeathPanel
 
 @export var currenttool: Node
-@onready var main = get_tree().root.get_child(0)
+@onready var main:Node = get_tree().root.get_child(0)
 
-@onready var character = main.get_node("Character")
+@onready var character:CharacterBody3D = main.get_node("Character")
+@onready var cray: RayCast3D =  main.get_node("Character/Camera3D/CenterRaycast")
 @onready var backpack: Node3D = main.get_node("Backpack")
 
 @onready var crosshair = $Crosshair
 @onready var threat_label: Label = $ThreatBox/ThreatLabel
+@onready var object_label: Label = $ObjectLabel
+@onready var object_action_label: Label = $ObjectLabel/ObjectActionLabel
 
 var scorelife: float = 0.0
 var scoreadd: float = 0.0
@@ -45,6 +48,29 @@ func _process(delta: float) -> void:
 		death_panel.self_modulate.g -= delta * 4
 		death_panel.self_modulate.b -= delta * 4
 		death_panel.get_node("Label").modulate.a = move_toward(death_panel.get_node("Label").modulate.a, 1, delta * 1)
+	
+	#display object and action
+	var cray_collider:Node3D = cray.get_collider()
+	if cray_collider:
+		if cray_collider.name == "Door":
+			object_label.show()
+			object_label.text = "Door"
+			if cray_collider.closed == true:
+				object_action_label.text = "E - Open"
+			else:
+				object_action_label.text = "E - Close"
+		elif cray_collider.name.begins_with("AmmoCrate"):
+			object_label.show()
+			object_label.text = str(cray_collider.keyname)
+			object_action_label.text = "E - Pick up"
+		elif cray_collider.name == "Vehicle":
+			object_label.show()
+			object_label.text = "Vehicle"
+			object_action_label.text = "E - Drive"
+		else:
+			object_label.hide()
+	else:
+		object_label.hide()
 	
 	#display crosshair or not
 	#if Input.is_action_pressed("aim"):

@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-var closed: bool = true
+@export var closed: bool = true
 var integrity: float = 60.0
 
 signal interact

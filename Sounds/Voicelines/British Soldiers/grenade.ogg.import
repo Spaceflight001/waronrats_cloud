@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://0hte7wac4v38"
+path="res://.godot/imported/grenade.ogg-278a7edcc1e4e8c232e8bb283b667c94.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Voicelines/British Soldiers/grenade.ogg"
+dest_files=["res://.godot/imported/grenade.ogg-278a7edcc1e4e8c232e8bb283b667c94.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

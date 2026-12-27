@@ -17,10 +17,11 @@
 [ext_resource type="PackedScene" uid="uid://buksu2phsv24q" path="res://Scenes/Weapon Models/grenade_cannon.tscn" id="10_q5mnj"]
 [ext_resource type="AudioStream" uid="uid://bdpnyiqimq56d" path="res://Sounds/fist hit.ogg" id="11_l1rcp"]
 [ext_resource type="AudioStream" uid="uid://c110q0m35bhwv" path="res://Sounds/fist swing.ogg" id="12_le1tg"]
-[ext_resource type="AudioStream" uid="uid://2ilelijirniy" path="res://Sounds/Voicelines/smithwack foundtool 1.mp3" id="14_2daya"]
 [ext_resource type="PackedScene" uid="uid://bahxl45a8yn70" path="res://Models/humanoid.glb" id="14_mvyft"]
 [ext_resource type="AudioStream" uid="uid://sdikvi04l42w" path="res://Sounds/tinnitus.ogg" id="16_dm6ib"]
 [ext_resource type="AudioStream" uid="uid://dukyop6kenmog" path="res://Sounds/armor walk.ogg" id="18_s7tkn"]
+[ext_resource type="AudioStream" uid="uid://1dq1gykxsse0" path="res://Sounds/armor_hit.wav" id="19_nw3qc"]
+[ext_resource type="AudioStream" uid="uid://bfae76x268ftu" path="res://Sounds/Voicelines/James Smithwack/found_tool.mp3" id="20_nw3qc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4qnh"]
 resource_name = "Metal.001"
@@ -81,6 +82,8 @@ process_mode = 1
 collision_mask = 2
 input_ray_pickable = false
 script = ExtResource("1_glpr6")
+energy = 50.0
+armor = 0.0
 speed = 50.0
 ammo_counts = {
 ".303 Brit": 0,
@@ -100,7 +103,7 @@ debug_shape_custom_color = Color(0, 0, 0, 0)
 
 [node name="CenterRaycast" type="RayCast3D" parent="Camera3D" unique_id=1375730767]
 target_position = Vector3(0, 0, -5)
-collision_mask = 19
+collision_mask = 31
 collide_with_areas = true
 debug_shape_custom_color = Color(0, 0, 0, 0)
 
@@ -156,8 +159,8 @@ projectilescene = ExtResource("5_s7tkn")
 actual_name = "Remote Charge"
 fuse_type = "Manual"
 throw_speed = 15.0
-explode_damage = 200.0
-maxdist = 15.0
+explode_damage = 180.0
+maxdist = 10.0
 fusetime = 1000.0
 deletetime = 600.0
 
@@ -178,7 +181,6 @@ damage = 30.0
 damagemin = 15.0
 velocity = 285.0
 zoom = 1.0
-ammo = 50
 cam_recoil_power = 80.0
 gun_recoil_power = 0.15
 aim_recoil = 0.3
@@ -197,7 +199,6 @@ firerate = 1000.0
 pellets = 8
 velocity = 285.0
 zoom = 1.0
-ammo = 250
 capacity = 250
 cam_recoil_power = 40.0
 gun_recoil_power = 0.15
@@ -220,7 +221,6 @@ velocity = 750.0
 aimspeed = 3.0
 zoom = 1.0
 ammo_type = ".303 Brit"
-ammo = 10
 capacity = 10
 cam_recoil_power = 60.0
 gun_recoil_power = 0.8
@@ -242,7 +242,6 @@ velocity = 744.0
 aimspeed = 2.0
 zoom = 1.0
 ammo_type = ".303 Brit"
-ammo = 47
 capacity = 47
 cam_recoil_power = 100.0
 gun_recoil_power = 0.4
@@ -261,11 +260,10 @@ damagemin = 120.0
 firerate = 160.0
 accuracy = 50.0
 pellets = 8
-velocity = 180.0
-aimspeed = 5.0
+velocity = 200.0
+aimspeed = 3.5
 zoom = 1.0
 ammo_type = "12 Gauge"
-ammo = 6
 capacity = 6
 cam_recoil_power = 140.0
 gun_recoil_power = 1.0
@@ -323,6 +321,8 @@ bus = &"Filter"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.90000004, 0)
 stream = ExtResource("18_s7tkn")
 volume_db = -1.0
+unit_size = 50.0
+max_distance = 20.0
 bus = &"Filter"
 
 [node name="JumpSound" type="AudioStreamPlayer3D" parent="." unique_id=1854903284]
@@ -330,8 +330,14 @@ stream = ExtResource("4_wfnr8")
 max_polyphony = 5
 bus = &"Filter"
 
+[node name="ArmorAttackSound" type="AudioStreamPlayer3D" parent="." unique_id=555257383]
+stream = ExtResource("19_nw3qc")
+volume_db = -28.952
+max_polyphony = 5
+bus = &"Filter"
+
 [node name="Voiceline" type="AudioStreamPlayer3D" parent="." unique_id=225986921]
-stream = ExtResource("14_2daya")
+stream = ExtResource("20_nw3qc")
 bus = &"Filter"
 
 [node name="humanoid" parent="." unique_id=1998356064 instance=ExtResource("14_mvyft")]

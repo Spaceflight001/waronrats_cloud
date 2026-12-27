@@ -7,7 +7,7 @@ var rolling: bool = false
 var lifetime: float = 0.0
 
 
-func bounce(normal) -> void:
+func bounce(normal: Vector3) -> void:
 	#if linear_velocity.length() > 5:
 	if bounced == false:
 		$BounceSound.play()

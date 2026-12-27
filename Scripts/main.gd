@@ -30,7 +30,7 @@ signal command
 
 @export var threat_meter: float = 0.0
 
-var RatType: Array[String] = []
+@export var rat_types: Array[String] = ["Thrower"]
 
 @onready var rat:PackedScene = preload("res://Scenes/rat.tscn")
 
@@ -87,28 +87,28 @@ func spawn_specific(type: String, position: Vector3) -> void:
 			ratclone.get_node("rat_legged/Armature/BombRig").show()
 
 #spawn rats function
-func spawn_random() -> void:
-	#decide the spawn position
-	var spawn = $NavigationRegion3D2/Environment/RatSpawns.get_children().pick_random()
-	
-	
-	#decide the rat type
-	if RatType.size() > 0:
-		var norm:int = randi_range(1,2)
-		if norm == 1:
-			var type:String = RatType.pick_random()
-			spawn_specific(type, spawn.position + Vector3(randf_range(-4,4),2, randf_range(-4,4)))
+#func spawn_random() -> void:
+	##decide the spawn position
+	#var spawn = $NavigationRegion3D2/Environment/RatSpawns.get_children().pick_random()
+	#
+	#
+	##decide the rat type
+	#if RatType.size() > 0:
+		#var norm:int = randi_range(1,2)
+		#if norm == 1:
+			#var type:String = RatType.pick_random()
+			#spawn_specific(type, spawn.position + Vector3(randf_range(-4,4),2, randf_range(-4,4)))
 	else:
 		spawn_specific("Normal", Vector3(-100 + randf_range(-4,4),2, randf_range(12,20)))
 
-func spawn_horde(type: String) -> void:
-	var pos: Vector3 = $NavigationRegion3D2/Environment/RatSpawns.get_children().pick_random().position
-	
-	if type == null:
-		type= RatType.pick_random()
-		
-	for i in 20:
-		spawn_specific(type, pos + Vector3(randf_range(-4,4),randf_range(0,1), randf_range(-4,4)))
+#func spawn_horde(type: String) -> void:
+	#var pos: Vector3 = $NavigationRegion3D2/Environment/RatSpawns.get_children().pick_random().position
+	#
+	#if type == null:
+		#type= RatType.pick_random()
+		#
+	#for i in 20:
+		#spawn_specific(type, pos + Vector3(randf_range(-4,4),randf_range(0,1), randf_range(-4,4)))
 
 func  _input(event: InputEvent) -> void:
 	#freemouse
@@ -135,19 +135,21 @@ func start_game() -> void:
 		$Settings.visible = false
 		$MainMenu.stop()
 		rats = 0
-		RatType.clear()
+		#RatType.clear()
 		wave = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		$WaveTimer.start(15)
 		$Character.axis_lock_linear_y = false
 		$Character/Camera3D.rotation = Vector3(0,90,0)
-		$Character.health = 100
 		$Character.position = Vector3(-24,4,1.5)
 		$MenuButtons.visible = false
 		$Buttons.visible = true
 		$Character/Camera3D.current = true
 		$Character.velocity = Vector3.ZERO
+		$Character.health = 100
+		$Character.armor = 0
 		$Buttons/DeathPanel.hide()
+		
 		
 		#reset te intro scene
 		$Buttons/IntroScreen/Label.visible_characters = 0
@@ -158,6 +160,7 @@ func start_game() -> void:
 		$NavigationRegion3D2.add_child(newenv)
 		newenv.name = "Environment"
 		newenv.position.y = -2.0
+		#newenv.hide()
 		
 		for i in 1:
 			spawn_specific("Normal", Vector3(0,-10000,0))
@@ -192,18 +195,18 @@ func _on_wave_timer_timeout() -> void:
 	#$WaveTimer.start(15.0 / (1 + (threat_meter * 0.1)))
 	
 	#add new rats
-	if wave == 2:
-		RatType.append("Spring")
-	if wave == 3:
-		RatType.append("Bomber")
-	if wave == 4:
-		RatType.append("Pursuit")
-	if wave == 5:
-		RatType.append("Tennis")
-	if wave == 6:
-		RatType.append("Soldier")
-	if wave == 10:
-		RatType.append("Armored")
+	#if wave == 2:
+		#RatType.append("Spring")
+	#if wave == 3:
+		#RatType.append("Bomber")
+	#if wave == 4:
+		#RatType.append("Pursuit")
+	#if wave == 5:
+		#RatType.append("Tennis")
+	#if wave == 6:
+		#RatType.append("Soldier")
+	#if wave == 10:
+		#RatType.append("Armored")
 	
 	#spawn random rats
 	for i:int in 5:
@@ -265,7 +268,8 @@ func _on_command(command: String, arg1: String) -> void:
 		var camdir:Vector3 = -character.get_node("Camera3D").global_basis.z * 5
 		spawn_specific(arg1, character.position + camdir)
 	if command == "!spawnhorde":
-		spawn_horde(arg1)
+		pass
+		#spawn_horde(arg1)
 	elif command == "!freeus":
 		$Environment/FREEUS.position = Vector3(0,-600,0)
 		$Environment/FREEUS.hide()

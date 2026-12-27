@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cf7tm4tvfi6p7"]
+
+[resource]
+albedo_color = Color(0.601223, 0.601223, 0.6012228, 1)
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

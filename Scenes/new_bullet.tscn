@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bnbq3jmfxo525"]
+
+[ext_resource type="Script" uid="uid://sax5t708cfc6" path="res://Scenes/new_bullet.gd" id="1_bve3n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rtl8c"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_v7oki"]
+material = SubResource("StandardMaterial3D_rtl8c")
+radius = 0.015
+height = 0.2
+radial_segments = 4
+rings = 2
+
+[node name="NewBullet" type="MeshInstance3D" unique_id=1503130507]
+process_mode = 1
+lod_bias = 0.001
+mesh = SubResource("SphereMesh_v7oki")
+script = ExtResource("1_bve3n")
+
+[node name="Raycast" type="RayCast3D" parent="." unique_id=1537079004]
+process_physics_priority = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+target_position = Vector3(0, -0.4, 0)
+collision_mask = 6
+hit_from_inside = true
+collide_with_areas = true
+debug_shape_custom_color = Color(0.9518648, 0, 0.12814167, 1)
+debug_shape_thickness = 5

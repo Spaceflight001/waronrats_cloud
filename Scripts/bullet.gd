@@ -34,15 +34,16 @@ func store() -> void:
 		hide()
 		set_process(false)
 		set_physics_process(false)
-		origin = Vector3(0,-100,0)
-		velocity = Vector3.ZERO
-		position = Vector3(0,-100,0)
-		rotation = Vector3.ZERO
+		#origin = Vector3(0,-100,0)
+		#velocity = Vector3.ZERO
+		#position = Vector3(0,-100,0)
+		#rotation = Vector3.ZERO
 		main.objpool.append(self)
 		lifetime = 0.0
 		#queue_free()
 
 func check_collider(nextpos: Vector3) -> void:
+	var time = Time.get_ticks_msec()
 	if raycast.get_collider():
 		var collider: Node3D = raycast.get_collider()
 		if collider.name != "Character":
@@ -61,7 +62,7 @@ func check_collider(nextpos: Vector3) -> void:
 			
 			#if it hit a rat
 			if collider.get_parent().name.begins_with("Rat"):
-				var rat = collider.get_parent()
+				var rat:Node3D = collider.get_parent()
 				
 				if collider.name == "RatHead":
 					damage *= 2
@@ -96,6 +97,9 @@ func check_collider(nextpos: Vector3) -> void:
 						rat.health -= (damage * mult)
 					
 					#collider.linear_velocity += position.direction_to(nextpos)*damage/2
+				var time2 = Time.get_ticks_msec()
+				print(time2-time)
+				
 				
 				#apply impulse
 				#var impoff: Vector3 = collider.position - raycast.get_collision_point()
@@ -118,8 +122,8 @@ func check_collider(nextpos: Vector3) -> void:
 				else:
 					hit.material = raycast.get_collider().mesh.get_material()
 					hit.get_node("Shards").material_override = raycast.get_collider().mesh.get_material()
-				#hit.get_node("Shards").restart()
-				#hit.get_node("Smoke").restart()
+				hit.get_node("Shards").restart()
+				hit.get_node("Smoke").restart()
 				#hit.get_node("HitSound").play()
 				destroy = true
 			
@@ -148,16 +152,14 @@ func _physics_process(delta: float) -> void:
 	var nextx:float = origin.x + velocity.x*lifetime + 0.5*accel.x * lifetime**2
 	var nexty:float = origin.y + velocity.y*lifetime + 0.5*accel.y * lifetime**2
 	var nextz:float = origin.z + velocity.z*lifetime + 0.5*accel.z * lifetime**2
-	
-	
 	var nextpos:Vector3 = Vector3(nextx,nexty,nextz)
 	var dist:float = position.distance_to(nextpos)
+	
 	disttravel += dist
 	look_at(nextpos, Vector3.UP)
 	rotation += Vector3(deg_to_rad(90),0,0)
 	scale.y = dist
 	raycast.target_position.y = -dist * 1.05
-	#raycast.force_raycast_update()
 	
 	check_collider(nextpos)
 	

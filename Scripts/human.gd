@@ -6,7 +6,16 @@ var shooting:bool = false
 var reloading: bool = false
 var ammo: int = 50
 
+@onready var scan_raycast: RayCast3D = $ScanRaycast
+
+signal say
+
 enum States {IDLE, ENGAGING, RELOADING}
+
+#voices
+const MORE_RATS = preload("res://Sounds/Voicelines/British Soldiers/more_rats.ogg")
+const GRENADE = preload("res://Sounds/Voicelines/British Soldiers/grenade.ogg")
+
 
 
 #key nodes
@@ -44,9 +53,9 @@ func scan() -> void:
 	
 	for rat in rats:
 		if position.distance_squared_to(rat.position) < bestdist**2:
-			$ScanRaycast.target_position = to_local(rat.position)
-			$ScanRaycast.force_raycast_update()
-			if $ScanRaycast.get_collider().get_parent() == rat:
+			scan_raycast.target_position = to_local(rat.position)
+			scan_raycast.force_raycast_update()
+			if scan_raycast.get_collider().get_parent() == rat:
 				bestdist = position.distance_to(rat.position)
 				targrat = rat
 	
@@ -118,23 +127,22 @@ func reload() -> void:
 			$NPCGunNode/Thompson/AnimationPlayer.animation_finished.connect(anim_finished)
 		if ammo < 50:
 			
-			print("reach1")
 			if $NPCGunNode/Thompson/AnimationPlayer.has_animation("Reload") or $GunAnimate/Gun/GunModel/AnimationPlayer.has_animation("MidReload"):
 				pass
 			else:
 				anim_finished("Reload")
 			
 			if $NPCGunNode/Thompson/AnimationPlayer.current_animation == "":
-				print("reach2")
+				
 				if $NPCGunNode/Thompson/AnimationPlayer.has_animation("Reload"):
-					print("reach3")
+					
 					$NPCGunNode/Thompson/AnimationPlayer.play("Reload")
 				else:
 					$NPCGunNode/Thompson/AnimationPlayer.play("StartReload")
 
 func _ready() -> void:
 	
-	$humanoid/GasMask.hide()
+	$humanoid/Armature/Head/GasMask.hide()
 	$NPCGunNode/Thompson/Receiver/RightArm.hide()
 	$NPCGunNode/Thompson/Receiver/LeftArm.hide()
 
@@ -157,11 +165,11 @@ func _physics_process(delta: float) -> void:
 	linear_velocity.x *= 0.85
 	linear_velocity.y *= 0.85
 	
-	var disttoplayer = position.distance_squared_to(character.position)
+	var disttoplayer:float = position.distance_squared_to(character.position)
 	
 	if runframes % 3:
 		if disttoplayer > 25:
-			var addpos = Vector3(0,0,randf()*10).rotated(Vector3.UP, randf()*TAU)
+			var addpos:Vector3 = Vector3(0,0,randf()*10).rotated(Vector3.UP, randf()*TAU)
 			$NavigationAgent.target_position = character.position + addpos
 			move_position = $NavigationAgent.get_next_path_position()
 		else:
@@ -182,13 +190,15 @@ func _physics_process(delta: float) -> void:
 			scan()
 		
 		if target_rat != null:
-			var dir = position.direction_to(target_rat.position)
-			$ScanRaycast.target_position = to_local(target_rat.position)
-			if $ScanRaycast.get_collider():
-				if $ScanRaycast.get_collider().get_parent() == target_rat:
+			var dir:Vector3 = position.direction_to(target_rat.position)
+			scan_raycast.target_position = to_local(target_rat.position)
+			if scan_raycast.get_collider():
+				if scan_raycast.get_collider().get_parent() == target_rat:
 					shooting = true
+					if $Voiceline.playing == false:
+						say.emit("More Rats")
 			
-			var dir2 = position.direction_to(target_rat.position)
+			var dir2:Vector3 = position.direction_to(target_rat.position)
 			global_basis = global_basis.looking_at(dir2)
 			rotation.x = 0
 			rotation.z = 0
@@ -213,9 +223,15 @@ func _physics_process(delta: float) -> void:
 			if ammo > 0:
 				ammo -= 1
 				fire()
+
+func _on_voiceline_trigger(voiceline: String) -> void:
+	if voiceline == "":
+		$Voiceline.stop()
 	
-	#
+	elif voiceline == "Grenade":
+		$Voiceline.stream = GRENADE
+		$Voiceline.play()
 	
-	
-	
-	
+	elif voiceline == "More Rats":
+		$Voiceline.stream = MORE_RATS
+		$Voiceline.play()

@@ -158,7 +158,6 @@ velocity = 150.0
 aimspeed = 4.0
 zoom = 40.0
 ammo_type = ".45 ACP"
-ammo = 20
 capacity = 50
 aim_recoil = 0.5
 recoil_frequency = 4.0

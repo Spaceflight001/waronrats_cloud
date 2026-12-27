@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bab6jksx0r5ml"]
+
+[ext_resource type="Script" uid="uid://bt3xvkcp1uufn" path="res://victory_buttons.gd" id="1_vg14a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c1i6d"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_311tn"]
+font_size = 50
+font_color = Color(0, 1, 0, 1)
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yqipe"]
+font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_um1cc"]
+content_margin_left = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gl6oj"]
+content_margin_left = 10.0
+bg_color = Color(1, 1, 1, 1)
+
+[node name="VictoryButtons" type="CanvasLayer" unique_id=1746539284]
+script = ExtResource("1_vg14a")
+
+[node name="Panel" type="Panel" parent="." unique_id=575023032]
+self_modulate = Color(0, 0, 0, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.5
+offset_top = -327.0
+offset_right = 577.5
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c1i6d")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1861136383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -77.0
+offset_right = 180.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ESCAPED"
+label_settings = SubResource("LabelSettings_311tn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathMessage" type="Label" parent="Panel" unique_id=1498434604]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -36.0
+offset_right = 180.5
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ARE DEAD"
+label_settings = SubResource("LabelSettings_yqipe")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="Button" parent="Panel" unique_id=2130333373]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 154.0
+offset_right = 125.0
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Return back to the main menu"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_um1cc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gl6oj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_um1cc")
+text = "MAIN MENU"
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="Panel/MainMenu" to="." method="_on_main_menu_pressed"]

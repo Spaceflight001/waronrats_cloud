@@ -34,6 +34,7 @@ func get_parts_in_bounds(detect_position: Vector3, radius: float) -> Array[Dicti
 	shape.radius = radius
 	
 	var quer = PhysicsShapeQueryParameters3D.new()
+	quer.collide_with_areas = true
 	quer.shape = shape
 	quer.transform = Transform3D(Basis(), detect_position)
 	
@@ -86,19 +87,19 @@ func explode():
 		var hits = get_parts_in_bounds(global_position, maxdist)
 		for hit in hits:
 			parts.append(hit.collider)
-		print_debug(parts)
+		#print_debug(parts)
 		
 		for part in parts:
-			var dist = part.position.distance_to(position)
-			var dir = part.position.direction_to(position)
-			if part.name.begins_with("Rat"):
+			var dist = part.global_position.distance_to(position)
+			var dir = part.global_position.direction_to(position)
+			if part.name == "RatCollider":
 				if dist <= maxdist:
 					var reduc: float = (maxdist - dist) / maxdist
 					var simple: float = float(roundf(explode_damage * reduc * 10)/10)
-					part.health -= explode_damage * reduc
+					part.get_parent().health -= explode_damage * reduc
 					main.feed.emit(str(simple), hitcolor)
-					var flingvel = Vector3(randf() - 0.5,randf() - 0.5,randf() - 0.5) * 20 * reduc
-					part.angular_velocity = flingvel
+					#var flingvel = Vector3(randf() - 0.5,randf() - 0.5,randf() - 0.5) * 20 * reduc
+					#part.angular_velocity = flingvel
 					
 			elif part.is_class("RigidBody2D"):
 				if dist < maxdist:

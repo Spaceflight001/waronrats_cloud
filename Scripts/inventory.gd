@@ -87,7 +87,10 @@ func button_click(selfbutton: Button, tool: Node):
 	get_node("SubViewport/Preview/GunAnimate/Gun/GunModel").position = Vector3.ZERO
 	
 	#replace the tool in player's backpack
-	main.get_node("Character/Backpack").get_child(0).queue_free()
+	
+	var old_tool:Node3D = main.get_node("Character/Backpack").get_child(0)
+	#main.get_node("Character/Storage")
+	old_tool.queue_free()
 	var ctool = tool.duplicate()
 	current_tool = ctool
 	get_node("../Character/Backpack").add_child(ctool)

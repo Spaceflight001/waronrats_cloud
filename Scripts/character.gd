@@ -4,6 +4,14 @@ var camrot: Vector3 = Vector3(0,0,0)
 
 var has_said: Array[String] = []
 
+#voices
+const CALL_MEDIC = preload("res://Sounds/Voicelines/James Smithwack/call_medic.ogg")
+const DEATH = preload("res://Sounds/Voicelines/James Smithwack/death.mp3")
+const FOUND_TOOL = preload("res://Sounds/Voicelines/James Smithwack/found_tool.mp3")
+const HURT_1 = preload("res://Sounds/Voicelines/James Smithwack/hurt_1.mp3")
+const HURT_2 = preload("res://Sounds/Voicelines/James Smithwack/hurt_2.ogg")
+
+
 @warning_ignore("unused_signal")
 signal say
 @onready var tween: = create_tween()
@@ -12,16 +20,20 @@ signal say
 @onready var main:Node = get_parent()
 @onready var backpack:Node3D = $Backpack
 @onready var footsteps: = $Footsteps
+@onready var footsteps_2: AudioStreamPlayer3D = $Footsteps2
+
 @onready var camera: = $Camera3D
 
 
 @export var health: float = 100.0
 @export var energy: float = 10.0
+@export var armor: float = 100.0
 
 @export var speed: float = 10.0
 @export var speedmult: float = 1.0
 @export var progress: float = 0.0
 @export var walljump: int = 1
+
 var lastequip:float = 0.0
 var lastjump:float = 0.0
 var lastmelee:float = 0.0
@@ -172,7 +184,7 @@ func equip(index: int) -> void:
 				$".."/Buttons.currenttool = null
 
 func interact() -> void:
-	var collider = $Camera3D/CenterRaycast.get_collider()
+	var collider:Object = $Camera3D/CenterRaycast.get_collider()
 	
 	if collider != null:
 		if collider.has_signal("interact"):
@@ -180,168 +192,169 @@ func interact() -> void:
 			#collider.linear_velocity += position.direction_to(collider.position)*10
 
 func _input(event: InputEvent) -> void:
-	
+	if camera.current == true:
+		
 	#move camera logic
-	if event is InputEventMouseMotion:
-		if camlookdown == false and axis_lock_linear_y == false:
-			if Input.is_action_pressed("aim"):
-				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
-				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
-			else:
-				camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"])
-				camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"])
-			movcamvel.z += event.relative.x * 0.0001
-			camrot.x = clampf(camrot.x, deg_to_rad(-85.0),deg_to_rad(85.0))
-			
-			#sway helmet torch
-			camera.get_node("SpotLight3D").rotation.x += event.relative.y * 0.0005
-			camera.get_node("SpotLight3D").rotation.y += event.relative.x * 0.0005
-	
-	elif event.is_action("aim"):
-		aimtime = 0.0
-		speed = 6.0 * speedmult
-	
-	elif event.is_action_pressed("interact"):
-		interact()
-	
-	elif event.is_action_pressed("crouch"):
-		if crouching == false:
-			crouching = true
-			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.32-0.2,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			create_tween().tween_property($Camera3D, "position", Vector3(0,-0.15,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		else:
-			crouching = false
-			create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.32,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			create_tween().tween_property($Camera3D, "position", Vector3(0,0.05,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	
-	#fist logic
-	elif event.is_action_pressed("melee") and has_node("GunNode") == false:
-		if lastmelee > 0.5:
-			lastmelee = 0
-			camvel += Vector3(0.2,0,0)
-			var miss: bool = true
-			
-			var rotdir: int = randi_range(0,1)
-			if rotdir == 0:
-				rotdir = -1
-			camvel.z += rotdir * 0.5
-			
-			var parts:Array[Node] = main.get_children(true)
-			for part in parts:
+		if event is InputEventMouseMotion:
+			if camlookdown == false and axis_lock_linear_y == false:
+				if Input.is_action_pressed("aim"):
+					camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
+					camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"]) * main.Settings["AimSensMult"]
+				else:
+					camrot.y -= event.relative.x * (0.00005 * main.Settings["Sensitivity"])
+					camrot.x -= event.relative.y * (0.00005 * main.Settings["Sensitivity"])
+				movcamvel.z += event.relative.x * 0.0001
+				camrot.x = clampf(camrot.x, deg_to_rad(-85.0),deg_to_rad(85.0))
 				
-				#parry projectiles
-				if part.name.begins_with("projectile"):
-					var dist:float = part.position.distance_to(global_position)
-					if dist < 20:
-						$FistSound.play(0.1)
-						part.linear_velocity += (-get_node("Camera3D").global_basis.z).normalized() * 25
-			
-			#melee rats
-			var meleedmg: float
-			if lastmelee < 1:
-				meleedmg = 20.0
+				#sway helmet torch
+				camera.get_node("SpotLight3D").rotation.x += event.relative.y * 0.0005
+				camera.get_node("SpotLight3D").rotation.y += event.relative.x * 0.0005
+		
+		elif event.is_action("aim"):
+			aimtime = 0.0
+			speed = 6.0 * speedmult
+		
+		elif event.is_action_pressed("interact"):
+			interact()
+		
+		elif event.is_action_pressed("crouch"):
+			if crouching == false:
+				crouching = true
+				create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.32-0.2,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				create_tween().tween_property($Camera3D, "position", Vector3(0,-0.15,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			else:
-				meleedmg = 15.0
-			var dmg: float = meleedmg
-			
-			var ray:RayCast3D = get_node("Camera3D/MeleeRaycast")
-			var collid:Object = ray.get_collider()
-			if collid != null:
-				#if melee rat
-				if collid.name.begins_with("Rat"):
-					miss = false
-					$FistSound.play()
-					collid.health -= dmg
-					camshake += 1
-					main.feed.emit(str(dmg), Color(1,0.5,0.5))
-					var dir:Vector3 = (collid.position - get_node("Camera3D").global_position).normalized() * 8
-					collid.linear_velocity += dir
-					collid.lastability = 0.0
+				crouching = false
+				create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.32,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				create_tween().tween_property($Camera3D, "position", Vector3(0,0.05,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		
+		#fist logic
+		elif event.is_action_pressed("melee") and has_node("GunNode") == false:
+			if lastmelee > 0.5:
+				lastmelee = 0
+				camvel += Vector3(0.2,0,0)
+				var miss: bool = true
+				
+				var rotdir: int = randi_range(0,1)
+				if rotdir == 0:
+					rotdir = -1
+				camvel.z += rotdir * 0.5
+				
+				var parts:Array[Node] = main.get_children(true)
+				for part in parts:
 					
-					if collid.rattype == "Armored":
-						#if collid.armor > 0:
-							#collid.get_node("ArmorBreakSound").play()
-						#collid.armor = 0
-						collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
-						collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
-						collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+					#parry projectiles
+					if part.name.begins_with("projectile"):
+						var dist:float = part.position.distance_to(global_position)
+						if dist < 20:
+							$FistSound.play(0.1)
+							part.linear_velocity += (-get_node("Camera3D").global_basis.z).normalized() * 25
 				
-				#if melee plank barricade
-				elif collid.name.begins_with("Plank"):
-					collid.get_parent().on_zero_health.emit()
-				elif collid.name.begins_with("Glass"):
-					collid.on_zero_health.emit()
-				elif collid.name.begins_with("Door"):
-					collid.damage.emit(60)
+				#melee rats
+				var meleedmg: float
+				if lastmelee < 1:
+					meleedmg = 20.0
+				else:
+					meleedmg = 15.0
+				var dmg: float = meleedmg
 				
-				#if melee buildable
-				if collid.has_node("Buildable"):
-					collid.health -= 50
-			
-			if miss == true:
-				$FistSwingSound.play()
-	
-	#open inventory logic
-	elif event.is_action_pressed("inventory"):
-		if axis_lock_linear_y == false:
-			camlookdown = not camlookdown
-			unequip()
+				var ray:RayCast3D = get_node("Camera3D/MeleeRaycast")
+				var collid:Object = ray.get_collider()
+				if collid != null:
+					#if melee rat
+					if collid.name.begins_with("Rat"):
+						miss = false
+						$FistSound.play()
+						collid.health -= dmg
+						camshake += 1
+						main.feed.emit(str(dmg), Color(1,0.5,0.5))
+						var dir:Vector3 = (collid.position - get_node("Camera3D").global_position).normalized() * 8
+						collid.linear_velocity += dir
+						collid.lastability = 0.0
+						
+						if collid.rattype == "Armored":
+							#if collid.armor > 0:
+								#collid.get_node("ArmorBreakSound").play()
+							#collid.armor = 0
+							collid.get_node("rat_legged/Armature/Head/HeadArmor").visible = false
+							collid.get_node("rat_legged/Armature/Head/Helmet").visible = false
+							collid.get_node("rat_legged/Armature/Skeleton3D/Torso/Armor").visible = false
+					
+					#if melee plank barricade
+					elif collid.name.begins_with("Plank"):
+						collid.get_parent().on_zero_health.emit()
+					elif collid.name.begins_with("Glass"):
+						collid.on_zero_health.emit()
+					elif collid.name.begins_with("Door"):
+						collid.damage.emit(60)
+					
+					#if melee buildable
+					if collid.has_node("Buildable"):
+						collid.health -= 50
+				
+				if miss == true:
+					$FistSwingSound.play()
+		
+		#open inventory logic
+		elif event.is_action_pressed("inventory"):
+			if axis_lock_linear_y == false:
+				camlookdown = not camlookdown
+				unequip()
+				if camlookdown == true:
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				else:
+					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+					#crouching = true
+					#create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12-0.6,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+					#create_tween().tween_property($Camera3D, "position", Vector3(0,-0.1,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		
+		#shut inventory if esc pressed
+		elif event.is_action_pressed("escape"):
 			if camlookdown == true:
-				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				camlookdown = false
+		
+		#equip logic
+		if lastequip > 0.1:
+			if Input.is_action_pressed("equip_1"):
+				lastequip = 0
+				equip(0)
+			
+			elif Input.is_action_pressed("equip_2"):
+				lastequip = 0
+				equip(1)
+			
+			elif Input.is_action_pressed("equip_3"):
+				lastequip = 0
+				equip(2)
+			
+			elif Input.is_action_pressed("equip_4"):
+				lastequip = 0
+				equip(3)
+			
+			elif Input.is_action_pressed("equip_5"):
+				lastequip = 0
+				equip(4)
+			
+			elif Input.is_action_pressed("equip_6"):
+				lastequip = 0
+				equip(5)
+			
+			elif event.is_action("scroll_up"):
+				lastequip = 0
+				if currtoolindex > 0:
+					equip(currtoolindex - 1)
+			
+			elif event.is_action("scroll_down"):
+				lastequip = 0
+				if currtoolindex < 3:
+					equip(currtoolindex + 1)
+			
+		
+		#flash logic
+		if Input.is_action_pressed("flash"):
+			if $Camera3D/SpotLight3D.light_energy <= 0:
+				$Camera3D/SpotLight3D.light_energy = 6
 			else:
-				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-				#crouching = true
-				#create_tween().tween_property($ColliderNormal, "position", Vector3(0,-0.12-0.6,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-				#create_tween().tween_property($Camera3D, "position", Vector3(0,-0.1,0), 1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	
-	#shut inventory if esc pressed
-	elif event.is_action_pressed("escape"):
-		if camlookdown == true:
-			camlookdown = false
-	
-	#equip logic
-	if lastequip > 0.1:
-		if Input.is_action_pressed("equip_1"):
-			lastequip = 0
-			equip(0)
-		
-		elif Input.is_action_pressed("equip_2"):
-			lastequip = 0
-			equip(1)
-		
-		elif Input.is_action_pressed("equip_3"):
-			lastequip = 0
-			equip(2)
-		
-		elif Input.is_action_pressed("equip_4"):
-			lastequip = 0
-			equip(3)
-		
-		elif Input.is_action_pressed("equip_5"):
-			lastequip = 0
-			equip(4)
-		
-		elif Input.is_action_pressed("equip_6"):
-			lastequip = 0
-			equip(5)
-		
-		elif event.is_action("scroll_up"):
-			lastequip = 0
-			if currtoolindex > 0:
-				equip(currtoolindex - 1)
-		
-		elif event.is_action("scroll_down"):
-			lastequip = 0
-			if currtoolindex < 3:
-				equip(currtoolindex + 1)
-		
-	
-	#flash logic
-	if Input.is_action_pressed("flash"):
-		if $Camera3D/SpotLight3D.light_energy <= 0:
-			$Camera3D/SpotLight3D.light_energy = 6
-		else:
-			$Camera3D/SpotLight3D.light_energy = 0
+				$Camera3D/SpotLight3D.light_energy = 0
 	
 	
 
@@ -368,11 +381,16 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_collide(linear_velocity * delta)
 	
+	if armor > 0 and footsteps_2.playing != footsteps.playing:
+		footsteps_2.playing = footsteps.playing
+		footsteps_2.pitch_scale = footsteps.pitch_scale
+	
 	#helmet torch sway
 	camera.get_node("SpotLight3D").rotation *= 0.85-delta
 	
 	#handle knocking
 	if knocked == true:
+		energy = move_toward(energy, 50, delta)
 		camera.position.y = move_toward(camera.position.y, -0.6, delta*5)
 		if has_node("GunNode"):
 			unequip()
@@ -464,7 +482,7 @@ func _physics_process(delta: float) -> void:
 	
 	# handle sprinting
 	if Input.is_action_pressed("sprint") and Input.is_action_pressed("move_forward"):
-		energy -= 2*delta
+		energy -= 3*delta
 		
 		movcamvel.z += (sprintbob.get_noise_1d(bobpos)) * 0.005
 		footsteps.pitch_scale = 1.7*speedmult
@@ -512,10 +530,10 @@ func _physics_process(delta: float) -> void:
 		movcamvel.z +=  Input.get_vector("move_left","move_right", "move_forward", "move_backward").x * -0.02
 		
 		for i in get_slide_collision_count():
-			var collision = get_slide_collision(i)
-			var collider = collision.get_collider()
+			var collision:KinematicCollision3D = get_slide_collision(i)
+			var collider:Object = collision.get_collider()
 			if collider is RigidBody3D:
-				var dir = position.direction_to(collision.get_position())
+				var dir:Vector3 = position.direction_to(collision.get_position())
 				#collider.apply_impulse(dir/collider.mass, -dir)
 				#collider.apply_central_impulse(collision.get_normal()*20)
 				#position -= dir
@@ -601,23 +619,23 @@ func _on_voiceline_trigger(voiceline: String) -> void:
 	#dying voiceline
 	if voiceline == "Dying":
 		$Voiceline.stop()
-		$Voiceline.stream = load("res://Sounds/Voicelines/smithwack dying.mp3")
+		$Voiceline.stream = DEATH
 		$Voiceline.play()
 	
 	#hurt voicelines
 	if voiceline == "Hurt 1":
 		if $Voiceline.playing == false:
-			$Voiceline.stream = load("res://Sounds/Voicelines/smithwack hurt 1.mp3")
+			$Voiceline.stream = HURT_1
 			$Voiceline.play()
 	
 	if voiceline == "Hurt 2":
 		if $Voiceline.playing == false:
-			$Voiceline.stream = load("res://Sounds/Voicelines/smithwack hurt 2.ogg")
+			$Voiceline.stream = HURT_2
 			$Voiceline.play()
 	
 	if voiceline == "Foundtool 1":
 		$Voiceline.stop()
-		$Voiceline.stream = load("res://Sounds/Voicelines/smithwack foundtool 1.mp3")
+		$Voiceline.stream = FOUND_TOOL
 		$Voiceline.play()
 		tween = create_tween()
 		await tween.tween_interval(0.1).finished
@@ -634,7 +652,7 @@ func _on_voiceline_trigger(voiceline: String) -> void:
 	
 	if voiceline == "Medic":
 		$Voiceline.stop()
-		$Voiceline.stream = load("res://Sounds/Voicelines/smithwack call medic.ogg")
+		$Voiceline.stream = CALL_MEDIC
 		$Voiceline.play()
 		tween = create_tween()
 		await tween.tween_interval(0.1).finished

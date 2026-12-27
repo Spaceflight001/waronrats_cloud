@@ -1,10 +1,12 @@
-extends RigidBody3D
-@onready var main = get_tree().root.get_child(0)
-@onready var character = main.get_node("Character")
+extends StaticBody3D
+@onready var main:Node = get_tree().root.get_child(0)
+@onready var character:CharacterBody3D = main.get_node("Character")
 
-var ammo = 0
-var index = 0
-var keyname = ""
+var ammo:int = 0
+var index:int = 0
+@export var keyname:String = ""
+
+signal interact
 
 var colors: Dictionary = {
 	".45 ACP" = Color(0.496, 0.419, 0.294, 1.0),
@@ -29,16 +31,26 @@ func _ready() -> void:
 	if colors.has(keyname):
 		$Cube.material_override.albedo_color = colors[keyname]
 	ammo = amounts[keyname]
+	#
+	#await create_tween().tween_interval(8).finished
+	#queue_free()
+
+#func _on_body_entered(body: Node) -> void:
+	#if body.name == "Character":
+		#var ammotype = character.ammo_counts[keyname]
+#
+		#body.ammo_counts[keyname] = int(ammotype + ammo)
+		#
+		#main.feed.emit("(+" + str(int(ammo)) + ") " + str(keyname), Color(0.5,1,0.5))
+		#main.get_node("CrateBreak").play()
+		#queue_free()
+
+
+func _on_interact() -> void:
+	var ammotype = character.ammo_counts[keyname]
+
+	character.ammo_counts[keyname] = int(ammotype + ammo)
 	
-	await create_tween().tween_interval(8).finished
+	main.feed.emit("(+" + str(int(ammo)) + ") " + str(keyname), Color(0.5,1,0.5))
+	main.get_node("CrateBreak").play()
 	queue_free()
-
-func _on_body_entered(body: Node) -> void:
-	if body.name == "Character":
-		var ammotype = character.ammo_counts[keyname]
-
-		body.ammo_counts[keyname] = int(ammotype + ammo)
-		
-		main.feed.emit("(+" + str(int(ammo)) + ") " + str(keyname), Color(0.5,1,0.5))
-		main.get_node("CrateBreak").play()
-		queue_free()

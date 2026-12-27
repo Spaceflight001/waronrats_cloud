@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://8ejql3bnyxcs"
+path="res://.godot/imported/more_rats.ogg-27d1b3d3c01aa5d4944d0f1e62a56044.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Voicelines/British Soldiers/more_rats.ogg"
+dest_files=["res://.godot/imported/more_rats.ogg-27d1b3d3c01aa5d4944d0f1e62a56044.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

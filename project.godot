@@ -174,10 +174,9 @@ scroll_down={
 
 [physics]
 
-common/max_physics_steps_per_frame=2
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/simulation/velocity_steps=5
 jolt_physics_3d/joints/world_node=1
-common/physics_interpolation=true
 
 [rendering]
 
@@ -197,6 +196,5 @@ environment/glow/upscale_mode=0
 lightmapping/lightmap_gi/use_bicubic_filter=false
 environment/volumetric_fog/use_filter=0
 occlusion_culling/use_occlusion_culling=true
-mesh_lod/lod_change/threshold_pixels=5.0
 vrs/mode=1
 vrs/texture="uid://cb0ttpy4n21tl"

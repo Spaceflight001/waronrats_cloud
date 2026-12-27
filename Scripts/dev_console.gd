@@ -47,6 +47,7 @@ func _on_text_submitted(new_text: String) -> void:
 			
 			printout("there are " + str(rats) + " rats")
 		
+		
 		if splits[0] == "!freeus":
 			main.command.emit("!freeus", "")
 			printout("LETS GOOOO")
@@ -95,6 +96,7 @@ func _on_text_submitted(new_text: String) -> void:
 			if splits.size() > 1:
 				Engine.time_scale = float(splits[1])
 				AudioServer.playback_speed_scale = float(splits[1])
+				printout("the game's timescale is now " + splits[1])
 		
 		if splits[0] == "!timer":
 			if splits.size() > 0:
@@ -104,6 +106,28 @@ func _on_text_submitted(new_text: String) -> void:
 				elif splits[1] == "false":
 					main.get_node("WaveTimer").paused = true
 					printout("wave timer is paused")
+		
+		elif splits[0] == "!toggle":
+			if splits[1] == "humans":
+				if main.get_node("HumanManager").process_mode == Node.PROCESS_MODE_PAUSABLE:
+					printout("humans has been disabled")
+					main.get_node("HumanManager").process_mode = Node.PROCESS_MODE_DISABLED
+					main.get_node("HumanManager").hide()
+				else:
+					printout("humans has been enabled")
+					main.get_node("HumanManager").process_mode = Node.PROCESS_MODE_PAUSABLE
+					main.get_node("HumanManager").show()
+			
+			elif splits[1] == "rats":
+				if main.get_node("RatManager").process_mode == Node.PROCESS_MODE_PAUSABLE:
+					printout("rats has been disabled")
+					main.get_node("RatManager").process_mode = Node.PROCESS_MODE_DISABLED
+					main.get_node("RatManager").hide()
+				else:
+					printout("rats has been enabled")
+					main.get_node("RatManager").process_mode = Node.PROCESS_MODE_PAUSABLE
+					main.get_node("RatManager").show()
+		
 		
 		#quitgame
 		if splits[0] == "!quitgame":

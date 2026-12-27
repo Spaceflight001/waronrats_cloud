@@ -1,7 +1,5 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://pn72bjpf3g04"]
 
-[ext_resource type="Texture2D" uid="uid://wcq3pd0or6cj" path="res://Texture Images/brick.png" id="1_r56t6"]
-
 [sub_resource type="Gradient" id="Gradient_gv5m4"]
 interpolation_color_space = 1
 colors = PackedColorArray(1, 1, 1, 1, 0.5609549, 0.5609549, 0.5609549, 1)
@@ -20,8 +18,7 @@ color_ramp = SubResource("Gradient_gv5m4")
 seamless = true
 
 [resource]
-albedo_color = Color(0.5185233, 0.50269884, 0.48686016, 1)
-albedo_texture = ExtResource("1_r56t6")
+albedo_color = Color(0.55818176, 0.5423304, 0.5264706, 1)
 normal_scale = -1.0
 normal_texture = SubResource("NoiseTexture2D_fj7yv")
 uv1_scale = Vector3(2, 2, 2)

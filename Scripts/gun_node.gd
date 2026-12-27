@@ -5,6 +5,8 @@ signal stat_change
 
 #key nodes
 @onready var main: Node = get_tree().root.get_child(0)
+@onready var bullet_manager: Node3D = $"../../../BulletManager"
+
 @onready var objpool:Array = main.objpool
 var character: CharacterBody3D
 @onready var gunanimate2: Node = $GunAnimate/Gun
@@ -267,19 +269,18 @@ func fire() -> void:
 	
 	var parent:Node = get_parent()
 	
-	print_debug(objpool)
-	
 	#pellets
 	for pellet in pellets:
 		var bullet: Node3D
-		var findbullet:int = objpool.size()
+		#var findbullet:int = objpool.size()
 		
-		if findbullet == 0:
+		if objpool.is_empty():
+			print("make new boolet")
 			bullet = bullet_mesh.instantiate()
-			main.add_child(bullet)
+			bullet_manager.add_child(bullet)
 		else:
-			bullet = objpool[findbullet-1]
-			objpool.remove_at(findbullet-1)
+			print("there is " + str(objpool.size()) + " boolets, use em again")
+			bullet = objpool.pop_back()
 			#bullet = objpool
 		
 		var spread: float = atan(1.0/accuracy)
@@ -300,6 +301,7 @@ func fire() -> void:
 		bullet.show()
 		bullet.set_process(true)
 		bullet.set_physics_process(true)
+		bullet.get_node("Raycast").force_raycast_update()
 	fired += 1
 	
 	if gunmodel.has_node("CasingSpawn"):
@@ -338,7 +340,7 @@ func fire() -> void:
 			parent.camvel += Vector3(deg_to_rad(cam_recoil_power),0,deg_to_rad(cam_recoil_power) * noise.get_noise_1d(fired)) * aim_recoil
 		
 		parent.freq = recoil_frequency
-		parent.camshake += 0.05
+		parent.camshake += 0.002 * cam_recoil_power
 	else:
 		recoilvel += gun_recoil_power + recoilinc
 		recoilvelh += randf_range(-400,400)/600 + recoilinc
@@ -413,8 +415,8 @@ func _process(delta: float) -> void:
 	
 	swaynoise.offset += Vector3(delta,0,0)
 	
-	if main.wave == 0 and ammo < capacity:
-		ammo = capacity
+	#if main.wave == 0 and ammo < capacity:
+		#ammo = capacity
 	
 	if gunoff.y > 0:
 		gunoff.x = (-gunoff.y ** 2) * 2
@@ -471,8 +473,10 @@ func _process(delta: float) -> void:
 		#handle muzzle flash
 		$GunAnimate/Gun/FlashLight.light_energy = move_toward($GunAnimate/Gun/FlashLight.light_energy, 0, delta * 24)
 		
-		gunanimate2.rotation.y = 0.3 * sprintoff
-		gunanimate2.rotation.x = -PI/2 + 0.2 * sprintoff
+		#gunanimate2.rotation.y = 0.3 * sprintoff
+		#gunanimate2.rotation.x = -PI/2 + 0.2 * sprintoff
+		rotrecoilvel += Vector3(0,0.3,0)*sprintoff
+		
 		if camrotation != Vector3.ZERO:
 			camdiff = (parent.get_node("Camera3D").rotation - camrotation)
 		camrotation = parent.get_node("Camera3D").rotation
@@ -480,6 +484,10 @@ func _process(delta: float) -> void:
 		#make gun move when camera move
 		recoilvel -= camdiff.x * 4
 		recoilvelh -= camdiff.y * 4
+		if Input.is_action_pressed("aim"):
+			rotrecoilvel *= 0.5
+		else:
+			rotrecoilvel += Vector3(camdiff.x, 0, camdiff.y)*2
 		
 		rotation = camrotation + Vector3(gunoff.x * walksway - charvely + recoilpos - 0.3 * sprintoff, gunoff.y * sway + recoilposh,0)
 		$GunAnimate.position.z = -recoilposz
@@ -503,11 +511,14 @@ func _process(delta: float) -> void:
 					sway = move_toward(sway, 0.1, delta * 0.5)
 					walksway = move_toward(walksway, 0.2, delta * 0.25)
 		else:
-			walksway = move_toward(walksway, 0, delta / 5)
+			walksway *= 1-delta*3
 			if Input.is_action_pressed("aim"):
 				sway = move_toward(sway, 0.0, delta)
 			else:
 				sway = move_toward(sway, 0.0, delta / 1.25)
+		
+		if character.is_on_floor() == false:
+			walksway *= 0.6
 		
 		#rotate camera when strafing
 		if Input.is_action_pressed("aim") and $AnimationPlayer.current_animation == "":
@@ -527,7 +538,7 @@ func _process(delta: float) -> void:
 		charvely *= 1-delta*10
 		
 		#make the gun sway
-		var horvel:Vector3 = Vector3(parent.velocity.x,0,parent.velocity.z) / 2
+		var horvel:Vector3 = Vector3(parent.velocity.x,0,parent.velocity.z) / 2.4
 		swayosc = swayosc.rotated(deg_to_rad(delta* 2 + 360.0 * delta * horvel.length()))
 		gunoff.y = swayosc.x * walksway
 	else:
@@ -546,7 +557,7 @@ func _process(delta: float) -> void:
 	recoilvelz += recoilincz
 	recoilvelz *= 1-delta*8
 	
-	var rotrecoilinc:Vector3 = -rotrecoilpos * (recoil_frequency / 2)
+	var rotrecoilinc:Vector3 = -rotrecoilpos * recoil_frequency
 	rotrecoilvel += rotrecoilinc
 	rotrecoilvel *= 1-delta*8
 	
